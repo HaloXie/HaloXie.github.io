@@ -136,9 +136,27 @@ defaults:
     values:
       layout: page
       permalink: /:title/
-  # lab 的 .ts/.mts/tsconfig 是源码、测试与类型，浏览器只加载生成的 .mjs。不写进 exclude：
-  # Polyglot 把 exclude 的每一项转成链接本地化正则里的否定前瞻，* 变成 .*，会跨过引号吞到整行
-  # （压缩后的整页），页面里出现 ".ts" 字样时英文页的站内链接就不再加 /en/。
+  # 带通配的「不发布」一律写在这里，不写进 exclude：Polyglot 把 exclude 的每一项转成链接本地化
+  # 正则里的否定前瞻，* 变成 .*，会跨过引号吞到整行（压缩后的整页），页面里出现 ".ts"、
+  # ".config.js" 这类字样时英文页的站内链接就不再加 /en/。
+  # 仓根的构建产物与工具配置
+  - scope:
+      path: "*.gem"
+    values:
+      published: false
+  - scope:
+      path: "*.gemspec"
+    values:
+      published: false
+  - scope:
+      path: "*.config.js"
+    values:
+      published: false
+  - scope:
+      path: "package*.json"
+    values:
+      published: false
+  # lab 的 .ts/.mts/tsconfig 是源码、测试与类型，浏览器只加载生成的 .mjs
   - scope:
       path: "labs/**/*.ts"
     values:
@@ -167,15 +185,11 @@ compress_html:
 
 exclude:
   - AGENTS.md
-  - "*.gem"
-  - "*.gemspec"
   - docs
   - tools
   - README.md
   - LICENSE
   - purgecss.js
-  - "*.config.js"
-  - "package*.json"
   - scripts
   # labs/exploded 软链到 .agents/skills/exploded：只发布 kit 与 examples，skill 文档和审计脚本不进站点
   - labs/exploded/SKILL.md
