@@ -136,6 +136,21 @@ defaults:
     values:
       layout: page
       permalink: /:title/
+  # lab 的 .ts/.mts/tsconfig 是源码、测试与类型，浏览器只加载生成的 .mjs。不写进 exclude：
+  # Polyglot 把 exclude 的每一项转成链接本地化正则里的否定前瞻，* 变成 .*，会跨过引号吞到整行
+  # （压缩后的整页），页面里出现 ".ts" 字样时英文页的站内链接就不再加 /en/。
+  - scope:
+      path: "labs/**/*.ts"
+    values:
+      published: false
+  - scope:
+      path: "labs/**/*.mts"
+    values:
+      published: false
+  - scope:
+      path: "labs/**/tsconfig.json"
+    values:
+      published: false
 
 sass:
   style: compressed
@@ -167,10 +182,6 @@ exclude:
   - labs/exploded/references
   - labs/exploded/scripts
   - labs/exploded/package.json
-  # lab 的 .ts/.mts/tsconfig 是源码、测试与类型，浏览器只加载生成的 .mjs；Jekyll 用不带 FNM_PATHNAME 的 File.fnmatch?，** 可跨目录
-  - "labs/**/*.ts"
-  - "labs/**/*.mts"
-  - "labs/**/tsconfig.json"
 
 jekyll-archives:
   enabled: [categories, tags]
