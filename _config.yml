@@ -167,6 +167,10 @@ exclude:
   - labs/exploded/references
   - labs/exploded/scripts
   - labs/exploded/package.json
+  # lab 的 .ts/.mts/tsconfig 是源码、测试与类型，浏览器只加载生成的 .mjs；Jekyll 用不带 FNM_PATHNAME 的 File.fnmatch?，** 可跨目录
+  - "labs/**/*.ts"
+  - "labs/**/*.mts"
+  - "labs/**/tsconfig.json"
 
 jekyll-archives:
   enabled: [categories, tags]

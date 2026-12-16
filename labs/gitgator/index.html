@@ -44,6 +44,7 @@
         <div class="try"><span id="chips-label"></span><span id="chips" class="chips"></span></div>
         <p id="reveal" class="verdict" hidden></p>
       </div>
+      <p id="load-error" class="lab-error" role="alert" hidden>终端组件没能从 cdn.jsdelivr.net 加载，实验台无法启动。The terminal could not load from cdn.jsdelivr.net, so the lab cannot start. <button class="btn" type="button" onclick="location.reload()">重新加载 / Reload</button></p>
     </section>
     <div class="work">
       <section class="term" aria-labelledby="term-title">
@@ -67,6 +68,7 @@
     </footer>
     <noscript>需要 JavaScript：终端、git 与 gitGator 判定都在你的浏览器里运行。JavaScript is required: the terminal, git and gitGator run in your browser.</noscript>
   </main>
-  <script type="module" src="./app.mjs"></script>
+  <!-- 模块图里任一 CDN 依赖取不到时，浏览器在这个 script 上触发 error，app.mjs 一行都不会执行 -->
+  <script type="module" src="./app.mjs" onerror="document.getElementById('load-error').hidden = false"></script>
 </body>
 </html>
