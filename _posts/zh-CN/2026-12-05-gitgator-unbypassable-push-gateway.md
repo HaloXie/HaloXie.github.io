@@ -17,11 +17,11 @@ toc: true
 
 我想拦的只是几个词，比如 `intranet.example.com` 这样的内网域名。GitHub 的自定义拦截规则属于 Secret Protection，[官方定价](https://github.com/security/plans)是**每个活跃提交者每月 19 美元**。还得是 Team 或 Enterprise 的组织仓库。个人账号？拿着钱也买不到。
 
-GitHub 的免费[推送保护](https://docs.github.com/en/code-security/concepts/secret-security/push-protection)（push protection）能在公开仓推送时拦住它认识的密钥，比如受支持的 AWS 凭据。跳过本地 hook 不影响 GitHub 服务器上的检查；GitHub 另有自己的放行流程。要让它检查你自己定义的模式，才需要买 [GitHub Secret Protection](https://docs.github.com/en/code-security/how-tos/secure-your-secrets/customize-leak-detection/defining-custom-patterns-for-secret-scanning)。
+GitHub 的免费[推送保护](https://docs.github.com/en/code-security/concepts/secret-security/push-protection)（push protection）能在公开仓推送时拦住它认识的密钥，比如受支持的 AWS 凭据。这项检查在 GitHub 服务器上跑，本地跳过 hook 也躲不开；误报要走 GitHub 自己的放行流程。要让它检查你自己定义的模式，才需要买 [GitHub Secret Protection](https://docs.github.com/en/code-security/how-tos/secure-your-secrets/customize-leak-detection/defining-custom-patterns-for-secret-scanning)。
 
 白天我写公司代码，晚上维护自己的博客和开源工具。两边用的是同一台电脑、同一个编辑器，还有同一个替我干活的 AI agent。它要是不小心把含内网域名的配置送进博客仓库，GitHub 不会把这个域名当成密钥拦下来。
 
-于是我做了 [gitGator](https://github.com/cognirail/gitgator)。
+于是我做了 [gitGator](https://github.com/cognirail/gitgator)：一道装在本机的推送网关。它在 Mac 上另建一个系统账号，由这个账号保管能写 GitHub 的令牌（下文叫写凭据）；每次推送先检查内容，通过了再由它转推到 GitHub。
 
 **撤掉日常账号能用的 GitHub 写凭据后，我和运行在同一账号下的 agent 都得经网关才能推送。** 这道门只管这台 Mac 上的 GitHub 推送，不管网页登录、其他设备或 CI。
 
@@ -77,7 +77,7 @@ _流程图：用 SVG 代码绘制。_
 - **每次推送都向 GitHub 查询可见性，不沿用本地清单。** 网关用自己的令牌调用 `GET /repos/<owner>/<repo>`，读取 `private` 字段。查询失败就分别等 1、2、4 秒再试，连首次查询共 4 次。仍无法确认时按公开仓扫描，不跳过关键字检查。
 - **文件里的标记不能让检查放行。** 网关不认文件里的行内放行标记，也不认调用者传来的环境变量。文件内容误报可以按仓、路径和规则登记例外，激活这项例外时仍需通过 `sudo -k` 认证。
 
-下面是用占位域名写的拦截示例。排查时先看命中位置，不要把含真实内部词的完整输出贴到公开议题。把输出里的建议当作线索，不要直接复制执行。确认为误报后，先核对仓、文件路径和规则，再用 `gitgator allow add` 登记并按提示激活。一次拦截最多给 5 条建议；提交说明、文件名或 ref 名命中时不能这样放行。
+下面是用占位域名写的拦截示例。排查时先看命中位置，不要把含真实内部词的完整输出贴到公开议题。把输出里的建议当作线索，不要直接复制执行。确认为误报后，先核对仓、文件路径和规则，再用 `gitgator allow add` 登记并按提示激活。每个命中的文件和规则组合给一条登记命令，一次最多列 5 条（示例只命中 1 处，所以只有一条）；提交说明、文件名或 ref 名命中时不能这样放行。
 
 ```text
 [gitgator] 拒绝：拦截：推往 github.com/me/blog 的内容命中 1 处敏感规则
@@ -115,7 +115,7 @@ _流程图：用 SVG 代码绘制。_
 
 ### 安装前需要确认什么
 
-需要 macOS（Apple 芯片或 Intel 均可）、Command Line Tools、Node.js 24.22.2 或更新版本，以及 GitHub 账号。用下面的安装命令前，先配好 pnpm 的全局命令目录。
+需要 macOS（Apple 芯片或 Intel 均可）、Command Line Tools、Node.js 24.22.2 或更新版本，以及 GitHub 账号。用下面的安装命令前，先配好 pnpm 的全局命令目录。安装会在 `owners` 里每个账号或组织下新建一个私有仓 `gitgator-canary`（重名就依次用 `-2`、`-3`），用来验证网关；卸载时不会删它，要删得自己到 GitHub 网页上删。
 
 首次激活会以管理员权限运行安装代码，因此你得信任下载的包和本机 Node.js。指定版本和校验哈希可以确认装的是哪份文件，不能证明代码安全。如果这台 Mac 上还有必须直推 GitHub 的脚本，先安排好迁移再装。
 
@@ -134,7 +134,7 @@ gitgator install
 
 中断后重跑 `gitgator install` 即可续上。分步安装、撤权和卸载见[对应版本的操作手册](https://github.com/cognirail/gitgator/blob/v0.2.3/docs/manual.md)。
 
-等安装第 7 步报出「全局推送改写已开」，再把仓交给 agent。光有全局改写还不够：旧写凭据如果没撤，网关就不是必经之路。
+安装过程会逐步打印「第 N 步」，等它报出「第 7 步完成：全局推送改写已开」，再把仓交给 agent。光有全局改写还不够：旧写凭据如果没撤，网关就不是必经之路。
 
 关键字表保存在 `~/.config/gitgator/keywords`，不要提交到仓库。日常加词可用 `gitgator keywords add` 并按提示激活；只保存本地文件不会改变网关的生效规则。
 
