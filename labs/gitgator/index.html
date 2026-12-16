@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- 浏览器下限 Chrome 122 / Firefox 131 / Safari 18.4：gitGator 扫描规则用了 Iterator helpers（.values().toArray()），不做降级。
+     查证：MDN browser-compat-data javascript/builtins/Iterator.json，2026-12-16。 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>gitGator 实验台</title>
+  <script src="/labs/shared/theme-bridge.js"></script>
+  <link rel="stylesheet" href="/labs/shared/theme-bridge.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xterm/xterm@6.0.0/css/xterm.css">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "isomorphic-git": "https://cdn.jsdelivr.net/npm/isomorphic-git@1.45.12/+esm",
+        "@isomorphic-git/lightning-fs": "https://cdn.jsdelivr.net/npm/@isomorphic-git/lightning-fs@4.10.5/+esm",
+        "@xterm/xterm": "https://cdn.jsdelivr.net/npm/@xterm/xterm@6.0.0/+esm",
+        "@xterm/addon-fit": "https://cdn.jsdelivr.net/npm/@xterm/addon-fit@0.11.0/+esm",
+        "@xterm/addon-unicode11": "https://cdn.jsdelivr.net/npm/@xterm/addon-unicode11@0.9.0/+esm"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main class="lab" data-tab="accounts" data-locked="true">
+    <nav class="lab-nav"><a id="back" href="/projects/gitgator/"></a><strong id="title"></strong></nav>
+    <section class="task" aria-live="polite">
+      <div id="scenarios" class="scenes" role="group"><span id="scene-label" class="scene-label"></span></div>
+      <div class="task__tools">
+        <button id="from-install" class="btn" type="button"></button>
+        <button id="reset" class="btn btn--accent" type="button"></button>
+      </div>
+      <div class="task__body">
+        <div>
+          <p class="task__text"><span id="card-title"></span><small id="card-body"></small></p>
+          <ol id="steps" class="steps"></ol>
+        </div>
+        <div class="guess" role="group">
+          <span id="predict-label" class="guess__q"></span>
+          <button id="guess-allow" class="btn" type="button" aria-pressed="false"></button>
+          <button id="guess-deny" class="btn" type="button" aria-pressed="false"></button>
+        </div>
+        <div class="try"><span id="chips-label"></span><span id="chips" class="chips"></span></div>
+        <p id="reveal" class="verdict" hidden></p>
+      </div>
+    </section>
+    <div class="work">
+      <section class="term" aria-labelledby="term-title">
+        <div class="term__bar"><i></i><i></i><i></i><span id="term-title"></span></div>
+        <div class="term__screen"><div id="terminal"></div><div id="lock" class="lock"></div></div>
+      </section>
+      <div class="tabs" role="tablist">
+        <h3 id="machine-title"></h3>
+        <button class="tab tab--term" type="button" role="tab" data-tab="term"></button>
+        <button class="tab" type="button" role="tab" data-tab="accounts"></button>
+        <button class="tab" type="button" role="tab" data-tab="repos"></button>
+        <button class="tab" type="button" role="tab" data-tab="log"></button>
+      </div>
+      <section id="panel-accounts" class="pane pane--accounts" role="tabpanel"></section>
+      <section id="panel-repos" class="pane pane--repos" role="tabpanel"></section>
+      <section id="panel-log" class="pane pane--log" role="tabpanel"></section>
+    </div>
+    <footer class="lab-foot">
+      <span><b id="version"></b> · <span id="install-state"></span><span class="lab-foot__note"> · <span id="foot"></span></span></span>
+      <span><span id="timing"></span> <a id="fullscreen" href="./" target="_blank" rel="noopener" hidden></a></span>
+    </footer>
+    <noscript>需要 JavaScript：终端、git 与 gitGator 判定都在你的浏览器里运行。JavaScript is required: the terminal, git and gitGator run in your browser.</noscript>
+  </main>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
