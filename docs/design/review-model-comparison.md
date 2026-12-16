@@ -10,6 +10,8 @@
 
 ## 结果
 
+两个模型的原始返回在 `docs/design/review-model-comparison/`：`about-*` 为关于页，`gg-*` 为 gitGator 成稿；`*-gemini-r2` 是按首轮意见改完后的 Gemini 复审，不计入下表。
+
 | 指标 | 豆包 `byteplus/doubao-seed-2-1-pro-260915` | Gemini `vertex/gemini-4-hydrogen` |
 |---|---|---|
 | 提出条数 | 13 | 24 |
