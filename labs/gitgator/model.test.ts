@@ -55,6 +55,13 @@ test('vendor build: pinned version from products.yml, refuses a missing file or 
   }
   writeFileSync(path.join(src, 'package.json'), '{"version":"0.3.0"}');
   await assert.rejects(vendor(src, path.join(root, 'out'), 'v0.2.1'), /GITGATOR_SRC is v0\.3\.0, _data\/products\.yml pins v0\.2\.1/);
+  writeFileSync(path.join(src, 'package.json'), '{"version":"0.2.1"}');
+  writeFileSync(path.join(src, 'src', 'domain/scan/byte-text.ts'), 'export function toByteText() {}\nexport const newHelper = 1;\n');
+  await assert.rejects(vendor(src, path.join(root, 'out'), 'v0.2.1'), /labs\/gitgator\/byte-text\.ts lacks exports of the gitGator version: newHelper/);
+  // 真 vendor/ 里的 byte-text 来自 lab 版，不含 Node 导入
+  const vendored = readFileSync(new URL('./vendor/domain/scan/byte-text.mjs', import.meta.url), 'utf8');
+  assert.match(vendored, /labs\/gitgator\/byte-text\.ts \(browser build replacing src\/domain\/scan\/byte-text\.ts\)/);
+  assert.doesNotMatch(vendored, /from 'node:/);
 });
 
 const github = async (machine: Machine, slug: string) => (await machine.snapshot()).github.find((r) => r.name === slug)?.commits.map((c) => c.message);

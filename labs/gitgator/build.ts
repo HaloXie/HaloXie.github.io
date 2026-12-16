@@ -3,6 +3,7 @@
 // 2. 从 GITGATOR_SRC 复制 lab 用到的 gitGator 真实判据到 vendor/（不进仓，部署时生成）：.mjs 给浏览器，同名 .mts 原文给 typecheck；
 // 3. 写 vendor/VERSION（v + GITGATOR_SRC/package.json 的 version），与 _data/products.yml 钉住的版本不等就失败。
 // 只跟值导入（import type 去类型后消失）；闭包里出现 node: 或包名导入就报错，不打补丁。
+// 唯一例外是 REPLACEMENTS：产品保留 Node 实现、lab 自带浏览器版的文件，vendor 时整份换成 lab 版。
 import { execFileSync } from 'node:child_process';
 import { access, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { stripTypeScriptTypes } from 'node:module';
@@ -22,6 +23,9 @@ export const ENTRIES = [
   'app/push-log.ts',
   'i18n/catalog.ts',
 ];
+
+/** src 下的相对路径 → lab 目录里替代它的浏览器版；只此一项，加项要先确认产品那边不能做成浏览器安全 */
+export const REPLACEMENTS: Readonly<Record<string, string>> = { 'domain/scan/byte-text.ts': 'byte-text.ts' };
 
 const IMPORT = /(?:^|[\s;])(?:import|export)\s*(?:[^'";]*?\sfrom\s*)?'([^']+)'/g;
 const TS_IMPORT = /(from\s*'\.[^']*)\.ts'/g;
@@ -55,7 +59,8 @@ export async function vendor(sourceRoot: string, outRoot: string, pinned: string
     const relative = queue.shift() as string;
     if (seen.has(relative)) continue;
     seen.add(relative);
-    const source = await readFile(path.join(src, relative), 'utf8');
+    const replacement = REPLACEMENTS[relative];
+    const source = replacement === undefined ? await readFile(path.join(src, relative), 'utf8') : await replaced(path.join(src, relative), replacement);
     const code = stripTypeScriptTypes(source);
     for (const [, specifier] of code.matchAll(IMPORT)) {
       if (!specifier.startsWith('.')) {
@@ -86,7 +91,8 @@ export async function vendor(sourceRoot: string, outRoot: string, pinned: string
   await rm(outRoot, { recursive: true, force: true });
   for (const [relative, code, source] of files) {
     const target = path.join(outRoot, relative.replace(/\.ts$/, ''));
-    const header = `// Generated from gitGator ${version} (${commit.slice(0, 12)}) src/${relative}; do not edit.\n`;
+    const origin = relative in REPLACEMENTS ? `labs/gitgator/${REPLACEMENTS[relative]!} (browser build replacing src/${relative})` : `src/${relative}`;
+    const header = `// Generated from gitGator ${version} (${commit.slice(0, 12)}) ${origin}; do not edit.\n`;
     await mkdir(path.dirname(target), { recursive: true });
     await writeFile(`${target}.mjs`, header + code);
     await writeFile(`${target}.mts`, header + source);
@@ -96,9 +102,20 @@ export async function vendor(sourceRoot: string, outRoot: string, pinned: string
     await mkdir(path.dirname(target), { recursive: true });
     await writeFile(target, `// Generated from gitGator ${version} (${commit.slice(0, 12)}) src/${relative}; types only, do not edit.\n${source}`);
   }
-  await writeFile(path.join(outRoot, 'source.json'), `${JSON.stringify({ version, commit, dirty, files: files.map(([f]) => f).sort() }, null, 2)}\n`);
+  await writeFile(path.join(outRoot, 'source.json'), `${JSON.stringify({ version, commit, dirty, files: files.map(([f]) => f).sort(), replaced: REPLACEMENTS }, null, 2)}\n`);
   await writeFile(path.join(outRoot, 'VERSION'), `${version}\n`);
   return { files: files.map(([f]) => f), version };
+}
+
+const EXPORT = /^export\s+(?:async\s+)?(?:function\*?|const|let|class|type|interface)\s+(\w+)/gm;
+
+/** 读 lab 版；它必须导出产品版的全部名字，否则闭包里别的文件会拿到 undefined */
+async function replaced(productFile: string, labFile: string): Promise<string> {
+  const exports = (text: string): Set<string> => new Set([...text.matchAll(EXPORT)].map(([, name]) => name!));
+  const lab = await readFile(new URL(`./${labFile}`, import.meta.url), 'utf8');
+  const missing = [...exports(await readFile(productFile, 'utf8'))].filter((name) => !exports(lab).has(name));
+  if (missing.length > 0) throw new Error(`labs/gitgator/${labFile} lacks exports of the gitGator version: ${missing.join(', ')}`);
+  return lab;
 }
 
 if (import.meta.main) {
@@ -110,5 +127,6 @@ if (import.meta.main) {
   if (sourceRoot === undefined || sourceRoot === '') throw new Error('set GITGATOR_SRC to a gitGator checkout of the version pinned in _data/products.yml');
   const pinned = pinnedVersion(await readFile(new URL('../../_data/products.yml', import.meta.url), 'utf8'));
   const { files, version } = await vendor(sourceRoot, new URL('./vendor', import.meta.url).pathname, pinned);
+  for (const [product, lab] of Object.entries(REPLACEMENTS)) console.log(`replaced src/${product} with labs/gitgator/${lab} (browser build; gitGator keeps the Node one)`);
   console.log(`vendored gitGator ${version}: ${String(files.length)} files`);
 }
