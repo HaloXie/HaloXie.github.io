@@ -123,6 +123,9 @@
     {% I18n_Headers %}
   {% endif %}
 
+  {%- capture feed_url -%}{{ site.url }}{{ site.baseurl }}{% if site.active_lang != site.default_lang %}/{{ site.active_lang }}{% endif %}/feed.xml{%- endcapture -%}
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" {% static_href %}href="{{ feed_url }}"{% endstatic_href %}>
+
   {%- if site.social.fediverse_handle %}
     <!-- Fediverse handle/creator -->
     <meta name="fediverse:creator" content="{{ site.social.fediverse_handle }}">

@@ -33,11 +33,8 @@
       return;
     }
 
-    const storedPreference = readPreference();
-    const browserLanguage = navigator.languages?.[0] || navigator.language || '';
-    const preferredLanguage = storedPreference || (/^zh(?:-|$)/i.test(browserLanguage) ? 'zh' : 'en');
-
-    if (preferredLanguage === 'en') {
+    /* Only an explicit language choice redirects; guessing from the browser would send crawlers away from the zh root. */
+    if (readPreference() === 'en') {
       window.location.replace(englishRootPath + window.location.search + window.location.hash);
     }
   })();

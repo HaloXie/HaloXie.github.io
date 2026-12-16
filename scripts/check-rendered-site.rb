@@ -814,14 +814,14 @@ SITE.glob("**/*.html").each do |path|
     "const englishRootPath = \"/en/\"",
     "event.target.closest('a[data-language-preference]')",
     "window.location.pathname !== rootPath",
-    "navigator.languages?.[0] || navigator.language",
-    "/^zh(?:-|$)/i.test(browserLanguage)",
+    "if (readPreference() === 'en')",
     "window.location.replace(englishRootPath + window.location.search + window.location.hash)"
   ]
   missing_preference_contract = preference_contract.reject { |fragment| preference_source.include?(fragment) }
   unless missing_preference_contract.empty?
     errors << "#{relative}: incomplete language preference contract #{missing_preference_contract.inspect}"
   end
+  errors << "#{relative}: root must not redirect by browser language" if preference_source.include?("navigator.language")
   errors << "#{relative}: language preference script contains a template placeholder" if preference_source.match?(/{{|{%|:THEME/)
 
   prefix = relative.to_s.start_with?("en/") ? "/en" : ""
