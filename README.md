@@ -8,6 +8,8 @@
 
 ```bash
 bundle install
+ruby scripts/fetch-products.rb   # 检出 _data/products.yml 里各产品钉住的 version 到 _products/<id>/source/ 并跑关联 lab 的 vendor 构建，构建前必跑
+ruby scripts/install-hooks.rb    # 一次性：装仓内 pre-push，产品发了新的 minor/major 版本而博客还没跟进时拦推送（自测：ruby scripts/test-product-versions.rb）
 bundle exec jekyll serve
 ```
 

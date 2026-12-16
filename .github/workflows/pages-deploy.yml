@@ -69,6 +69,9 @@ jobs:
       - name: Verify source content and images
         run: ruby scripts/check-content-images.rb
 
+      - name: Check out pinned product versions and build their labs
+        run: ruby scripts/fetch-products.rb
+
       - name: Build site
         run: bundle exec jekyll b -d "_site${{ steps.pages.outputs.base_path }}"
         env:
@@ -79,6 +82,9 @@ jobs:
 
       - name: Verify rendered localization
         run: bundle exec ruby scripts/check-rendered-site.rb
+
+      - name: Verify product pages and labs match pinned versions
+        run: bundle exec ruby scripts/check-product-versions.rb
 
       - name: Test site
         run: |
