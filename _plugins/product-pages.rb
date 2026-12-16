@@ -40,6 +40,7 @@ module Halo
           "product_id" => id,
           "product_page" => kind,
           "product_release" => release,
+          "product_repo_url" => product.fetch("repo").delete_suffix(".git"),
           # The tag-relative directory of the source file, for link rewriting.
           "product_source" => source,
           # Product docs are data from another repo: never evaluate them as Liquid.

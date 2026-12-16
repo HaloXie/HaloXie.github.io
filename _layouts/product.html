@@ -9,7 +9,7 @@ layout: default
 {% assign product = site.data.products | where: 'id', page.product_id | first %}
 {% assign release = page.product_release %}
 {% assign base_path = '/projects/' | append: product.id | append: '/' %}
-{% assign repo_url = product.repo | remove: '.git' %}
+{% assign repo_url = page.product_repo_url %}
 {% capture release_tag %}<a href="{{ repo_url }}/tree/{{ release.tag }}" target="_blank" rel="noopener noreferrer"><code data-product-version="{{ release.tag }}">{{ release.tag }}</code></a>{% endcapture %}
 
 <article class="px-1{% if page.product_page == 'docs' %} product-manual{% endif %}">
@@ -64,12 +64,54 @@ layout: default
           <h3>{% if active_lang == 'en' %}Source{% else %}源码{% endif %}</h3>
           <span class="project-card__cta">{% if active_lang == 'en' %}View repository{% else %}查看仓库{% endif %} <span aria-hidden="true">↗</span></span>
         </a>
+        {% if product.npm %}
+          <a class="project-card" href="https://www.npmjs.com/package/{{ product.npm }}" target="_blank" rel="noopener noreferrer">
+            <div class="project-card__topline"><span>NPM</span><span>{{ product.npm }}</span></div>
+            <h3>{% if active_lang == 'en' %}npm package{% else %}npm 包{% endif %}</h3>
+            <span class="project-card__cta">{% if active_lang == 'en' %}View on npm{% else %}查看 npm 包页{% endif %} <span aria-hidden="true">↗</span></span>
+          </a>
+        {% endif %}
       </div>
     </section>
 
+    {% if product.npm %}
+      {% assign npm_url = 'https://www.npmjs.com/package/' | append: product.npm %}
+      <section class="project-group" aria-labelledby="product-downloads-title">
+        <div class="project-group__heading">
+          <span>02</span>
+          <div>
+            <h2 id="product-downloads-title">{% if active_lang == 'en' %}npm downloads{% else %}npm 下载量{% endif %}</h2>
+            <p>{% if active_lang == 'en' %}Since release, from the npm registry.{% else %}发布以来的下载量，数据来自 npm registry。{% endif %}</p>
+          </div>
+        </div>
+        <figure class="product-downloads" data-npm="{{ product.npm }}" data-lang="{{ active_lang }}"
+          data-label-chart="{% if active_lang == 'en' %}npm downloads of {{ product.npm }} since release; use the arrow keys to read each point{% else %}{{ product.npm }} 发布以来的 npm 下载量；用左右方向键逐点读数{% endif %}"
+          data-label-week="{% if active_lang == 'en' %}week ending %s{% else %}截至 %s 的一周{% endif %}"
+          data-label-day="%s"
+          data-caption-daily="{% if active_lang == 'en' %}Daily since release, from the npm registry.{% else %}发布以来按天汇总，数据来自 npm registry。{% endif %}"
+          data-caption-weekly="{% if active_lang == 'en' %}Weekly since release, from the npm registry.{% else %}发布以来按周汇总，数据来自 npm registry。{% endif %}"
+          data-column-day="{% if active_lang == 'en' %}Day{% else %}日期{% endif %}"
+          data-column-week="{% if active_lang == 'en' %}Week ending{% else %}周截止日{% endif %}"
+          data-label-unavailable="{% if active_lang == 'en' %}Downloads are unavailable right now.{% else %}下载量暂不可用。{% endif %}">
+          <p class="product-downloads__status"><span>{% if active_lang == 'en' %}Loading downloads…{% else %}正在加载下载量…{% endif %}</span> <a href="{{ npm_url }}" target="_blank" rel="noopener noreferrer">npmjs.com/package/{{ product.npm }} <span aria-hidden="true">↗</span></a></p>
+          <div class="product-downloads__body" hidden>
+            <div class="product-downloads__plot"><div class="product-downloads__tooltip" hidden></div></div>
+            <details class="product-downloads__table">
+              <summary>{% if active_lang == 'en' %}Show the data table{% else %}查看数据表{% endif %}</summary>
+              <table>
+                <thead><tr><th>{% if active_lang == 'en' %}Week ending{% else %}周截止日{% endif %}</th><th>{% if active_lang == 'en' %}Downloads{% else %}下载量{% endif %}</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </details>
+          </div>
+        </figure>
+        <script defer src="{{ '/assets/js/ui/product-downloads.js' | relative_url }}"></script>
+      </section>
+    {% endif %}
+
     <section class="project-group" aria-labelledby="product-posts-title">
       <div class="project-group__heading">
-        <span>02</span>
+        <span>{% if product.npm %}03{% else %}02{% endif %}</span>
         <div>
           <h2 id="product-posts-title">{% if active_lang == 'en' %}Articles{% else %}相关文章{% endif %}</h2>
         </div>

@@ -7,6 +7,8 @@
 - id: gitgator
   name: gitGator
   repo: https://github.com/cognirail/gitgator.git
+  # Optional: the npm package name; when set, the hub shows a link to its npm page and a weekly downloads chart.
+  npm: gitgator
   version: 0.2.3
   docs:
     zh-CN: docs/manual.md
