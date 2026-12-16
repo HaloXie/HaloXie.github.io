@@ -40,22 +40,22 @@ GitHub 把检查放在服务器上；gitGator 把检查放在另一个本机账�
 ![拉取用 Keychain 里的只读令牌直连 GitHub。推送经全局改写后按主机分流：GitHub 仓经网关检查，通过才转推；放行主机原样推送，其余拒绝。本地路径不改写。](/assets/img/gitgator-unbypassable-push-gateway/push-gateway-flow.webp)
 _流程图：用 SVG 代码绘制。_
 
-1. **日常账号交出写凭据。** 安装脚本会创建隐藏的 `gitgator` 系统用户，登录 shell 设为 `/usr/bin/false`。GitHub 个人访问令牌（PAT）存在它的家目录，目录权限是 `700`，日常账号读不到。撤掉本机 SSH 公钥对应的 GitHub 授权和其他写令牌，安装脚本也会退出本机 GitHub CLI 的登录；之后再确认 SSH、HTTPS、API 三条直写路径都被拒。
-2. **全局配置只改推送地址，不改 `origin`。** Git 用 `pushInsteadOf` 把推送地址改写成 `gitgator::<原地址>`，交给 `git-remote-gitgator` 按主机分流。不用逐仓接入，新 clone 的仓也走同一套规则。推 GitHub 才进入网关；其他主机只有在 `pass_hosts` 里才原样放行、不扫描，否则拒绝。本地路径不改写。GitLab 主机写进 `gitlab_hosts` 后也走同一个网关，本文只讲 GitHub。
-3. **免密的是网关入口，不是整个账号。** sudoers（sudo 授权表）只对 `receive`（推送）、`check`（自检）和 `visibility`（查可见性）免密，没有拉取入口。网关丢掉调用者带来的环境变量，检查目标是否符合 `github.com/<owner>/<repo>`，以及 `<owner>` 是否在 `owners`（允许经网关写入的账号或组织）里。检查不通过就拒绝。
-4. **日常账号不能直接改动生效的代码和规则。** 两者由 root 管理。更新时先确认要装的版本和提交，再由 CLI 调用 `sudo -k` 激活，不沿用缓存的 sudo 授权。root 会重算清单哈希，确认待激活内容与准备好的候选一致；这一步不判断候选代码是否可信。
+1. **日常账号交出写凭据。** 安装脚本会创建隐藏的 `gitgator` 系统用户，登录 shell 设为 `/usr/bin/false`。GitHub 个人访问令牌（PAT）存在它的家目录，目录权限是 `700`，日常账号读不到。你按提示在网页撤掉本机 SSH 公钥对应的 GitHub 授权和其他写令牌，安装脚本退出本机 GitHub CLI 的登录，再确认 SSH、HTTPS、API 三条直写路径都被拒。
+2. **全局配置只改推送地址，不改 `origin`。** Git 用 `pushInsteadOf` 把推送地址改写成 `gitgator::<原地址>`，交给 `git-remote-gitgator` 按主机分流。不用逐仓接入，新 clone 的仓也走同一套规则。推 GitHub 才进入网关（GitLab 主机写进 `gitlab_hosts` 后也走同一个网关，本文只讲 GitHub）；其他主机只有在 `pass_hosts` 里才原样放行、不扫描，否则拒绝。本地路径不改写。
+3. **免密的是网关入口，不是整个账号。** sudoers（sudo 授权表）只对 `receive`（推送）、`check`（自检）和 `visibility`（查可见性）免密，没有拉取入口。网关启动时清空调用者带来的环境变量，检查目标是否符合 `github.com/<owner>/<repo>`，以及 `<owner>` 是否在 `owners`（允许经网关写入的账号或组织）里。检查不通过就拒绝。
+4. **日常账号不能直接改动生效的代码和规则。** 两者由 root 管理。更新时你先确认要装的版本和提交，再由 CLI 调用 `sudo -k` 激活，不沿用缓存的 sudo 授权。root 会重算文件清单的哈希，确认待激活的文件就是刚才准备好的那个版本；这一步只核对文件没被换掉，不判断这个版本的代码是否可信。
 
 把检查移到网关后，日常账号还能做什么？
 
 | 绕过方式 | 结果 |
 | --- | --- |
 | 跳过或更换客户端 hook | 检查不在客户端，网关仍会检查 |
-| 本地配置不再把推送交给网关 | 安装验收通过且没有重新引入写凭据时，直推仍会失败；`gitgator doctor` 可检查配置漂移 |
+| 本地配置不再把推送交给网关 | 安装验收通过且没有重新引入写凭据时，直推仍会失败；`gitgator doctor` 可检查这类配置是否被改过 |
 | 绕过网关，直接用本机 SSH 凭据推 GitHub | 被拒：已从 GitHub 撤掉本机公钥对应的授权 |
 | 用本机凭据直接调用写入 API | 安装会退出本机 `gh` 并验证直写被拒；以后也不要把写令牌留在这台机器上 |
 | 读 gitgator 的 PAT | 读不到：普通账号进不了它的家目录 |
-| 改网关代码或关键字表 | 改不了：root 所有 |
-| 日常账号能修改某个网关依赖 | 推送和查可见性前，网关先校验会运行或读入的文件及其上级目录；校验失败就拒绝，不带写凭据继续运行 |
+| 改网关代码或关键字表 | 改不了：归 root 所有 |
+| 改网关运行或读取的依赖文件 | 推送和查可见性前，网关先校验这些文件及其上级目录；校验失败就拒绝推送，不会带着写凭据继续运行 |
 
 ## 三、拦什么
 
@@ -65,17 +65,17 @@ _流程图：用 SVG 代码绘制。_
 | 你的关键字表 | 拦 | 不检查这张表 |
 | 新提交的身份（author 与 committer） | 校验 | 校验 |
 
-身份校验能拦住新提交误用的姓名或邮箱。在 fork 仓中，网关已经识别为来自上游的提交会跳过这一步。
+身份校验能拦住新提交误用的姓名或邮箱。在 fork 仓中，网关识别出来自上游的提交，就跳过这一步。
 
-扫描只能识别工具支持的密钥格式和你填进表里的关键字，不保证找出所有敏感内容。**把私有仓改成公开时，gitGator 不会补查历史。** 公开前仍要单独审查；真密钥已经泄漏，先吊销并换新，不能只删那次提交。
+扫描只能识别工具支持的密钥格式和你填进表里的关键字，不保证找出所有敏感内容。**把私有仓改成公开时，gitGator 不会补查历史。** 公开前仍要单独审查；如果真实密钥已经泄漏，先吊销并换新，不能只删那次提交。
 
 几个细节决定了它用起来烦不烦：
 
 - **重点扫这次新送到 GitHub 的内容。** 提交说明、提交身份、文件名、文件内容、附注 tag 和 ref（分支或标签的引用）名都在检查范围内。扫描文件内容和文件名时，网关会跳过目的地同路径旧版本里已有的行；换了路径或找不到旧版本，就按新内容检查。网关会读取二进制文件的原始内容，也会检查 Git LFS 指针对应的文件。读不到 LFS 文件就拒收。
 - **每次推送都向 GitHub 查询可见性，不沿用本地清单。** 网关用自己的令牌调用 `GET /repos/<owner>/<repo>`，读取 `private` 字段。查询失败就分别等 1、2、4 秒再试，连首次查询共 4 次。仍无法确认时按公开仓扫描，不跳过关键字检查。
-- **文件里的标记不能让检查放行。** 行内放行标记网关一概不认，调用者传来的环境变量也不认。文件内容误报可以按仓、路径和规则登记例外，激活这项例外时仍需通过 `sudo -k` 认证。
+- **网关不认文件里的放行标记。** 行内放行标记网关一概不认，调用者传来的环境变量也不认。文件内容误报可以按仓、路径和规则登记例外，激活这项例外时仍需通过 `sudo -k` 认证。
 
-下面是用占位域名写的拦截示例。排查时先看命中位置，不要把含真实内部词的完整输出贴到公开议题。把输出里的建议当作线索，不要直接复制执行。确认为误报后，先核对仓、文件路径和规则，再用 `gitgator allow add` 登记并按提示激活。每个命中的文件和规则组合给一条登记命令，一次最多列 5 条（示例只命中 1 处，所以只有一条）；提交说明、文件名或 ref 名命中时不能这样放行。
+下面是用占位域名写的拦截示例：
 
 ```text
 [gitgator] 拒绝：拦截：推往 github.com/me/blog 的内容命中 1 处敏感规则
@@ -86,6 +86,8 @@ _流程图：用 SVG 代码绘制。_
     gitgator allow add github.com/me/blog _config.yml kw:intranet.example.com
 ```
 
+排查时先看命中位置，不要把含真实内部词的完整输出贴到公开 issue。输出里附带的登记命令只是线索，不要没核对就复制执行。确认为误报后，先核对仓、文件路径和规则，再用 `gitgator allow add` 登记并按提示激活。每个命中的文件和规则组合给一条登记命令，一次最多列 5 条（示例只命中 1 处，所以只有一条）；提交说明、文件名或 ref 名命中时不能这样放行。
+
 想先看看自己的推送会被怎样处理，可以打开 [gitGator 在线实验台](/labs/gitgator/)：先猜结果，再在网页终端里推送，看网关是放行还是拦下。实验台的判定逻辑、规则和拒绝文案取自 gitGator 源码。
 
 ## 四、不确定就不放行
@@ -94,20 +96,22 @@ _流程图：用 SVG 代码绘制。_
 
 所以转推放在 pre-receive 里做，并且以 GitHub 为唯一事实源：
 
-1. 推送进入网关后，它先从 GitHub 刷新缓存。随后 `pre-receive`（Git 更新引用前运行的 hook）读取 GitHub 的 refs 快照，把本次要更新的引用旧值与 GitHub 的当前值比较。如果有人在这期间更新了分支，快照和旧值对不上，网关就拒收。遇到分支落后，先在工作仓 `git pull --rebase`，解决冲突再推；这次拉取直连 GitHub，不经过网关。读不到快照也不转推。
+1. 推送进入网关后，它先从 GitHub 刷新缓存。随后 `pre-receive`（Git 更新引用前运行的 hook）读取 GitHub 的 refs 快照，把本次要更新的引用旧值与 GitHub 的当前值比较。如果刷新缓存之后又有人更新了这个分支，快照和旧值对不上，网关就拒收；读不到快照也不转推。遇到分支落后，先在工作仓 `git pull --rebase`，解决冲突再推；这次拉取直连 GitHub，不经过网关。
 2. 用 `git push --atomic --force-with-lease` 转推，租约值就是刚才的快照。多个分支一起推时，GitHub 拒其中一个，就全部不更新。
-3. GitHub 明确拒收，整次推送失败；这批待推引用不会写入网关缓存。第 1 步从 GitHub 拉来的缓存刷新不受影响。
+3. GitHub 明确拒收，整次推送失败；这批待推引用不会写入网关缓存。第 1 步刷新进缓存的 GitHub 内容照常保留。
 4. 网络超时、拿不到明确结果，就再读一次 GitHub 核对：这次要更新或删除的每个 ref 都达到预期，才算成功。否则报「结果未知」：先 fetch 核对这些分支或标签，**不要直接重推**。如果推的是删除，要确认 GitHub 上的引用是否还在，不能拿本地留着的引用当证据。
 
 不能等网关更新完分支再转推。[Git 不会用 `post-receive` 的退出码改变推送结果](https://git-scm.com/docs/githooks#post-receive)：它能把消息传给客户端，但转推失败时，本地仍可能报成功。
 
 ## 五、装上它要付出什么
 
-- **慢。** 网关每次推送前都要从 GitHub 刷新缓存，再检查并转推。12 月 16 日我用 0.2.1 推了 4 次（它的判据与 0.2.3 相同），每次 1 到 2 个提交，网关日志记下的检查与转推耗时是 6 到 10 秒；这不含推送前的缓存刷新，也不是整条 `git push` 的耗时。
-- **网关坏了，`owners` 里的 GitHub 仓就推不出去。** 用 `gitgator doctor` 自检，`--fix` 会逐项问过再修；排查某次推送时用 `gitgator log` 看分流和网关记录。卸载前先用 `gitgator uninstall --dry-run` 看会动哪些配置。正式卸载时，它会提示你到网页删掉网关写令牌，核到令牌失效才继续；卸载不会恢复你原来撤掉的写授权。
-- **你的账号不再有带写权限的 `gh` 登录。** 建仓、改设置、合并拉取请求要改走网页。`fetch`、`pull`、`clone` 仍直连 GitHub：凭据助手按 owner 从 Keychain 取 Contents 只读令牌；`gh-read` 读 GitHub API 也用这个令牌。只读令牌不能推代码，但能读获准的私有仓；这不是保护私有代码不被读取的沙箱。
+- **慢。** 网关每次推送前都要从 GitHub 刷新缓存，再检查并转推。12 月 16 日我用 0.2.1 推了 4 次（它的检查规则与 0.2.3 相同），每次 1 到 2 个提交，网关日志记下的检查与转推耗时是 6 到 10 秒；这不含推送前的缓存刷新，也不是整条 `git push` 的耗时。
+- **网关坏了，`owners` 里的 GitHub 仓就推不出去。** 用 `gitgator doctor` 自检，`--fix` 会逐项问过再修；排查某次推送时用 `gitgator log` 看分流和网关记录。卸载前先用 `gitgator uninstall --dry-run` 看会动哪些配置。正式卸载时，它会提示你到网页删掉网关写令牌，确认令牌失效后才继续；卸载不会恢复你原来撤掉的写授权。
+- **你的账号不再保留带写权限的 `gh` 登录。** 建仓、改设置、合并 PR 要改走网页。`fetch`、`pull`、`clone` 仍直连 GitHub：凭据助手按 owner 从 Keychain 取 Contents 只读令牌；`gh-read` 读 GitHub API 也用这个令牌。只读令牌不能推代码，但能读授权给它的私有仓；这不是保护私有代码不被读取的沙箱。
 
-浏览器不受这道门管：登录后，仍能直接在 GitHub 网页上改文件。新增 SSH 公钥或签发令牌通常要进入 [GitHub sudo mode](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/sudo-mode) 重新认证；进入后，2 小时内不用再次认证。我的做法是让 agent 用一个独立、没登录 GitHub 的浏览器配置。这只是使用约定，不是 gitGator 强制的隔离。**本机管理员能改网关，账号所有者也能重新签发写凭据。**
+浏览器不受这道门管：登录后，仍能直接在 GitHub 网页上改文件。新增 SSH 公钥或签发令牌通常要进入 [GitHub sudo mode](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/sudo-mode) 重新认证；进入后，2 小时内不用再次认证。我的做法是让 agent 用一个独立、没登录 GitHub 的浏览器配置文件（profile）。这只是使用约定，不是 gitGator 强制的隔离。
+
+还有两条边界 gitGator 管不到：**本机管理员能改网关，GitHub 账号所有者也能重新签发写凭据。**
 
 ## 六、从 npm 安装
 
@@ -117,11 +121,11 @@ _流程图：用 SVG 代码绘制。_
 
 首次激活会以管理员权限运行安装代码，因此你得信任下载的包和本机 Node.js。指定版本和校验哈希可以确认装的是哪份文件，不能证明代码安全。如果这台 Mac 上还有必须直推 GitHub 的脚本，先安排好迁移再装。
 
-网关写令牌是 [classic PAT](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-personal-access-token-classic)，需要 `repo` 和 `workflow` 两项权限。**`owners` 限制网关接受哪些推送。令牌能访问哪些仓库，仍由 GitHub 和组织的权限设置决定。** 如果组织不允许 classic PAT，或账号能访问你不愿让这枚令牌触达的仓，不要装。令牌只在你自己的终端按安装提示输入，不粘贴进聊天、脚本或公开议题。
+网关写令牌是 [classic PAT](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-personal-access-token-classic)，需要 `repo` 和 `workflow` 两项权限。**`owners` 限制网关接受哪些推送。令牌能访问哪些仓库，仍由 GitHub 和组织的权限设置决定。** 如果组织不允许 classic PAT，或账号能访问你不愿让这枚令牌访问的仓，不要装。令牌只在你自己的终端按安装提示输入，不粘贴进聊天、脚本或公开 issue。
 
 ### 安装与验收
 
-下例安装 npm 上的 `0.2.3`，可先看[同版本的 GitHub 发布页](https://github.com/cognirail/gitgator/releases/tag/v0.2.3)。最新版本、手册和更新记录集中在 [gitGator 产品页](/projects/gitgator/)。在自己的终端、用日常账号运行，不要在命令前加 `sudo`；需要管理员确认时，CLI 会提示。
+下面以安装 npm 上的 `0.2.3` 为例，安装前可先看[同版本的 GitHub 发布页](https://github.com/cognirail/gitgator/releases/tag/v0.2.3)。最新版本、手册和更新记录集中在 [gitGator 产品页](/projects/gitgator/)。在自己的终端、用日常账号运行，不要在命令前加 `sudo`；需要管理员确认时，CLI 会提示。
 
 ```sh
 pnpm add -g gitgator@0.2.3

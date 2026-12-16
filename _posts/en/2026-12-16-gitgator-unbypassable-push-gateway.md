@@ -41,21 +41,21 @@ GitHub runs its check on its servers; gitGator runs it in another local account.
 _Flow diagram: drawn in SVG._
 
 1. **The everyday account gives up its write credentials.** The installer creates a hidden `gitgator` system user whose login shell is `/usr/bin/false`. The GitHub personal access token (PAT) lives in that user's home directory with permissions `700`, so the everyday account cannot read it. You revoke the GitHub authorization tied to this machine's SSH public key and any other write tokens, and the installer also logs out of GitHub CLI on this machine. It then confirms that direct writes over SSH, HTTPS and the API are all refused.
-2. **Global config rewrites only the push URL, not `origin`.** Git uses `pushInsteadOf` to rewrite push URLs to `gitgator::<original URL>`, and `git-remote-gitgator` routes them by host. There is no per-repository setup, and newly cloned repositories follow the same rules. Only pushes to GitHub enter the gateway; other hosts are pushed as is, without a scan, only if they are listed in `pass_hosts`, and are refused otherwise. Local paths are not rewritten. GitLab hosts listed in `gitlab_hosts` also go through the same gateway; this post covers GitHub only.
+2. **Global config rewrites only the push URL, not `origin`.** Git uses `pushInsteadOf` to rewrite push URLs to `gitgator::<original URL>`, and `git-remote-gitgator` routes them by host. There is no per-repository setup, and newly cloned repositories follow the same rules. Only pushes to GitHub enter the gateway (GitLab hosts listed in `gitlab_hosts` also go through it; this post covers GitHub only); other hosts are pushed as is, without a scan, only if they are listed in `pass_hosts`, and are refused otherwise. Local paths are not rewritten.
 3. **The password-free entry is the gateway, not the whole account.** sudoers (the sudo authorization table) allows only `receive` (push), `check` (self-test) and `visibility` (repository visibility lookup) without a password; there is no pull entry. The gateway drops the environment variables the caller brings along and checks that the target matches `github.com/<owner>/<repo>` and that `<owner>` is in `owners` (the accounts or organizations allowed to be written through the gateway). Anything that fails these checks is refused.
-4. **The everyday account cannot directly change the code and rules that are in effect.** Both are managed by root. An update first pins the version and commit to install; the CLI then activates it with `sudo -k`, so a cached sudo session is not reused. Root recomputes the manifest hash to confirm that what gets activated matches the prepared candidate; this step does not judge whether the candidate code is trustworthy.
+4. **The everyday account cannot directly change the code and rules that are in effect.** Both are managed by root. For an update, you first confirm the version and commit to install; the CLI then activates it with `sudo -k`, so a cached sudo session is not reused. Root recomputes the hash of the file manifest to confirm that the files being activated are the version just prepared; this step only checks that the files were not swapped, not whether that version's code is trustworthy.
 
 With the check moved into the gateway, what can the everyday account still do?
 
 | Bypass attempt | Result |
 | --- | --- |
 | Skip or replace the client hook | The check is not on the client; the gateway still runs it |
-| Change local config so pushes no longer go to the gateway | If the install passed its checks and no write credential has been brought back, a direct push still fails; `gitgator doctor` detects config drift |
+| Change local config so pushes no longer go to the gateway | If the install passed its checks and no write credential has been brought back, a direct push still fails; `gitgator doctor` checks whether that config has been changed |
 | Skip the gateway and push to GitHub with this machine's SSH credential | Refused: the GitHub authorization for this machine's public key has been revoked |
 | Call the write API directly with a local credential | The installer logs out of local `gh` and verifies that direct writes are refused; do not leave a write token on this machine afterwards |
 | Read gitgator's PAT | Not possible: a normal account cannot enter its home directory |
 | Change the gateway code or the keyword list | Not possible: owned by root |
-| The everyday account can modify something the gateway depends on | Before a push or a visibility lookup, the gateway verifies the files it will run or read and their parent directories; if that fails, it refuses instead of running on with the write credential |
+| Modify a file the gateway runs or reads | Before a push or a visibility lookup, the gateway verifies those files and their parent directories; if that fails, it refuses the push instead of running on with the write credential |
 
 ## What it blocks
 
@@ -73,9 +73,9 @@ A few details decide whether it is annoying to live with:
 
 - **It focuses on what this push newly sends to GitHub.** Commit messages, commit identities, file names, file contents, annotated tags and ref names (the names of branches and tags) are all checked. When scanning file contents and names, the gateway skips lines that already exist in the old version of the same path at the destination; if the path changed or there is no old version, it checks the content as new. The gateway reads the raw bytes of binary files and also checks the files behind Git LFS pointers. If it cannot read an LFS file, it refuses the push.
 - **Every push asks GitHub for the repository's visibility instead of trusting a local list.** The gateway calls `GET /repos/<owner>/<repo>` with its own token and reads the `private` field. If the lookup fails, it retries after 1, 2 and 4 seconds, four attempts in total including the first. If visibility still cannot be confirmed, it scans the push as public and does not skip the keyword check.
-- **Markers in files cannot make the check pass.** The gateway ignores all inline allow markers, and it also ignores environment variables passed by the caller. A false positive in file contents can be registered as an exception by repository, path and rule; activating that exception still requires `sudo -k` authentication.
+- **The gateway ignores allow markers written in files.** The gateway ignores all inline allow markers, and it also ignores environment variables passed by the caller. A false positive in file contents can be registered as an exception by repository, path and rule; activating that exception still requires `sudo -k` authentication.
 
-Below is an example of a block, written with a placeholder domain. When you investigate, look at where it matched first, and do not paste full output containing real internal words into a public issue. Treat the suggestions in the output as leads, not commands to copy and run. Once you are sure it is a false positive, check the repository, file path and rule, then register it with `gitgator allow add` and activate it as prompted. You get one registration command per matched file and rule, with at most 5 listed at a time (the example has only one match, so only one command); matches in commit messages, file names or ref names cannot be allowed this way.
+Below is an example of a block, written with a placeholder domain:
 
 ```text
 [gitgator] refused: blocked: content pushed to github.com/me/blog matched 1 sensitive rules
@@ -86,6 +86,8 @@ Below is an example of a block, written with a placeholder domain. When you inve
     gitgator allow add github.com/me/blog _config.yml kw:intranet.example.com
 ```
 
+When you investigate, look at where it matched first, and do not paste full output containing real internal words into a public issue. The registration command in the output is only a lead; do not copy and run it before checking. Once you are sure it is a false positive, check the repository, file path and rule, then register it with `gitgator allow add` and activate it as prompted. You get one registration command per matched file and rule, with at most 5 listed at a time (the example has only one match, so only one command); matches in commit messages, file names or ref names cannot be allowed this way.
+
 To see how your own pushes would be handled before installing anything, open the [gitGator online lab](/labs/gitgator/): guess the outcome first, then push in the browser terminal and see whether the gateway lets it through or blocks it. The lab's verdict logic, rules and refusal messages come from the gitGator source code.
 
 ## When in doubt, refuse
@@ -94,9 +96,9 @@ The gateway sits between you and GitHub. The worst failure is not a wrong block 
 
 So forwarding happens inside pre-receive, with GitHub as the single source of truth:
 
-1. When a push reaches the gateway, it first refreshes its cache from GitHub. Then `pre-receive` (the hook Git runs before updating refs) reads a snapshot of GitHub's refs and compares the old value of each ref being updated with GitHub's current value. If someone updated the branch in the meantime, the snapshot and the old value disagree, and the gateway refuses the push. If your branch is behind, run `git pull --rebase` in your working repository, resolve any conflicts, and push again; that pull goes straight to GitHub, not through the gateway. If the snapshot cannot be read, nothing is forwarded.
+1. When a push reaches the gateway, it first refreshes its cache from GitHub. Then `pre-receive` (the hook Git runs before updating refs) reads a snapshot of GitHub's refs and compares the old value of each ref being updated with GitHub's current value. If someone updated the branch after the cache refresh, the snapshot and the old value disagree, and the gateway refuses the push; if the snapshot cannot be read, nothing is forwarded either. If your branch is behind, run `git pull --rebase` in your working repository, resolve any conflicts, and push again; that pull goes straight to GitHub, not through the gateway.
 2. It forwards with `git push --atomic --force-with-lease`, using that snapshot as the lease value. When several branches are pushed together and GitHub rejects one, none of them is updated.
-3. If GitHub explicitly rejects the push, the whole push fails, and the pending refs are not written to the gateway's cache. The cache refresh pulled from GitHub in step 1 is not affected.
+3. If GitHub explicitly rejects the push, the whole push fails, and the pending refs are not written to the gateway's cache. What step 1 refreshed into the cache from GitHub is kept.
 4. If the network times out or there is no clear result, the gateway reads GitHub again to check: the push counts as successful only if every ref it was meant to update or delete is in the expected state. Otherwise it reports "result unknown": fetch and check those branches or tags first, and **do not simply push again**. If you were pushing a deletion, confirm whether the ref still exists on GitHub; a ref left in your local repository is not evidence.
 
 The gateway cannot update its own branches first and forward afterwards. [Git does not use the exit code of `post-receive` to change the push result](https://git-scm.com/docs/githooks#post-receive): it can pass messages back to the client, but when forwarding fails, your machine may still report success.
@@ -107,7 +109,9 @@ The gateway cannot update its own branches first and forward afterwards. [Git do
 - **If the gateway breaks, you cannot push to the GitHub repositories under `owners`.** Use `gitgator doctor` to self-check; `--fix` asks before fixing each item. To investigate a specific push, use `gitgator log` to see the routing and gateway records. Before uninstalling, run `gitgator uninstall --dry-run` to see which settings it will touch. A real uninstall prompts you to delete the gateway write token on the web and continues only after confirming the token no longer works; uninstalling does not restore the write authorizations you revoked earlier.
 - **Your account no longer has a `gh` login with write access.** Creating repositories, changing settings and merging pull requests move to the web. `fetch`, `pull` and `clone` still go straight to GitHub: the credential helper takes a read-only Contents token from Keychain per owner, and `gh-read` uses the same token to read the GitHub API. The read-only token cannot push code, but it can read the private repositories it was granted; it is not a sandbox that keeps private code from being read.
 
-The browser is outside this gate: once you are signed in, you can still edit files directly on GitHub's website. Adding an SSH public key or issuing a token usually requires re-authenticating in [GitHub sudo mode](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/sudo-mode); after that, you will not be asked again for 2 hours. My own practice is to give the agent a separate browser profile that is not signed in to GitHub. That is a working convention, not isolation enforced by gitGator. **An administrator on this Mac can change the gateway, and the account owner can issue new write credentials.**
+The browser is outside this gate: once you are signed in, you can still edit files directly on GitHub's website. Adding an SSH public key or issuing a token usually requires re-authenticating in [GitHub sudo mode](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/sudo-mode); after that, you will not be asked again for 2 hours. My own practice is to give the agent a separate browser profile that is not signed in to GitHub. That is a working convention, not isolation enforced by gitGator.
+
+Two more boundaries are outside gitGator's reach: **an administrator on this Mac can change the gateway, and the GitHub account owner can issue new write credentials.**
 
 ## Install from npm
 
