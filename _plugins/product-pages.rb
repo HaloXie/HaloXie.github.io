@@ -76,10 +76,20 @@ module Halo
       end
     end
 
+    # GitHub links to the product's own manual (any ref) stay on this site, anchor kept;
+    # each manual file maps to its own language's page. They are written as ferh=,
+    # Polyglot's static_href output, so English pages do not re-prefix them with /en/.
     # Repo-relative links in the release docs point at files in the product repo,
-    # so they become blob links pinned to the same tag. Anchors and absolute URLs stay.
-    def rewrite_links(html, release, source)
-      base = "#{release.fetch('repo').delete_suffix('.git')}/blob/#{release.fetch('tag')}/"
+    # so they become blob links pinned to the same tag. Anchors and other absolute URLs stay.
+    def rewrite_links(html, release, source, docs)
+      repo = release.fetch("repo").delete_suffix(".git")
+      id = release.fetch("id")
+      manuals = docs.to_h { |language, path| [path, "#{language == 'en' ? '/en' : ''}/projects/#{id}/docs/"] }
+      html = html.gsub(%r{\shref="#{Regexp.escape(repo)}/blob/[^/"]+/([^"#]+)(#[^"]*)?"}) do
+        manual = manuals[Regexp.last_match(1)]
+        manual ? %( ferh="#{manual}#{Regexp.last_match(2)}") : Regexp.last_match(0)
+      end
+      base = "#{repo}/blob/#{release.fetch('tag')}/"
       html.gsub(/(\s(?:href|src)=")([^"]*)"/) do
         attribute = Regexp.last_match(1)
         target = Regexp.last_match(2)
@@ -101,5 +111,7 @@ Jekyll::Hooks.register :pages, :post_convert do |page|
   source = page.data["product_source"]
   next unless source
 
-  page.content = Halo::ProductPages.rewrite_links(page.content, page.data.fetch("product_release"), source)
+  product = page.site.data["products"].find { |entry| entry["id"] == page.data["product_id"] }
+  page.content = Halo::ProductPages.rewrite_links(page.content, page.data.fetch("product_release"), source,
+                                                  product.fetch("docs"))
 end
