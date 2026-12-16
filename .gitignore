@@ -30,3 +30,6 @@ assets/js/dist
 *~
 .DS_Store
 Thumbs.db
+
+# Product docs pulled from release tags by scripts/fetch-products.rb
+/_products/

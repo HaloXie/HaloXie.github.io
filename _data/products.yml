@@ -1,0 +1,29 @@
+# One entry per product. The product repo is the single source of truth; the blog
+# shows the reviewed `version` only. `ruby scripts/fetch-products.rb` checks out
+# tag v<version> into the gitignored `_products/<id>/source/` and runs the lab build
+# against it; `ruby scripts/check-product-updates.rb` (pre-push) flags newer releases;
+# `_plugins/product-pages.rb` renders
+# /projects/<id>/, /projects/<id>/docs/ and /projects/<id>/changelog/ in both languages.
+- id: gitgator
+  name: gitGator
+  repo: https://github.com/cognirail/gitgator.git
+  version: 0.2.1
+  docs:
+    zh-CN: docs/manual.md
+    en: docs/manual.en.md
+  changelog: CHANGELOG.md
+  tag: gitgator
+  # The build runs once labs.yml lists this lab; it reads the release checkout from
+  # source_env and must write labs/<id>/vendor/VERSION containing that tag (e.g. v0.2.1).
+  lab:
+    id: gitgator
+    build: node labs/gitgator/build.ts
+    source_env: GITGATOR_SRC
+  install:
+    - npm i -g gitgator
+    - gitgator install
+  locales:
+    zh-CN:
+      summary: 不让密钥和内部名字流到 GitHub，哪怕推送来自以你身份运行的 AI agent。macOS 上你自己的账号绕不过去的推送网关。
+    en:
+      summary: Keep secrets and internal names out of GitHub, even when the push comes from an AI agent running as you. A push gateway for macOS that your own account cannot bypass.
