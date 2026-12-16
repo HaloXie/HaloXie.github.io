@@ -2408,6 +2408,19 @@ body:has(main article[data-toc])
   color: var(--accent-hover);
 }
 
+/* Product pages (_layouts/product.html): hub title inside the shelf intro, and the
+ * release line shown on the hub, manual and changelog. */
+.project-shelf__intro h1 {
+  margin: 0 0 var(--space-2);
+}
+
+.product-release {
+  margin: 0 0 var(--space-4);
+  color: var(--text-muted-color);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+}
+
 .project-group + .project-group {
   margin-top: clamp(4rem, 8vw, 7rem);
 }

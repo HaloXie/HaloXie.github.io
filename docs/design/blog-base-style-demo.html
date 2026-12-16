@@ -111,7 +111,9 @@
         --motion-standard: 180ms ease;
       }
 
-      html[data-theme="dark"] {
+      /* 待确认提案（2026-12-16）：深色 token 从 html 放宽到任意 [data-theme="dark"]，
+         让产品页里的终端子树单独用深色一套；生产 _base.scss 仍是 :root[data-bs-theme]，确认前不改。 */
+      [data-theme="dark"] {
         color-scheme: dark;
         --canvas: #191817;
         --surface: #211f1d;
@@ -749,6 +751,32 @@
         :root { --text-body: 1rem; }
       }
 
+      /* 产品页（生产 _layouts/product.html）：hub 复用开源项目页的 project-shelf / project-card，
+         新增的只有版本行 .product-release；英文手册落后提示在生产是 Chirpy blockquote.prompt-warning，这里用 .callout 示意。 */
+      .product-demo { padding: var(--space-5); }
+      .product-demo__intro { padding: clamp(1.75rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3rem); border: 1px solid var(--border); border-left: 0.35rem solid var(--accent); background: linear-gradient(var(--border) 1px, transparent 1px) 0 0 / 100% 2.6rem, var(--surface); box-shadow: var(--shadow-raised); }
+      .product-demo__intro h4 { margin: 0 0 var(--space-2); color: var(--ink-strong); font-family: var(--font-heading); font-size: var(--text-h1); }
+      .product-demo__lead { max-width: 42rem; margin: 0 0 var(--space-4); color: var(--ink-strong); font-family: var(--font-heading); font-size: clamp(1.25rem, 2.2vw, 1.7rem); font-weight: 600; line-height: 1.55; }
+      .product-demo__intro pre { margin: 0; padding: var(--space-3) var(--space-4); }
+      .product-release { margin: 0 0 var(--space-4); color: var(--ink-muted); font-family: var(--font-ui); font-size: var(--text-sm); }
+      .product-demo__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-6); }
+      .product-demo__card { display: flex; flex-direction: column; min-height: 10rem; padding: clamp(1.25rem, 2.4vw, 1.75rem); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--ink); text-decoration: none; }
+      .product-demo__card span:first-child { display: flex; justify-content: space-between; margin-bottom: var(--space-4); color: var(--ink-muted); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.035em; }
+      .product-demo__card strong { color: var(--ink-strong); font-family: var(--font-mono); font-size: clamp(1.05rem, 1.8vw, 1.35rem); }
+      .product-demo__card em { margin-top: auto; color: var(--accent-hover); font-size: var(--text-sm); font-style: normal; font-weight: 700; }
+      .product-demo__doc { margin-top: var(--space-6); padding-top: var(--space-5); border-top: 1px dashed var(--border-strong); }
+      /* 待确认提案 A：手册页内容列放宽到 --measure-wide，目录挪到正文上方（生产手册页现为文章列 --measure-copy、无右侧目录）。 */
+      .manual-wide { max-width: var(--measure-wide); margin-inline: auto; }
+      .manual-wide .article-toc { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin-block: var(--space-4); padding-bottom: var(--space-3); border-bottom: 1px solid var(--border); }
+      .manual-wide .article-toc .article-toc-title { flex-basis: 100%; }
+      .manual-wide .article-toc a { padding-block: 0; font-size: var(--text-sm); }
+      /* 待确认提案 B：终端子树写 data-theme="dark"，浅色页面里也用深色一套 token。 */
+      .terminal-demo { margin-top: var(--space-4); border-radius: var(--radius-md); background: var(--code-bg); color: var(--code-ink); }
+      .terminal-demo pre { margin: 0; background: none; color: inherit; }
+      .terminal-demo .hit { color: var(--accent); }
+      .terminal-demo .dim { color: var(--ink-muted); }
+      @media (max-width: 640px) { .product-demo__cards { grid-template-columns: 1fr; } }
+
       /* Demo-only catalog; all visual roles inherit the established Base palette. */
       [hidden] { display: none !important; }
       .catalog-nav, .demo-controls, .reader-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
@@ -1100,6 +1128,47 @@
               <div class="demo-controls"><label><input type="checkbox" data-narrow-toggle>窄屏预览</label><fieldset class="outcome-options"><legend>模拟结果</legend><label><input type="radio" name="load-outcome" id="load-success" value="success" checked>成功</label><label><input type="radio" name="load-outcome" id="load-error" value="error">失败</label></fieldset><button type="button" data-reset="loading">重置样例</button></div>
               <div class="demo-stage"><ul id="loaded-posts"><li>从一个小实验开始</li></ul><button type="button" class="button" id="load-more">加载更多文章</button><p id="load-status" role="status">还有 2 篇示例文章</p></div>
               <footer>演示延迟为 600ms，无网络请求。失败不会删除已有内容；重试读取当前选择的模拟结果。</footer>
+            </article>
+            <article class="specimen" id="product-specimen">
+              <header><span class="eyebrow">产品页 / 已上生产</span><h3>产品中心、版本行与英文落后提示</h3><p>hub 复用开源项目页的 intro 与卡片；新增组件只有版本行。英文手册落后于钉住版本时，版本行下方出现提示，不拦构建。</p></header>
+              <div class="demo-controls"><label><input type="checkbox" data-narrow-toggle>窄屏预览</label></div>
+              <div class="demo-stage product-demo">
+                <div class="product-demo__intro">
+                  <span class="eyebrow">OPEN SOURCE / GITGATOR</span>
+                  <h4>gitGator</h4>
+                  <p class="product-release">最新版本 <code>v0.2.1</code> · 构建于 2026-12-16</p>
+                  <p class="product-demo__lead">不让密钥和内部名字流到 GitHub，哪怕推送来自以你身份运行的 AI agent。</p>
+                  <pre><code>npm i -g gitgator
+gitgator install</code></pre>
+                </div>
+                <div class="product-demo__cards">
+                  <a class="product-demo__card" href="#product-specimen"><span>MANUAL <span>v0.2.1</span></span><strong>操作手册</strong><em>读手册 →</em></a>
+                  <a class="product-demo__card" href="#product-specimen"><span>CHANGELOG <span>v0.2.1</span></span><strong>更新日志</strong><em>看更新日志 →</em></a>
+                </div>
+                <div class="product-demo__doc" lang="en">
+                  <p class="product-release">Release <code>v0.2.1</code></p>
+                  <div class="callout" role="note"><strong>Behind</strong><p>This English manual is based on <code>v0.2.0</code>; the latest is <code>v0.2.1</code>. Read the <a href="#product-specimen" lang="zh-CN">Chinese manual</a> for the current version.</p></div>
+                </div>
+              </div>
+              <footer class="component-source">生产对应：<code>_layouts/product.html</code> · <code>assets/css/jekyll-theme-chirpy.scss</code> 的 <code>.product-release</code>、<code>.project-shelf__intro h1</code>；卡片与 intro 即开源项目页的 <code>.project-shelf</code> / <code>.project-card</code>。</footer>
+            </article>
+            <article class="specimen" id="product-proposals">
+              <header><span class="eyebrow">产品页 / 待确认提案</span><h3>手册放宽与终端局部深色</h3><p>两处都会改变既有视觉，只在本 demo 里改，生产未动，等确认。</p></header>
+              <div class="demo-controls"><label><input type="checkbox" data-narrow-toggle>窄屏预览</label></div>
+              <div class="demo-stage">
+                <div class="manual-wide">
+                  <span class="eyebrow">A · 手册页 --measure-wide，目录在正文上方</span>
+                  <nav class="article-toc" aria-label="手册目录示例"><h2 class="article-toc-title">目录</h2><a href="#product-proposals">1. 安装</a><a href="#product-proposals">2. 日常</a><a href="#product-proposals">3. 推送被拒时</a><a href="#product-proposals">4. 推送日志</a><a href="#product-proposals">6. 配置与规则</a></nav>
+                  <p>表格多、命令长的手册在文章列宽下要横向滚动；放宽后表格和命令能完整展开，目录不再占右侧一列。</p>
+                </div>
+                <div class="terminal-demo" data-theme="dark">
+                  <span class="eyebrow" style="display:block;padding:var(--space-3) var(--space-4) 0">B · 终端子树 data-theme="dark"</span>
+                  <pre><code><span class="dim">$</span> git push origin main
+remote: <span class="hit">[gitgator] 拒绝：推往 github.com/halo/notes 的内容命中 1 处敏感规则</span>
+<span class="dim">remote:   仓可见性：私有（只查密钥格式）</span></code></pre>
+                </div>
+              </div>
+              <footer class="component-source">生产现状：Base token 挂在 <code>:root[data-bs-theme]</code>，子树写 <code>data-bs-theme</code> 不生效；提案 B 需要把选择器放宽到 <code>[data-bs-theme]</code>。</footer>
             </article>
             <div class="component-grid">
               <article class="card"><div class="archive-preview" aria-hidden="true"></div><span class="eyebrow">ARCHIVE CARD</span><h3>Agent 架构地图</h3><p>首页卡片共用 surface、border、radius 与 16:9 media token。</p><a class="button" href="#extraction">阅读文章 →</a></article>
