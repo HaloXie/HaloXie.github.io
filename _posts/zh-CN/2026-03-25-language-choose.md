@@ -4,6 +4,7 @@ description: "对比 Javascript、C#、C++、Python、Golang、Solidity、Java�
 date: 2026-03-25 19:30:04 +0800
 lang: zh-CN
 page_id: language-choose
+hidden: true
 permalink: /posts/general/language-choose/
 redirect_from:
   - /posts/language-choose/
