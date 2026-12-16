@@ -60,6 +60,24 @@
 - 新文章交付须运行 `scripts/check-translations.rb`、`scripts/check-series.rb`、`scripts/check-reference-links.rb`、`scripts/check-content-images.rb` 和 `git diff --check`；发布验收还须有生产构建、搜索索引生成后的 `scripts/check-rendered-site.rb` 及站点链接检查证据。新增图片目录按 `_config.yml` 的共享资源约定处理；新增文章跨过分页阈值时核验分页链接、canonical 与 sitemap，不通过删除门禁放行。
 - 本地依赖阻塞要写明，允许已有 CI 承担完整构建验证；推送不等于发布成功。获准发布后，跟踪对应提交的正式部署流水线，再检查线上文章、关键图片与修改后的文案。不能把旧缓存页面、生成失败后残留的旧图片或仅通过尺寸检查的文件当作新结果。
 
+## 站点页面（关于、实验室、学习路线等非文章页）
+
+### 内容
+
+- 关于页按新读者的顺序回答：这里解决什么问题 → 先读哪几篇 → 文章落在哪些开源组织 → 这里怎样写（能信到什么程度）→ 怎样订阅与联系。不写履历式自传。
+- 页面里每条事实取自仓库现有来源：文章标题与 permalink 取 front matter，组织与仓库说明取 GitHub 公开描述或 `_data/projects.yml`；不写未核实的链接、指标或尚未公开的计划。不放需要手工维护、很快过时的「近况 / now」块，进行中的事项由学习路线状态表达。
+- 不在页面公开邮箱；联系统一走 `/message/`，订阅给本语言的 `feed.xml`。
+- 关于页「这里的三条写法」是对读者的公开承诺，对应本文件「区分已确认实践、可选建议和通用事实」「交代适用条件」及开源仓库承接规则的做法；改变其中任一做法时同步改关于页。
+
+### 视觉
+
+- 非文章页优先复用已有组件（`project-shelf` / `project-card` / `category-tile` / `series-status`），保持眉标、`01 / 02` 编号分区和状态徽章这套语法。确需新布局时，在 `assets/css/jekyll-theme-chirpy.scss` 加限定作用域的修饰类（例如 `project-grid--thirds`），不引入外部 demo 的整段 CSS、系统字体栈或硬编码颜色。
+
+### 实验室与旧文
+
+- `labs/<slug>/` 的成品必须同时登记到 `_data/labs.yml`，否则不会出现在实验室页。与本站主线（Agent 工程、AI 基础设施）相关的实验排在前面；英文入口需要参数时写在 `locales.en.path`（如 `?lang=en`）；只有中文版的实验不写 `en` 条目，英文站不显示该卡片。
+- 偏离主线的旧文章用 front matter `hidden: true` 退出首页与侧栏列表，不删除文件、不改 URL；`scripts/check-rendered-site.rb` 校验隐藏文章不出现在首页和「最近更新」。
+
 ## 文章命令与包管理器
 
 - Node.js / TypeScript 文章中的依赖安装命令统一使用 pnpm：普通依赖使用 `pnpm add <package>`，开发依赖使用 `pnpm add -D <package>`，全局工具使用 `pnpm add -g <package>`。
