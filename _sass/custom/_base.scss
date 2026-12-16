@@ -94,7 +94,11 @@ html:lang(en) {
   --tracking-display: -0.035em;
 }
 
-:root[data-bs-theme='light'] {
+/* Themes apply to any subtree that sets data-bs-theme (e.g. a dark terminal inside a
+ * light page). The :root branch keeps specificity above Chirpy's own
+ * :root[data-bs-theme] variable blocks, which this file must override. */
+:root[data-bs-theme='light'],
+[data-bs-theme='light'] {
   color-scheme: light;
   --canvas: #f7f5f1;
   --surface: #fffdfa;
@@ -149,7 +153,8 @@ html:lang(en) {
   --toc-highlight: var(--accent);
 }
 
-:root[data-bs-theme='dark'] {
+:root[data-bs-theme='dark'],
+[data-bs-theme='dark'] {
   color-scheme: dark;
   --canvas: #191817;
   --surface: #211f1d;

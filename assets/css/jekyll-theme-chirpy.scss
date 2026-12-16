@@ -2421,6 +2421,34 @@ body:has(main article[data-toc])
   font-size: var(--text-sm);
 }
 
+/* Manuals: tables and long commands get the wide measure; the contents run inline
+ * under the title instead of taking a side column. */
+.product-manual {
+  max-width: var(--measure-wide);
+  margin-inline: auto;
+}
+
+.product-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: var(--space-4) 0 var(--space-6);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+}
+
+.product-toc__title {
+  flex-basis: 100%;
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-h5);
+}
+
+.product-toc a {
+  color: var(--text-color);
+}
+
 .project-group + .project-group {
   margin-top: clamp(4rem, 8vw, 7rem);
 }

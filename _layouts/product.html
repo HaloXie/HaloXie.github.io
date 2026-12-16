@@ -12,7 +12,7 @@ layout: default
 {% assign repo_url = product.repo | remove: '.git' %}
 {% capture release_tag %}<a href="{{ repo_url }}/tree/{{ release.tag }}" target="_blank" rel="noopener noreferrer"><code data-product-version="{{ release.tag }}">{{ release.tag }}</code></a>{% endcapture %}
 
-<article class="px-1">
+<article class="px-1{% if page.product_page == 'docs' %} product-manual{% endif %}">
 {% if page.product_page == 'hub' %}
   {% assign locale = product.locales[active_lang] %}
   {% assign lab = site.data.labs.labs | where: 'id', product.lab.id | first %}

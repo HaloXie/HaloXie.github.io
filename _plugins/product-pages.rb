@@ -76,6 +76,20 @@ module Halo
       end
     end
 
+    TOC_TITLES = { "zh-CN" => "目录", "en" => "Contents" }.freeze
+
+    # Manuals get their contents (h2 links) right under the title, above the body.
+    def add_toc(html, language)
+      items = html.scan(%r{<h2 id="([^"]+)">(.*?)</h2>}m).map do |id, text|
+        %(<a href="##{id}">#{text.gsub(/<[^>]+>/, "")}</a>)
+      end
+      return html if items.empty?
+
+      toc = %(<nav class="product-toc" aria-label="#{TOC_TITLES.fetch(language)}">) +
+            %(<h2 class="product-toc__title">#{TOC_TITLES.fetch(language)}</h2>#{items.join}</nav>)
+      html.sub(%r{</h1>}) { "</h1>#{toc}" }.then { |out| out.include?(toc) ? out : toc + out }
+    end
+
     # GitHub links to the product's own manual (any ref) stay on this site, anchor kept;
     # each manual file maps to its own language's page. They are written as ferh=,
     # Polyglot's static_href output, so English pages do not re-prefix them with /en/.
@@ -114,4 +128,5 @@ Jekyll::Hooks.register :pages, :post_convert do |page|
   product = page.site.data["products"].find { |entry| entry["id"] == page.data["product_id"] }
   page.content = Halo::ProductPages.rewrite_links(page.content, page.data.fetch("product_release"), source,
                                                   product.fetch("docs"))
+  page.content = Halo::ProductPages.add_toc(page.content, page.data.fetch("lang")) if page.data["product_page"] == "docs"
 end

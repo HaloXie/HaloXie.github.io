@@ -111,8 +111,8 @@
         --motion-standard: 180ms ease;
       }
 
-      /* 待确认提案（2026-12-16）：深色 token 从 html 放宽到任意 [data-theme="dark"]，
-         让产品页里的终端子树单独用深色一套；生产 _base.scss 仍是 :root[data-bs-theme]，确认前不改。 */
+      /* 2026-12-16 已采纳：深色 token 挂在任意 [data-theme="dark"]，子树可单独用深色一套（如终端）。
+         生产 _base.scss 对应 :root[data-bs-theme], [data-bs-theme]（保留 :root 分支压过 Chirpy 自带变量块）。 */
       [data-theme="dark"] {
         color-scheme: dark;
         --canvas: #191817;
@@ -765,12 +765,12 @@
       .product-demo__card strong { color: var(--ink-strong); font-family: var(--font-mono); font-size: clamp(1.05rem, 1.8vw, 1.35rem); }
       .product-demo__card em { margin-top: auto; color: var(--accent-hover); font-size: var(--text-sm); font-style: normal; font-weight: 700; }
       .product-demo__doc { margin-top: var(--space-6); padding-top: var(--space-5); border-top: 1px dashed var(--border-strong); }
-      /* 待确认提案 A：手册页内容列放宽到 --measure-wide，目录挪到正文上方（生产手册页现为文章列 --measure-copy、无右侧目录）。 */
-      .manual-wide { max-width: var(--measure-wide); margin-inline: auto; }
-      .manual-wide .article-toc { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin-block: var(--space-4); padding-bottom: var(--space-3); border-bottom: 1px solid var(--border); }
-      .manual-wide .article-toc .article-toc-title { flex-basis: 100%; }
-      .manual-wide .article-toc a { padding-block: 0; font-size: var(--text-sm); }
-      /* 待确认提案 B：终端子树写 data-theme="dark"，浅色页面里也用深色一套 token。 */
+      /* 已采纳 A（生产 .product-manual / .product-toc）：手册页内容列 --measure-wide，目录横排在标题下、正文上方。 */
+      .product-manual { max-width: var(--measure-wide); margin-inline: auto; }
+      .product-toc { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: var(--space-4) 0 var(--space-6); padding-bottom: var(--space-3); border-bottom: 1px solid var(--border); font-family: var(--font-ui); font-size: var(--text-sm); }
+      .product-toc__title { flex-basis: 100%; margin: 0 0 var(--space-2); font-size: var(--text-h5); }
+      .product-toc a { color: var(--ink); }
+      /* 已采纳 B：终端子树写 data-theme="dark"，浅色页面里也用深色一套 token。 */
       .terminal-demo { margin-top: var(--space-4); border-radius: var(--radius-md); background: var(--code-bg); color: var(--code-ink); }
       .terminal-demo pre { margin: 0; background: none; color: inherit; }
       .terminal-demo .hit { color: var(--accent); }
@@ -1153,12 +1153,12 @@ gitgator install</code></pre>
               <footer class="component-source">生产对应：<code>_layouts/product.html</code> · <code>assets/css/jekyll-theme-chirpy.scss</code> 的 <code>.product-release</code>、<code>.project-shelf__intro h1</code>；卡片与 intro 即开源项目页的 <code>.project-shelf</code> / <code>.project-card</code>。</footer>
             </article>
             <article class="specimen" id="product-proposals">
-              <header><span class="eyebrow">产品页 / 待确认提案</span><h3>手册放宽与终端局部深色</h3><p>两处都会改变既有视觉，只在本 demo 里改，生产未动，等确认。</p></header>
+              <header><span class="eyebrow">产品页 / 已采纳 2026-12-16</span><h3>手册放宽与终端局部深色</h3><p>手册页（中英）用宽内容列，目录横排在标题下、正文上方；深色 token 可挂在任意子树上。</p></header>
               <div class="demo-controls"><label><input type="checkbox" data-narrow-toggle>窄屏预览</label></div>
               <div class="demo-stage">
-                <div class="manual-wide">
+                <div class="product-manual">
                   <span class="eyebrow">A · 手册页 --measure-wide，目录在正文上方</span>
-                  <nav class="article-toc" aria-label="手册目录示例"><h2 class="article-toc-title">目录</h2><a href="#product-proposals">1. 安装</a><a href="#product-proposals">2. 日常</a><a href="#product-proposals">3. 推送被拒时</a><a href="#product-proposals">4. 推送日志</a><a href="#product-proposals">6. 配置与规则</a></nav>
+                  <nav class="product-toc" aria-label="目录"><h2 class="product-toc__title">目录</h2><a href="#product-proposals">1. 安装</a><a href="#product-proposals">2. 日常</a><a href="#product-proposals">3. 推送被拒时</a><a href="#product-proposals">4. 推送日志</a><a href="#product-proposals">6. 配置与规则</a></nav>
                   <p>表格多、命令长的手册在文章列宽下要横向滚动；放宽后表格和命令能完整展开，目录不再占右侧一列。</p>
                 </div>
                 <div class="terminal-demo" data-theme="dark">
@@ -1168,7 +1168,7 @@ remote: <span class="hit">[gitgator] 拒绝：推往 github.com/halo/notes 的�
 <span class="dim">remote:   仓可见性：私有（只查密钥格式）</span></code></pre>
                 </div>
               </div>
-              <footer class="component-source">生产现状：Base token 挂在 <code>:root[data-bs-theme]</code>，子树写 <code>data-bs-theme</code> 不生效；提案 B 需要把选择器放宽到 <code>[data-bs-theme]</code>。</footer>
+              <footer class="component-source">生产对应：A 是 <code>_layouts/product.html</code> 的 <code>.product-manual</code> 与 <code>_plugins/product-pages.rb</code> 生成的 <code>.product-toc</code>；B 是 <code>_sass/custom/_base.scss</code> 的 <code>:root[data-bs-theme], [data-bs-theme]</code>，子树写 <code>data-bs-theme="dark"</code> 即生效。</footer>
             </article>
             <div class="component-grid">
               <article class="card"><div class="archive-preview" aria-hidden="true"></div><span class="eyebrow">ARCHIVE CARD</span><h3>Agent 架构地图</h3><p>首页卡片共用 surface、border、radius 与 16:9 media token。</p><a class="button" href="#extraction">阅读文章 →</a></article>
