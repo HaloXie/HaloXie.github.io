@@ -887,11 +887,18 @@ end
 
 # Lab shells load kit and lab code through /labs/... (labs/exploded is a symlink into the skill); every reference must exist.
 SITE.glob("labs/*/index.html").each do |page|
-  Nokogiri::HTML(page.read).css("script[src], link[rel='stylesheet'][href]").each do |node|
+  document = Nokogiri::HTML(page.read)
+  document.css("script[src], link[rel='stylesheet'][href]").each do |node|
     ref = node["src"] || node["href"]
     next unless ref.start_with?("/labs/")
 
     errors << "#{page.relative_path_from(SITE)}: missing #{ref}" unless SITE.join(ref.delete_prefix("/")).file?
+  end
+  # Without an icon link the browser requests /favicon.ico, which 404s on this site.
+  icons = document.css("link[rel~='icon'][href]").map { |node| node["href"] }
+  errors << "#{page.relative_path_from(SITE)}: no rel=icon link" if icons.empty?
+  icons.each do |ref|
+    errors << "#{page.relative_path_from(SITE)}: missing icon #{ref}" unless ref.start_with?("/") && SITE.join(ref.delete_prefix("/")).file?
   end
 end
 

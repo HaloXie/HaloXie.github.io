@@ -85,19 +85,14 @@ test('1 clean commit: allowed and forwarded to GitHub', async () => {
   assert.match((await run('gitgator log')).text, /gateway allow halo\/demo  forward=ok  commits=1\n/);
 });
 
-// 样本密钥不写进仓（待定，见 sample.ts）：本地跑场景 2 时 export GITGATOR_LAB_AWS_SAMPLE=<AWS 文档里的示例 key>
-const SAMPLE = process.env.GITGATOR_LAB_AWS_SAMPLE;
-const needsSample = { skip: SAMPLE === undefined ? 'set GITGATOR_LAB_AWS_SAMPLE to an AWS example access key' : false };
-
 test('redirect can sit before the words, as in zsh', async () => {
   const { run } = await session('clean');
   await run('echo >> notes.md - one more line');
   assert.equal((await run('cat notes.md')).text, '# Notes\n\n- The gateway scans every push.\n- one more line\n');
 });
 
-test('2 AWS key: refused with the scan report, GitHub untouched', needsSample, async () => {
+test('2 AWS key: refused with the scan report, GitHub untouched', async () => {
   const { machine, run, pushes } = await session('secret');
-  await run(`echo >> config/prod.env AWS_ACCESS_KEY_ID=${String(SAMPLE)}`);
   const result = await run('git add . && git commit -m "add prod config" && git push');
   assert.equal(result.code, 1);
   assert.match(
@@ -164,9 +159,8 @@ test('English page: refusal text comes from the English catalog', async () => {
   assert.match((await run('git push')).text, /^\n\[gitgator\] refused: acme-corp is not in owners: /);
 });
 
-test('from install: a key goes straight through before install, is refused after', needsSample, async () => {
+test('from install: a key goes straight through before install, is refused after', async () => {
   const { machine, run, pushes } = await session('install');
-  await run(`echo >> config/prod.env AWS_ACCESS_KEY_ID=${String(SAMPLE)}`);
   assert.equal((await run('git add . && git commit -m "add prod config" && git push')).code, 0);
   assert.deepEqual(await github(machine, 'halo/demo'), ['add prod config', 'initial commit']);
   assert.equal((await run('gitgator install')).code, 0);

@@ -7,7 +7,6 @@ import LightningFS from '@isomorphic-git/lightning-fs';
 import { Machine, SCENARIOS,                 } from './machine.mjs';
 import { Shell } from './shell.mjs';
 import { pickLang, words } from './locale.mjs';
-import { AWS_SAMPLE } from './sample.mjs';
 
 const lang = pickLang(location.search, location.pathname);
 const t = words(lang);
@@ -26,17 +25,13 @@ const el = (tag        , cls        , text = '') => {
   return node;
 };
 
-// 样本密钥未定（sample.ts 空位）时由访客自己粘：命令停在等号后
-const KEY_CHIP = AWS_SAMPLE === undefined ? ['echo >> config/prod.env AWS_ACCESS_KEY_ID='] : [];
-const needsKey = (id            ) => AWS_SAMPLE === undefined && (id === 'secret' || id === 'install');
-
 const CHIPS                               = {
   clean: ['git status', 'git add notes.md && git commit -m "add notes" && git push'],
-  secret: [...KEY_CHIP, 'cat config/prod.env', 'git add . && git commit -m "add prod config" && git push'],
+  secret: ['cat config/prod.env', 'git add . && git commit -m "add prod config" && git push'],
   'false-positive': ['git add NOTICE && git commit -m notice && git push', 'gitgator allow add github.com/halo/demo NOTICE kw:acme-corp', 'git push'],
   identity: ['git log', 'git push', 'git config --global user.email halo@users.noreply.github.com', 'git rebase -r --exec "git commit --amend --no-edit --reset-author" origin/main'],
   owners: ['git remote -v', 'git push'],
-  install: [...KEY_CHIP, 'git add . && git commit -m "add prod config" && git push', 'gitgator install', 'cat config/prod.env > config/copy.env && git add . && git commit -m "copy config" && git push'],
+  install: ['git add . && git commit -m "add prod config" && git push', 'gitgator install', 'cat config/prod.env > config/copy.env && git add . && git commit -m "copy config" && git push'],
 };
 
 // 同名库只建一个实例：多个实例会互抢 IndexedDB 锁；清空走 init(wipe)
@@ -244,7 +239,6 @@ async function loadScenario(id            ) {
   await machine.load(id);
   term.reset();
   busy = false;
-  if (needsKey(id)) write(`# ${t.pasteKey}\n`);
   term.write(shell.prompt());
   renderCard();
 }

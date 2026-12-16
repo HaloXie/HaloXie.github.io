@@ -81,9 +81,7 @@ export class Machine {
     const demo = this.repo(`${HOME}/demo`);
     if (scenario === 'clean') await this.writeText(`${HOME}/demo/notes.md`, '# Notes\n\n- The gateway scans every push.\n');
     if (scenario === 'secret' || scenario === 'install') {
-      // AWS_SAMPLE 未定时留空位：访客按终端提示自己把 key 追加进来
-      const key = AWS_SAMPLE === undefined ? '' : `AWS_ACCESS_KEY_ID=${AWS_SAMPLE}\n`;
-      await this.writeText(`${HOME}/demo/config/prod.env`, `AWS_REGION=us-east-1\n${key}`);
+      await this.writeText(`${HOME}/demo/config/prod.env`, `AWS_REGION=us-east-1\nAWS_ACCESS_KEY_ID=${AWS_SAMPLE}\n`);
     }
     if (scenario === 'false-positive') await this.writeText(`${HOME}/demo/NOTICE`, 'Forked from the acme-corp SDK (MIT)\n');
     if (scenario === 'identity') {

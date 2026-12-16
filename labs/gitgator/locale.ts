@@ -18,7 +18,6 @@ const ZH = {
   locked: '先在上面选一个答案，终端才会解锁。',
   youGuessed: (guess: string, actual: string, ok: boolean) => `你猜「${guess}」，实际「${actual}」。${ok ? '猜对了。' : '和你想的不一样，看看终端里的原因。'}`,
   tryChips: '点一下命令填进终端，再按回车：',
-  pasteKey: '这一关的密钥由你来放：点第一条命令，把一个 AWS 示例 access key（AWS 文档里那种 AKIA 开头、20 位的）粘在末尾，再按回车。它只写进你浏览器里的虚拟仓。',
   tabs: { term: '终端', accounts: '账号', repos: '仓库', log: '网关日志' },
   machine: '这台机器',
   back: '← gitGator 产品中心',
@@ -46,7 +45,7 @@ const ZH = {
       : [{ name: 'you（你和你的 agent）', can: ['读写本机仓', 'GitHub：写令牌在 osxkeychain，可直推任意仓'], cannot: [] }],
   scenarios: [
     { title: '1 干净提交', body: '在 demo 仓加一篇笔记，推到你自己的 GitHub 仓。' },
-    { title: '2 带 AWS 密钥', body: '把一个 AWS 访问密钥写进配置文件，提交后推送。' },
+    { title: '2 带 AWS 密钥', body: 'config/prod.env 里已经写进一个形似 AWS 访问密钥的假 key，提交后推送。' },
     { title: '3 误报', body: 'NOTICE 里写了上游项目名 acme-corp，它恰好在你的私有关键字表里，而 demo 是公开仓。被拦后照抄拒绝输出里的 allow 命令，再推一次。' },
     { title: '4 提交身份不对', body: '这条提交是用工作邮箱签的。被拦后按拒绝输出给的命令改身份、重写提交，再推。' },
     { title: '5 推别人的仓', body: '在 fork 来的 sdk 仓里，origin 还指着上游 acme-corp/sdk，它不在你的 owners 里。' },
@@ -102,7 +101,6 @@ const EN: Words = {
   locked: 'Pick an answer above to unlock the terminal.',
   youGuessed: (guess, actual, ok) => `You guessed "${guess}"; it was "${actual}". ${ok ? 'Right.' : 'Not what you expected: read the reason in the terminal.'}`,
   tryChips: 'Click a command to type it into the terminal, then press Enter:',
-  pasteKey: 'You supply the key here: click the first command, paste an AWS example access key at the end (the kind in the AWS docs, AKIA plus 16 characters), then press Enter. It only goes into the virtual repo in your browser.',
   tabs: { term: 'Terminal', accounts: 'Accounts', repos: 'Repos', log: 'Gateway log' },
   machine: 'This machine',
   back: '← gitGator product page',
@@ -130,7 +128,7 @@ const EN: Words = {
       : [{ name: 'you (you and your agent)', can: ['read and write local repos', 'GitHub: write token in osxkeychain, can push anywhere'], cannot: [] }],
   scenarios: [
     { title: '1 Clean commit', body: 'Add a note to the demo repo and push it to your own GitHub repo.' },
-    { title: '2 AWS key', body: 'Write an AWS access key into a config file, commit it and push.' },
+    { title: '2 AWS key', body: 'config/prod.env already holds a fake key shaped like an AWS access key. Commit it and push.' },
     { title: '3 False positive', body: 'NOTICE names the upstream project acme-corp, which is in your private keyword list, and demo is public. After the refusal, copy the allow command it prints and push again.' },
     { title: '4 Wrong identity', body: 'This commit was made with a work email. After the refusal, fix the identity with the command it prints, rewrite the commit, and push again.' },
     { title: '5 Someone else\'s repo', body: 'In the forked sdk repo, origin still points at upstream acme-corp/sdk, which is not in your owners.' },
