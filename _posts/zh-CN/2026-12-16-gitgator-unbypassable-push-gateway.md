@@ -1,12 +1,10 @@
 ---
 title: "GitHub 拦自定义关键字要每人每月 19 美元，我在本机造了一道门"
 description: "个人账号买不到 GitHub 的自定义关键字拦截，本地 hook 又能被跳过。gitGator 用独立的 macOS 系统用户保管 GitHub 写令牌，在转推前检查密钥格式和自定义关键字。"
-date: 2026-12-05 12:00:00 +0800
+date: 2026-12-16 12:00:00 +0800
 lang: zh-CN
 page_id: gitgator-unbypassable-push-gateway
 permalink: /posts/general/gitgator-unbypassable-push-gateway/
-translation_status: pending
-lang-exclusive: [zh-CN]
 categories: [Tools]
 tags: [gitgator, git, github, security, agent, macos, push-protection]
 image:
