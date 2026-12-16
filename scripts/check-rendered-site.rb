@@ -4,6 +4,7 @@
 require "date"
 require "json"
 require "nokogiri"
+require "open3"
 require "pathname"
 require "set"
 require "uri"
@@ -29,7 +30,8 @@ POSTS_BY_LANG = LANGUAGES.to_h do |language, _prefix|
     {
       "page_id" => data.fetch("page_id"),
       "permalink" => data.fetch("permalink"),
-      "redirect_from" => Array(data["redirect_from"])
+      "redirect_from" => Array(data["redirect_from"]),
+      "hidden" => data["hidden"] == true
     }
   end
   [language, posts]
@@ -893,8 +895,39 @@ SITE.glob("labs/*/index.html").each do |page|
   end
 end
 
+# hidden: true posts leave every listing: home pagination and the sitewide "recently updated" panel.
+hidden_paths = POSTS_BY_RENDERED_PATH.select { |_path, post| post.fetch("hidden") }.keys.to_set
+LANGUAGES.each_value do |prefix|
+  home = prefix.empty? ? SITE : SITE.join(prefix.delete_prefix("/"))
+  ([home.join("index.html")] + home.glob("page*/index.html")).select(&:file?).each do |page|
+    listed = Nokogiri::HTML(page.read).css("#post-list a[href]").map { |node| internal_path(node["href"]) }
+    (listed.to_set & hidden_paths).each { |path| errors << "#{page.relative_path_from(SITE)}: hidden post #{path} listed on home" }
+  end
+end
+inline_scripts = {}
+SITE.glob("**/*.html").each do |page|
+  relative = page.relative_path_from(SITE)
+  next if relative.to_s.match?(%r{\A(en/)?(labs|pagefind)/})
+
+  doc = Nokogiri::HTML(page.read)
+  doc.css("#access-lastmod a[href]").each do |node|
+    path = internal_path(node["href"])
+    errors << "#{relative}: hidden post #{path} in recently updated panel" if hidden_paths.include?(path)
+  end
+  # The compress layout joins lines, so a `//` comment in an inline script silently swallows the rest of it.
+  doc.css("script:not([src])").each do |node|
+    next if node["type"].to_s.match?(/json|importmap|module/)
+
+    inline_scripts[node.text] ||= relative.to_s
+  end
+end
+syntax_check = "const s=JSON.parse(require('fs').readFileSync(0,'utf8'));for(const [code,page] of s){try{new Function(code)}catch(e){console.log(page+': inline script syntax error: '+e.message)}}"
+syntax_errors, status = Open3.capture2("node", "-e", syntax_check, stdin_data: JSON.generate(inline_scripts.to_a))
+errors << "inline script syntax check could not run (node exit #{status.exitstatus})" unless status.success?
+errors.concat(syntax_errors.lines.map(&:chomp))
+
 if errors.empty?
-  puts "Rendered localization check passed: language-aware metadata, reading highlights, Pagefind command search, sitemaps, feeds, shared assets and lab theme bridge."
+  puts "Rendered localization check passed: language-aware metadata, reading highlights, Pagefind command search, sitemaps, feeds, shared assets, lab theme bridge, hidden-post listings and inline script syntax."
 else
   warn "Rendered localization check failed with #{errors.length} error(s):"
   errors.each { |error| warn "- #{error}" }
