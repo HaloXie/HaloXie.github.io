@@ -30,7 +30,7 @@ labs:
     format: decision lab
     locales:
       zh-CN:
-        title: 一起判断发布与恢复
+        title: 推演发布与恢复
         description: 先做判断，再看一个实例怎样按快照发布、按权重分流和恢复。教学模拟，不操作真实环境。
         action: 开始实验
   - id: gitgator

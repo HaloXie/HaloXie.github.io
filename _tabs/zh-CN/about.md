@@ -11,7 +11,7 @@ order: 5
 <div class="project-shelf">
   <header class="project-shelf__intro">
     <p class="project-shelf__eyebrow">ABOUT / HALO XIE</p>
-    <p class="project-shelf__lead">你好，我是明昊（Halo Xie）。这里记录我在 Agent 工程上的实践：怎样用测试、规则、版本快照和网关，约束一个输出不确定的模型，让它在真实项目里可靠地干活。文章讲清为什么这样判断，开源仓库把这些判断变成能运行的检查。</p>
+    <p class="project-shelf__lead">你好，我是明昊（Halo Xie）。这里记录我在 Agent 工程上的实践：怎样用测试、规则、版本快照和网关，约束一个输出不确定的模型，让它在真实项目里可靠地干活。文章写清为什么这样选，能公开的配套代码放在下面的开源仓库里。</p>
   </header>
 
   <section class="project-group" aria-labelledby="about-start-zh">
@@ -19,7 +19,7 @@ order: 5
       <span>01</span>
       <div>
         <h2 id="about-start-zh">第一次来，从这里读</h2>
-        <p>挑了三篇最能代表本站写法的文章，再加一条按顺序排好的学习路线。</p>
+        <p>挑了三篇最能代表本站写法的文章，再加一条分阶段的学习路线。</p>
       </div>
     </div>
     <div class="project-grid">
@@ -43,8 +43,8 @@ order: 5
       </a>
       <a class="project-card" href="{{ '/learn/' | relative_url }}">
         <div class="project-card__topline"><span>学习路线</span></div>
-        <h3>按顺序读：学习路线总览</h3>
-        <p class="project-card__summary">每条路线按阶段排好前后顺序，并标出哪些课已经发布。</p>
+        <h3>学习路线总览</h3>
+        <p class="project-card__summary">按阶段列出阅读顺序，并标出哪些课已经发布。</p>
         <span class="project-card__cta">查看学习路线 <span aria-hidden="true">→</span></span>
       </a>
     </div>
@@ -55,20 +55,20 @@ order: 5
       <span>02</span>
       <div>
         <h2 id="about-orgs-zh">两个开源组织</h2>
-        <p>文章里的判断，最后都写成了这两个组织里的代码。</p>
+        <p>文章里定下的规则，能公开的都写进了这里的代码。</p>
       </div>
     </div>
     <div class="project-grid">
       <a class="project-card" href="https://github.com/cognirail" target="_blank" rel="noopener noreferrer">
         <div class="project-card__topline"><span>GitHub</span><span class="project-card__status project-card__status--active">active</span></div>
         <h3>Cognirail</h3>
-        <p class="project-card__summary">给 Agent 写的软件加护栏：TypeScript、Swift、Python、Go 等语言的严格 lint 基线，以及推送网关 gitGator。</p>
+        <p class="project-card__summary">约束 Agent 写出的代码：TypeScript、Swift、Python、Go 等语言的严格 lint 基线，以及推送网关 gitGator。</p>
         <span class="project-card__cta">访问 Cognirail <span aria-hidden="true">↗</span></span>
       </a>
       <a class="project-card" href="https://github.com/Justin-Anamnesis" target="_blank" rel="noopener noreferrer">
         <div class="project-card__topline"><span>GitHub</span><span class="project-card__status project-card__status--evolving">evolving</span></div>
         <h3>Justin-Anamnesis</h3>
-        <p class="project-card__summary">我自用的 AI 助手 Justin：它的规则、能力和记忆怎样跨会话积累。代码暂未公开。</p>
+        <p class="project-card__summary">我自用的 AI 助手 Justin，记录它的规则、能力和记忆怎样跨会话积累。代码暂未公开。</p>
         <span class="project-card__cta">访问 Justin-Anamnesis <span aria-hidden="true">↗</span></span>
       </a>
     </div>
@@ -92,8 +92,8 @@ order: 5
         <p class="project-card__summary">每种做法都交代适用前提，也写出哪些场景用了反而是过度工程。</p>
       </div>
       <div class="project-card">
-        <h3>能落成代码的就落成代码</h3>
-        <p class="project-card__summary">能由机器检查的规则，放进开源仓库的 lint 配置或网关；文章只解释为什么这样定。</p>
+        <h3>能交给机器检查的就写成代码</h3>
+        <p class="project-card__summary">这类规则放进开源仓库的 lint 配置或网关；文章只解释为什么这样定。</p>
       </div>
     </div>
   </section>
@@ -103,7 +103,7 @@ order: 5
       <span>04</span>
       <div>
         <h2 id="about-follow-zh">订阅与联系</h2>
-        <p>更新不频繁，通常一个判断想清楚、或一组实验跑完才发。</p>
+        <p>更新不频繁，通常一个问题想清楚、或一组实验跑完才发。</p>
       </div>
     </div>
     <div class="project-grid project-grid--thirds">

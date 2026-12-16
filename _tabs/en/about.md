@@ -10,7 +10,7 @@ order: 5
 <div class="project-shelf">
   <header class="project-shelf__intro">
     <p class="project-shelf__eyebrow">ABOUT / HALO XIE</p>
-    <p class="project-shelf__lead">Hi, I'm Halo Xie. This blog records my practice in agent engineering: how tests, rules, release snapshots, and gateways keep a model with uncertain output doing reliable work on real projects. The essays explain why I make each call; the open-source repositories turn those calls into checks that run.</p>
+    <p class="project-shelf__lead">Hi, I'm Halo Xie. This blog records my practice in agent engineering: how tests, rules, release snapshots, and gateways keep a model with uncertain output doing reliable work on real projects. The essays explain why I choose each approach; the code I can publish lives in the open-source repositories below.</p>
   </header>
 
   <section class="project-group" aria-labelledby="about-start-en">
@@ -18,7 +18,7 @@ order: 5
       <span>01</span>
       <div>
         <h2 id="about-start-en">New here? Start with these</h2>
-        <p>Three essays that best show how this blog works, plus a learning path in reading order.</p>
+        <p>Three essays that best show how this blog works, plus a learning path in stages.</p>
       </div>
     </div>
     <div class="project-grid">
@@ -42,7 +42,7 @@ order: 5
       </a>
       <a class="project-card" href="{{ '/learn/' | relative_url }}">
         <div class="project-card__topline"><span>Learning paths</span></div>
-        <h3>Read in order: all learning paths</h3>
+        <h3>All learning paths</h3>
         <p class="project-card__summary">Each path is ordered by stage and shows which lessons are already published.</p>
         <span class="project-card__cta">Open learning paths <span aria-hidden="true">→</span></span>
       </a>
@@ -54,7 +54,7 @@ order: 5
       <span>02</span>
       <div>
         <h2 id="about-orgs-en">Two open-source organizations</h2>
-        <p>The calls made in the essays end up as code in these two organizations.</p>
+        <p>The rules set in the essays are written into code here, where it can be published.</p>
       </div>
     </div>
     <div class="project-grid">
@@ -91,7 +91,7 @@ order: 5
         <p class="project-card__summary">Every practice states its preconditions and the cases where it would be over-engineering.</p>
       </div>
       <div class="project-card">
-        <h3>If it can be code, make it code</h3>
+        <h3>If a machine can check it, make it code</h3>
         <p class="project-card__summary">Rules a machine can check go into lint configs or gateways in the open-source repositories; the essay explains why.</p>
       </div>
     </div>
@@ -102,7 +102,7 @@ order: 5
       <span>04</span>
       <div>
         <h2 id="about-follow-en">Follow and contact</h2>
-        <p>Updates are infrequent: usually once a call is thought through or a set of experiments has run.</p>
+        <p>Updates are infrequent: usually once a question is thought through or a set of experiments has run.</p>
       </div>
     </div>
     <div class="project-grid project-grid--thirds">
