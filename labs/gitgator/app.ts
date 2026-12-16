@@ -8,7 +8,7 @@ import { Shell } from './shell.ts';
 import { pickLang, words } from './locale.ts';
 import { AWS_SAMPLE } from './sample.ts';
 
-const lang = pickLang(location.search, document.documentElement.lang);
+const lang = pickLang(location.search, location.pathname);
 const t = words(lang);
 document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
 document.title = t.title;

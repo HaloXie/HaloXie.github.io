@@ -1,10 +1,11 @@
 // 界面文字与模拟输出（install / allow 激活 / doctor 的简化文字）。网关与 helper 的拒绝文案不在这里：它们来自 vendor/ 的真实 i18n。
 export type Lang = 'zh' | 'en';
 
-export function pickLang(search: string, documentLang: string): Lang {
+/** ?lang= 优先；否则看路径：站点本地化把同一份 index.html 原样复制到 /en/labs/gitgator/，html lang 两处都是 zh-CN，不能拿来判断 */
+export function pickLang(search: string, pathname: string): Lang {
   const query = new URLSearchParams(search).get('lang');
   if (query === 'en' || query === 'zh') return query;
-  return documentLang.toLowerCase().startsWith('en') ? 'en' : 'zh';
+  return pathname.startsWith('/en/') ? 'en' : 'zh';
 }
 
 const ZH = {

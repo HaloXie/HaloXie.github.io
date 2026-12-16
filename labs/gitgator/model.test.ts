@@ -11,6 +11,7 @@ import type { PromiseFsClient } from 'isomorphic-git';
 import { Machine, type ScenarioId } from './machine.ts';
 import { Shell } from './shell.ts';
 import { ENTRIES, MODULES, compile, pinnedVersion, vendor } from './build.ts';
+import { pickLang } from './locale.ts';
 
 const root = mkdtempSync(path.join(tmpdir(), 'gitgator-lab-'));
 process.on('exit', () => rmSync(root, { recursive: true, force: true }));
@@ -149,6 +150,13 @@ test('5 repo outside owners: refused by the helper before the gateway', async ()
   assert.deepEqual(pushes, ['deny']);
   assert.deepEqual(await github(machine, 'acme-corp/sdk'), ['initial commit']);
   assert.match((await run('gitgator log')).text, /refuse\s+acme-corp\/sdk  acme-corp 不在 owners/);
+});
+
+test('page language: ?lang= wins, otherwise the /en/ path', () => {
+  assert.equal(pickLang('', '/en/labs/gitgator/'), 'en');
+  assert.equal(pickLang('', '/labs/gitgator/'), 'zh');
+  assert.equal(pickLang('?lang=en', '/labs/gitgator/'), 'en');
+  assert.equal(pickLang('?lang=zh', '/en/labs/gitgator/'), 'zh');
 });
 
 test('English page: refusal text comes from the English catalog', async () => {

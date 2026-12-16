@@ -47,3 +47,15 @@ labs:
         title: "Camera Lab: What Happens After You Press the Shutter?"
         description: Adjust aperture, shutter speed, and ISO in a 3D scene and inspect the linked result.
         action: Open experiment
+  - id: gitgator
+    path: /labs/gitgator/
+    format: terminal lab
+    locales:
+      zh-CN:
+        title: gitGator 实验台：这次推送会被放行吗？
+        description: 先猜这次 git push 会怎样，再在终端里推送，对照「这台机器」看网关放行还是拦下。判定逻辑、规则与拒绝文案取自 gitGator 源码。
+        action: 开始实验
+      en:
+        title: "gitGator lab: will this push get through?"
+        description: Guess what this git push will do, push from the terminal, then check "This machine" to see whether the gateway allowed or refused it. Verdict logic, rules and refusal text come from the gitGator source.
+        action: Open experiment
