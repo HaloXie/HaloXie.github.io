@@ -834,6 +834,12 @@ body:has(.category-catalog) {
   border-bottom: 0;
 }
 
+.series-card__stage-list .series-status {
+  margin-left: auto;
+  font-style: normal;
+  white-space: nowrap;
+}
+
 .series-card__stage-list span {
   color: var(--learning-accent);
   font-family: var(--font-number);
@@ -2692,6 +2698,14 @@ body:has(main article[data-toc])
 
 .project-grid--compact .project-card {
   min-height: 18rem;
+}
+
+.project-grid--thirds {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.project-grid--thirds .project-card {
+  min-height: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {

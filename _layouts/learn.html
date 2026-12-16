@@ -13,6 +13,7 @@ layout: page
   {% assign stages_label = 'stages' %}
   {% assign published_label = 'published' %}
   {% assign open_label = 'Open learning path' %}
+  {% assign stage_done_label = 'Complete' %}
 {% else %}
   {% assign intro = '专栏不是按发布时间堆文章，而是一条有前置关系、有阶段目标、有最终产物的学习路径。分类仍然保留，用来按主题浏览。' %}
   {% assign active_label = '连载中' %}
@@ -21,6 +22,7 @@ layout: page
   {% assign stages_label = '个阶段' %}
   {% assign published_label = '篇已发布' %}
   {% assign open_label = '查看学习路线' %}
+  {% assign stage_done_label = '已完结' %}
 {% endif %}
 
 <div class="learning-hub">
@@ -76,7 +78,26 @@ layout: page
           <ol class="series-card__stage-list">
             {% for stage in series.stages %}
               {% assign stage_locale = stage.locales[active_lang] %}
-              <li><span>{{ stage.number }}</span>{{ stage_locale.title }}</li>
+              {% assign stage_published = 0 %}
+              {% for lesson in stage.lessons %}
+                {% assign lesson_status = lesson.status %}
+                {% if lesson.statuses and lesson.statuses[active_lang] %}
+                  {% assign lesson_status = lesson.statuses[active_lang] %}
+                {% endif %}
+                {% if lesson_status == 'published' %}
+                  {% assign stage_published = stage_published | plus: 1 %}
+                {% endif %}
+              {% endfor %}
+              <li>
+                <span>{{ stage.number }}</span>{{ stage_locale.title }}
+                {% if stage_published == stage.lessons.size %}
+                  <em class="series-status">{{ stage_done_label }}</em>
+                {% elsif stage_published > 0 %}
+                  <em class="series-status">{{ stage_published }} / {{ stage.lessons.size }}</em>
+                {% else %}
+                  <em class="series-status series-status--planned">{{ planned_label }}</em>
+                {% endif %}
+              </li>
             {% endfor %}
           </ol>
 
