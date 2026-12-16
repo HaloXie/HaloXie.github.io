@@ -1,4 +1,50 @@
 labs:
+  - id: prompt-cache-prefix
+    path: /labs/prompt-cache-prefix/
+    format: prefix machine
+    locales:
+      zh-CN:
+        title: 改动一个 token，缓存停在哪里？
+        description: 改变提示词中某一段的开头，看缓存复用在哪里停下、后面有多少 token 要重新计算，以及输入成本怎样变化。
+        action: 开始实验
+      en:
+        title: Change One Token. Where Does Reuse Stop?
+        path: /labs/prompt-cache-prefix/?lang=en
+        description: Change the start of one prompt segment and see where cache reuse stops, how many tokens are recomputed, and how input cost moves.
+        action: Open experiment
+  - id: sprint-git-flow
+    path: /labs/sprint-git-flow/
+    format: scenario lab
+    locales:
+      zh-CN:
+        title: 一起测试，分别上线
+        description: 逐个体验五个场景：先想答案，再点「下一步」，看一起测过的改动怎样分别发布。
+        action: 开始实验
+      en:
+        title: Test Together, Release Separately
+        path: /labs/sprint-git-flow/?lang=en
+        description: "Walk through five scenarios: predict first, then step through how changes tested together are released separately."
+        action: Open experiment
+  - id: release-snapshots
+    path: /labs/release-snapshots/
+    format: decision lab
+    locales:
+      zh-CN:
+        title: 一起判断发布与恢复
+        description: 先做判断，再看一个实例怎样按快照发布、按权重分流和恢复。教学模拟，不操作真实环境。
+        action: 开始实验
+  - id: gitgator
+    path: /labs/gitgator/
+    format: terminal lab
+    locales:
+      zh-CN:
+        title: gitGator 实验台：这次推送会被放行吗？
+        description: 先猜这次 git push 会怎样，再在终端里推送，对照「这台机器」看网关放行还是拦下。判定逻辑、规则与拒绝文案取自 gitGator 源码。
+        action: 开始实验
+      en:
+        title: "gitGator lab: will this push get through?"
+        description: Guess what this git push will do, push from the terminal, then check "This machine" to see whether the gateway allowed or refused it. Verdict logic, rules and refusal text come from the gitGator source.
+        action: Open experiment
   - id: gradient-descent
     path: /labs/gradient-descent/
     format: 3D terrain lab
@@ -46,16 +92,4 @@ labs:
       en:
         title: "Camera Lab: What Happens After You Press the Shutter?"
         description: Adjust aperture, shutter speed, and ISO in a 3D scene and inspect the linked result.
-        action: Open experiment
-  - id: gitgator
-    path: /labs/gitgator/
-    format: terminal lab
-    locales:
-      zh-CN:
-        title: gitGator 实验台：这次推送会被放行吗？
-        description: 先猜这次 git push 会怎样，再在终端里推送，对照「这台机器」看网关放行还是拦下。判定逻辑、规则与拒绝文案取自 gitGator 源码。
-        action: 开始实验
-      en:
-        title: "gitGator lab: will this push get through?"
-        description: Guess what this git push will do, push from the terminal, then check "This machine" to see whether the gateway allowed or refused it. Verdict logic, rules and refusal text come from the gitGator source.
         action: Open experiment

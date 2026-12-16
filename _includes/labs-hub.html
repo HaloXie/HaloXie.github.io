@@ -6,15 +6,17 @@
   <div class="category-grid">
     {% for lab in site.data.labs.labs %}
       {% assign locale = lab.locales[active_lang] %}
+      {% unless locale %}{% continue %}{% endunless %}
+      {% assign lab_path = locale.path | default: lab.path %}
       <article class="category-tile">
         <div class="category-tile__title">
           <div>
-            <h3><a href="{{ lab.path | relative_url }}">{{ locale.title }}</a></h3>
+            <h3><a href="{{ lab_path | relative_url }}">{{ locale.title }}</a></h3>
             <span>{{ lab.format }}</span>
           </div>
         </div>
         <p>{{ locale.description }}</p>
-        <a class="category-tile__link" href="{{ lab.path | relative_url }}">{{ locale.action }} <span aria-hidden="true">→</span></a>
+        <a class="category-tile__link" href="{{ lab_path | relative_url }}">{{ locale.action }} <span aria-hidden="true">→</span></a>
       </article>
     {% endfor %}
   </div>
