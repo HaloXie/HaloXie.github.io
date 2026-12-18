@@ -2,6 +2,8 @@
 
 个人技术博客，基于 [Jekyll](https://jekyllrb.com/) + [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) 主题，通过 GitHub Actions 自动构建部署。
 
+改样式先看 [Base HTML](docs/design/blog-base-style-demo.html)，用浏览器打开本地文件可切换明暗主题。文章配图从[成品样例](docs/design/blog-base-style-demo.html#media)和[配图流程](docs/skills/blog-imagegen/SKILL.md)开始。发布前按 [AGENTS.md](AGENTS.md) 验收。
+
 ## 本地开发
 
 本项目不要求本地安装 Ruby，构建全部走 GitHub Actions。如需本地预览：

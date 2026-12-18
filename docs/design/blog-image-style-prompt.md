@@ -10,7 +10,9 @@ Create a bright, friendly hand-drawn educational editorial illustration. Use a c
 Avoid graphite shading, pencil hatching, crosshatching, charcoal smudges, dirty grey midtones, sepia, aged parchment, vignette, heavy shadows, dark recesses, faded colors, photorealism, glossy 3D, neon colors, decorative clutter and tiny labels. Hand-drawn means ink contours and colored fills, not a pencil sketch. Do not add people unless they explain the subject. Do not invent technical claims or numbers.
 ```
 
-每张追加：核心命题、对象关系、构图、必要图内文字及语言。无文字概念封面可中英共用；精确流程仍单独核验节点与箭头。交付保持1200×675 WebP，目标100KB以内。
+每张追加核心命题、对象关系、构图、必要文字和语言。无文字概念封面可中英共用。交付规格见 [AGENTS.md](../../AGENTS.md#图片规格)。
+
+画风参考[发布快照](../../assets/img/promptweave-release-snapshots/cover-bright-preview.webp)和 [Harness Engineering](../../assets/img/harness-engineering/cover.webp)。信息图按关系选用卡片、箭头、阶梯、泳道或闭环。禁止营销海报、玻璃拟态、大段小字和无关装饰。只有主题确实需要时才用照片或写实渲染。数字、比例、排名和品牌声明必须有原文或权威来源支持。
 
 ## 流程图布局与字体（2026-11-06 确认）
 
@@ -18,6 +20,7 @@ Avoid graphite shading, pencil hatching, crosshatching, charcoal smudges, dirty 
 
 - **同一路径沿同一水平线展开。** 连续节点的中心线、连接箭头保持水平，节点内部同角色文字使用相同基线、内边距和对齐方式。不要无故把末节点放到下方，或让箭头折返、斜连。不同读取路径用独立行或泳道，分支与回路按真实语义绘制。
 - **全图使用同一字体族。** 中文图统一使用与博客 Base 一致的 `PingFang SC`，fallback 为 `Microsoft YaHei, sans-serif`；标题与节点标题用 600 字重，说明用 400，同角色字号一致。不得混入 Hiragino、宋体等另一套字体；语言或 Base 字体方案变化时同步对应图的字体设置。
+- **标明每种连线表达的关系。** 实线和虚线含义不同时加图例。区分合并、部署和测试放行，保留失败后修改、发布后检查与恢复路径。编号与步骤表一致。
 - **箭头必须完整可追踪。** 连接线与箭头对准节点边缘，保留间隙，不穿过卡片或文字；通过与不通过的去向、必要的例外与恢复路径不能因追求水平整齐而省略。
 - **检查最终导出文件。** 核对 SVG 与最终 WebP，确认连接线、边框、字重、换行和文字位置均保留；不能只检查尺寸和体积。字体须检查实际使用的 font face，声明了字体名称不等于已加载。导出丢失 stroke 或发生 fallback 时修复导出，再逐张打开最终文件。
 - **同时检查原尺寸和 360px 阅读效果。** 主路径与节点标题应清楚；说明过小就减少文字或拆图，不靠继续缩字塞进画布。保留点击放大入口。

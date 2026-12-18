@@ -86,10 +86,8 @@ assert_failure("new dimension exception", "new exceptions are forbidden") do |ro
 end
 
 assert_failure("unapproved new dimensions", "not an approved historical exception") do |root|
-  FileUtils.cp(
-    root.join("assets/img/chezmoi-secure-dotfiles/cover.webp"),
-    root.join("assets/img/invalid-new.webp")
-  )
+  # 固定的 1×1 WebP，避免文章换图后反例变成合规尺寸。
+  root.join("assets/img/invalid-new.webp").binwrite("UklGRiQAAABXRUJQVlA4IBgAAAAwAQCdASoBAAEAAgA0JaQAA3AA/vuUAAA=".unpack1("m0"))
 end
 
 assert_failure("English SVG CJK and invalid XML", ["English SVG contains CJK", "invalid XML"]) do |root|

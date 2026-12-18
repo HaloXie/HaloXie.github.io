@@ -2333,22 +2333,6 @@ body:has(main article[data-toc])
   }
 }
 
-@media (max-width: 1199.98px) {
-  /* Chirpy hides the panel on narrow screens; the demo places its TOC below content. */
-  body:has(main article[data-toc]) #panel-wrapper:has(#toc-wrapper) {
-    display: block !important;
-    width: 100%;
-    padding-inline: 0;
-  }
-
-  body:has(main article[data-toc]) #panel-wrapper #toc-wrapper {
-    display: block;
-    position: static;
-    max-height: none;
-    margin-top: var(--space-6);
-  }
-}
-
 @media (max-width: 575.98px) {
   article[data-toc] > .content {
     line-height: var(--leading-prose);

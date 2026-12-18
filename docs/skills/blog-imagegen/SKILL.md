@@ -11,7 +11,18 @@ description: 为 HaloXie 博客设计和生成封面、正文解释插图及角�
 
 先读仓库根目录 [AGENTS.md](../../../AGENTS.md) 的配图规范与 [已确认风格 Prompt](../../design/blog-image-style-prompt.md)，再实际打开参考图。两类插图共用本站画风与交付规格，不复制另一套全局风格。使用角色时，必须读取 [角色与教学互动](references/characters.md)，并打开其中对应的视觉参考。
 
-文章专用 Prompt 放在 `docs/design/<post-slug>-image-prompts.md`。需要公共记忆主题实例时，读 [hindsight 配图 Prompt](../../design/hindsight-shared-memory-image-prompts.md)。技能中不固化某篇文章的张数或节点数量。
+文章专用 Prompt 放在 `docs/design/<post-slug>-image-prompts.md`。需要公共记忆主题实例时，读 [hindsight 配图 Prompt](../../design/hindsight-shared-memory-image-prompts.md)。公共画风更新后，历史记录仍保留当时实际使用的 Prompt。
+
+## 按读者的问题选图
+
+先对照 [Base HTML 里的三张成品](../../design/blog-base-style-demo.html#media)。封面突出核心矛盾。正文优先解释架构与模块关系、流程与状态变化、多维对比，最后才考虑总结图。长文通常补 1–3 张，已有图表能讲清就不再加。
+
+| 读者的问题 | 表达方式 | 看图后能否回答 |
+| --- | --- | --- |
+| 哪些对象相互影响？ | 机制图 | 指出对象和它们之间的关系 |
+| 哪一步决定后续结果？ | 流程图 | 沿箭头找到判断依据、失败去向和恢复路径 |
+| 为什么原来的理解不成立？ | 角色对话 | 说出漏掉的条件，用新例子检验 |
+| 改变输入会发生什么？ | 需要实际操作时用博客实验 | 改动一个输入，观察并解释结果 |
 
 ## 最短工作流
 
