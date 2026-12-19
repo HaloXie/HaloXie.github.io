@@ -172,8 +172,12 @@ POSTS.glob("**/*.md").sort.each do |path|
   image_data = front_matter["image"]
   cover = image_data.is_a?(Hash) ? image_data["path"] : image_data
   cover_alt = image_data.is_a?(Hash) ? image_data["alt"].to_s.strip : ""
+  is_research = Array(front_matter["tags"]).include?("research")
+  if relative.start_with?("_posts/") && !is_research && cover.to_s.empty?
+    errors << "#{relative}: Blog posts require a front matter cover image"
+  end
   published_date = front_matter["date"]&.to_date
-  if published_date && published_date >= COVER_ALT_REQUIRED_FROM
+  if !cover.to_s.empty? && published_date && published_date >= COVER_ALT_REQUIRED_FROM
     if cover_alt.empty? || cover_alt.match?(WEAK_ALT)
       errors << "#{relative}: front matter image.alt must be descriptive"
     elsif relative.start_with?("_posts/zh-CN/") && !cover_alt.match?(CJK)

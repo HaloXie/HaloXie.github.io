@@ -49,6 +49,33 @@ fixture do |root|
   puts "PASS baseline"
 end
 
+fixture do |root|
+  path = root.join("_posts/zh-CN/2026-12-18-research-without-cover.md")
+  path.write(<<~MARKDOWN)
+    ---
+    title: "Research fixture"
+    date: 2026-12-18 00:00:00 +0800
+    tags: [research]
+    ---
+    A research note without images.
+  MARKDOWN
+  stdout, stderr, status = run_gate(root)
+  raise "research without image: #{stderr}" unless status.success? && stdout.include?("Content/image check passed")
+  puts "PASS Research may omit images"
+end
+
+assert_failure("Blog without cover", "Blog posts require a front matter cover image") do |root|
+  path = root.join("_posts/zh-CN/2026-12-18-blog-without-cover.md")
+  path.write(<<~MARKDOWN)
+    ---
+    title: "Blog fixture"
+    date: 2026-12-18 00:00:00 +0800
+    tags: [writing]
+    ---
+    A blog post without a cover.
+  MARKDOWN
+end
+
 assert_failure("English CJK leak", "CJK is not allowed outside fenced code") do |root|
   path = root.join("_posts/en/2026-07-25-thinking-on-by-default.md")
   replace_once(path, "When Models Start Thinking for Themselves", "When Models 默认 Start Thinking for Themselves")

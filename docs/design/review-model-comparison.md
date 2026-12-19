@@ -23,4 +23,5 @@
 ## 局限
 
 - 单一评判（主审本人）、n=2，可能有风格偏好；没有做盲评。
+- 表里的“gitGator 长文新发现”是当时的人工分类数。原始回复按编号共有豆包 3 条、Gemini 14 条建议；没有逐条记录编号建议和“新发现”分类的对应关系，不能把 13 视为 Gemini 的总建议数。
 - 豆包的反复报错来自模型 id：`volcengine/doubao-seed-2.1-pro` 被 key 拦（403），`byteplus/doubao-seed-2.1-pro` 列在 `/v1/models` 却返回 404；只有 `byteplus/doubao-seed-2-1-pro-260915` 可用。脚本在失败时列出同系列放行 id，并提示放行不等于上游可用。

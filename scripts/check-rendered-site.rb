@@ -29,6 +29,7 @@ POSTS_BY_LANG = LANGUAGES.to_h do |language, _prefix|
     data = source_front_matter(path)
     {
       "page_id" => data.fetch("page_id"),
+      "tags" => Array(data["tags"]),
       "permalink" => data.fetch("permalink"),
       "redirect_from" => Array(data["redirect_from"]),
       "hidden" => data["hidden"] == true
@@ -843,6 +844,10 @@ SITE.glob("**/*.html").each do |path|
     "#{prefix}/archives/",
     "#{prefix}/about/"
   ]
+  language = LANGUAGES.key(prefix)
+  if POSTS_BY_LANG.fetch(language).any? { |post| post.fetch("tags").include?("research") }
+    expected_nav_paths.insert(1, "#{prefix}/tags/research/")
+  end
   errors << "#{relative}: wrong primary navigation order #{nav_paths.inspect}" unless nav_paths == expected_nav_paths
   hidden_series_path = "#{prefix}/learn/agent-zero-to-one/"
   errors << "#{relative}: hidden series detail appears in primary tabs" if nav_paths.include?(hidden_series_path)
