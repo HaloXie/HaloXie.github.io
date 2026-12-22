@@ -1,0 +1,35 @@
+# Bundler cache
+.bundle
+vendor
+
+# Jekyll cache
+.jekyll-cache
+.jekyll-metadata
+_site
+
+# RubyGems
+*.gem
+
+# NPM dependencies
+node_modules
+
+# IDE configurations
+.idea
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/tasks.json
+
+# Misc
+_sass/vendors
+assets/js/dist
+# Private working drafts; Jekyll exclusion alone does not keep them out of Git.
+/docs/drafts/
+
+# Hidden system files
+*~
+.DS_Store
+Thumbs.db
+
+# Product docs pulled from release tags by scripts/fetch-products.rb
+/_products/

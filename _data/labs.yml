@@ -1,0 +1,95 @@
+labs:
+  - id: prompt-cache-prefix
+    path: /labs/prompt-cache-prefix/
+    format: prefix machine
+    locales:
+      zh-CN:
+        title: 改动一个 token，缓存停在哪里？
+        description: 改变提示词中某一段的开头，看缓存复用在哪里停下、后面有多少 token 要重新计算，以及输入成本怎样变化。
+        action: 开始实验
+      en:
+        title: Change One Token. Where Does Reuse Stop?
+        path: /labs/prompt-cache-prefix/?lang=en
+        description: Change the start of one prompt segment and see where cache reuse stops, how many tokens are recomputed, and how input cost moves.
+        action: Open experiment
+  - id: sprint-git-flow
+    path: /labs/sprint-git-flow/
+    format: scenario lab
+    locales:
+      zh-CN:
+        title: 一起测试，分别上线
+        description: 逐个体验五个场景：先想答案，再点「下一步」，看一起测过的改动怎样分别发布。
+        action: 开始实验
+      en:
+        title: Test Together, Release Separately
+        path: /labs/sprint-git-flow/?lang=en
+        description: "Walk through five scenarios: predict first, then step through how changes tested together are released separately."
+        action: Open experiment
+  - id: release-snapshots
+    path: /labs/release-snapshots/
+    format: decision lab
+    locales:
+      zh-CN:
+        title: 推演发布与恢复
+        description: 先做判断，再看一个实例怎样按快照发布、按权重分流和恢复。教学模拟，不操作真实环境。
+        action: 开始实验
+  - id: gitgator
+    path: /labs/gitgator/
+    format: terminal lab
+    locales:
+      zh-CN:
+        title: gitGator 实验台：这次推送会被放行吗？
+        description: 先猜这次 git push 会怎样，再在终端里推送，对照「这台机器」看网关放行还是拦下。判定逻辑、规则与拒绝文案取自 gitGator 源码。
+        action: 开始实验
+      en:
+        title: "gitGator lab: will this push get through?"
+        description: Guess what this git push will do, push from the terminal, then check "This machine" to see whether the gateway allowed or refused it. Verdict logic, rules and refusal text come from the gitGator source.
+        action: Open experiment
+  - id: gradient-descent
+    path: /labs/gradient-descent/
+    format: 3D terrain lab
+    locales:
+      zh-CN:
+        title: 梯度下降为什么会卡住？
+        description: 先预测，再拧学习率旋钮，看小球在损失地形上收敛、停在局部极小值、走不到底，或直接发散。
+        action: 开始实验
+      en:
+        title: Why Does Gradient Descent Get Stuck?
+        description: Predict first, then turn the learning-rate knob and watch the ball on a loss terrain converge, settle, stall, or diverge.
+        action: Open experiment
+  - id: depth-of-field
+    path: /labs/depth-of-field/
+    format: 3D rail lab
+    locales:
+      zh-CN:
+        title: 光圈开大，背景为什么会糊？
+        description: 先判断景深怎么变化，再在 3D 导轨上只拧一个旋钮，看光圈、焦距和对焦距离如何改变清晰范围。
+        action: 开始实验
+      en:
+        title: Why Does a Wide Aperture Blur the Background?
+        description: Predict the depth of field, then turn one knob on a 3D rail and watch the sharp zone change.
+        action: Open experiment
+  - id: guess-exif
+    path: /labs/guess-exif/
+    format: local image quiz
+    locales:
+      zh-CN:
+        title: 猜一张照片的拍摄参数
+        description: 在浏览器本地读取 JPEG EXIF，先猜光圈、快门、ISO 和焦距，再查看误差。
+        action: 开始实验
+      en:
+        title: Guess the Camera Settings
+        description: Read JPEG EXIF locally, predict aperture, shutter, ISO, and focal length, then inspect the error.
+        action: Open experiment
+  - id: camera-exploded
+    path: /labs/camera-exploded/
+    format: 3D camera lab
+    locales:
+      zh-CN:
+        title: 相机实验室：按下快门后发生了什么？
+        description: 在 3D 布景中调整光圈、快门和 ISO，看景深、运动模糊、曝光与成片如何联动。
+        action: 开始实验
+      en:
+        title: "Camera Lab: What Happens After You Press the Shutter?"
+        description: Adjust aperture, shutter speed, and ISO in a 3D scene and inspect the linked result.
+        action: Open experiment

@@ -1,0 +1,114 @@
+{% assign active_language = site.active_lang | default: site.lang %}
+{% assign available_languages = page.available_languages | default: empty %}
+{% assign taxonomy_paths = nil %}
+{% assign tag_has_counterpart = false %}
+
+{% if page.layout == 'category' %}
+  {% for taxonomy in site.data.taxonomies.categories %}
+    {% assign active_taxonomy_path = taxonomy[1][active_language] %}
+    {% if active_taxonomy_path == page.url %}
+      {% assign taxonomy_paths = taxonomy[1] %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+{% if page.layout == 'tag' %}
+  {% if active_language == 'zh-CN' %}
+    {% assign counterpart_language = 'en' %}
+  {% else %}
+    {% assign counterpart_language = 'zh-CN' %}
+  {% endif %}
+  {% for tagged_post in page.posts %}
+    {% if tagged_post.available_languages contains counterpart_language %}
+      {% assign tag_has_counterpart = true %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+{% assign show_language_switcher = false %}
+{% if available_languages.size > 1 or page.layout == 'home' or page.layout == 'post' or taxonomy_paths %}
+  {% assign show_language_switcher = true %}
+{% elsif page.layout == 'tag' and tag_has_counterpart %}
+  {% assign show_language_switcher = true %}
+{% endif %}
+
+{% if show_language_switcher %}
+  {% for language in site.languages %}
+    {% if page.layout == 'home' %}
+      {% assign translation_path = '/' %}
+    {% elsif page.layout == 'category' %}
+      {% assign translation_path = taxonomy_paths[language] %}
+    {% elsif page.layout == 'tag' %}
+      {% assign translation_path = page.url %}
+    {% else %}
+      {% assign translation_path = page.permalink_lang[language] %}
+      {% if page.layout == 'post' and language == active_language and translation_path == nil %}
+        {% assign translation_path = page.url %}
+      {% endif %}
+    {% endif %}
+    {% if translation_path %}
+      {%- capture language_href -%}
+        {{- site.baseurl -}}/
+        {%- if language != site.default_lang -%}{{- language -}}/{%- endif -%}
+        {%- unless translation_path == '/' -%}{{- translation_path | remove_first: '/' -}}{%- endunless -%}
+      {%- endcapture -%}
+      {% if language == 'zh-CN' %}
+        {% assign zh_language_href = language_href %}
+      {% else %}
+        {% assign en_language_href = language_href %}
+      {% endif %}
+      {% if language == active_language %}
+        {% assign active_language_href = language_href %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+
+  {% if active_language == 'zh-CN' %}
+    {% assign counterpart_href = en_language_href %}
+  {% else %}
+    {% assign counterpart_href = zh_language_href %}
+  {% endif %}
+  {% if counterpart_href == nil or counterpart_href == empty %}
+    {% assign counterpart_href = active_language_href %}
+  {% endif %}
+
+  <nav class="language-switcher dropdown" aria-label="{% if active_language == 'zh-CN' %}选择语言{% else %}Select language{% endif %}">
+    <a
+      class="language-trigger btn btn-link"
+      {% static_href %}href="{{ counterpart_href }}"{% endstatic_href %}
+      data-bs-toggle="dropdown"
+      aria-expanded="false"
+      aria-label="{% if active_language == 'zh-CN' %}选择语言，当前为中文{% else %}Select language, English selected{% endif %}"
+    >
+      <i class="fas fa-language" aria-hidden="true"></i>
+    </a>
+
+    <ul class="language-menu dropdown-menu dropdown-menu-end">
+      {% for language in site.languages %}
+        {% if language == 'zh-CN' %}
+          {% assign language_href = zh_language_href %}
+        {% else %}
+          {% assign language_href = en_language_href %}
+        {% endif %}
+        {% if language_href %}
+          <li>
+            <a
+              class="language-link dropdown-item{% if language == active_language %} active{% endif %}"
+              {% static_href %}href="{{ language_href }}"{% endstatic_href %}
+              hreflang="{{ language }}"
+              lang="{{ language }}"
+              data-language-preference="{% if language == 'zh-CN' %}zh{% else %}en{% endif %}"
+              aria-label="{% if language == 'zh-CN' %}切换到中文{% else %}Switch to English{% endif %}"
+              {% if language == active_language %}aria-current="page"{% endif %}
+            >
+              <span>{%- if language == 'zh-CN' -%}中文{%- else -%}English{%- endif -%}</span>
+              <i class="fas fa-check language-check" aria-hidden="true"></i>
+            </a>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </nav>
+{% endif %}

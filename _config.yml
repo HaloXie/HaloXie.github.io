@@ -1,0 +1,211 @@
+# The Site Configuration
+
+# Import the theme
+theme: jekyll-theme-chirpy
+
+plugins:
+  - jekyll-polyglot
+
+# The language of the webpage
+lang: zh-CN
+
+# Polyglot publishes the existing Chinese routes at the root and English under
+# /en/. `lang_vars` keeps Chirpy's locale lookup aligned with each build.
+languages: [zh-CN, en]
+default_lang: zh-CN
+lang_vars: [lang]
+lang_from_path: true
+parallel_localization: false
+fallback_canonical_to_default_lang: true
+exclude_from_localization:
+  # Static assets are shared. Rendered asset pages are kept readable so their
+  # `lang-exclusive` front matter can prevent localized copies.
+  - assets/js/dist
+  - assets/img/avatar
+  - assets/img/agent-patterns-with-pi
+  - assets/img/agent-architecture-map
+  - assets/img/chezmoi-secure-dotfiles
+  - assets/img/chat-workflow-agent-guide
+  - assets/img/from-skills-to-abilities
+  - assets/img/harness-engineering
+  - assets/img/hindsight-shared-memory
+  - assets/img/identity
+  - assets/img/language-choose
+  - assets/img/llm-call-anatomy
+  - assets/img/openclaw-guide
+  - assets/img/thinking-on-by-default
+  - assets/img/sprint-git-flow
+  - assets/img/promptweave-architecture
+  - assets/img/promptweave-prompt-lifecycle
+  - assets/img/promptweave-routing-boundaries
+  - assets/img/promptweave-fallback-observability
+  - assets/img/promptweave-release-snapshots
+  - assets/img/prompt-cache-prefix
+  - assets/img/long-conversation-context-compaction
+  - assets/img/gitgator-unbypassable-push-gateway
+  - assets/img/is-this-product-worth-building
+  - assets/img/silent-earth
+  - assets/img/agent-fiction-editing
+  - assets/img/favicons/apple-touch-icon
+  - assets/img/favicons/favicon
+  - assets/img/favicons/web-app-manifest
+  - CNAME
+
+# Change to your timezone
+timezone: Asia/Shanghai
+
+# jekyll-seo-tag settings
+title: Halo Xie
+tagline: Coding · Open Source
+description: >-
+  Halo Xie 的个人技术博客，记录 Agent 工程、软件系统与开源实践。
+
+url: "https://halo.xin"
+
+github:
+  username: HaloXie
+
+social:
+  name: Halo Xie
+  links:
+    - https://github.com/HaloXie
+    - https://github.com/Justin-Anamnesis
+    - https://github.com/cognirail
+
+# Web Analytics Settings
+analytics:
+  google:
+    id: G-2YRDZPDQXN
+
+# Prefer color scheme setting.
+theme_mode:
+
+# the avatar on sidebar, support local or CORS resources
+avatar: /assets/img/avatar.webp
+
+# boolean type, the global switch for TOC in posts.
+toc: true
+
+comments:
+  provider: giscus
+  giscus:
+    repo: HaloXie/HaloXie.github.io
+    repo_id: "MDEwOlJlcG9zaXRvcnkyNDM1NTExMjk="
+    category: Announcements
+    category_id: "DIC_kwDODoRLmc4DCPpz"
+    mapping: pathname
+    strict: 1
+    input_position: bottom
+    reactions_enabled: 1
+
+paginate: 10
+
+# The base URL of your site
+baseurl: ""
+
+# ------------ The following options are not recommended to be modified ------------------
+
+kramdown:
+  footnote_backlink: "&#8617;&#xfe0e;"
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: highlight
+    span:
+      line_numbers: false
+    block:
+      line_numbers: true
+      start_line: 1
+
+collections:
+  tabs:
+    output: true
+    sort_by: order
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      comments: true
+      toc: true
+      permalink: /posts/general/:title/
+  - scope:
+      path: _drafts
+    values:
+      comments: false
+  - scope:
+      path: ""
+      type: tabs
+    values:
+      layout: page
+      permalink: /:title/
+  # 带通配的「不发布」一律写在这里，不写进 exclude：Polyglot 把 exclude 的每一项转成链接本地化
+  # 正则里的否定前瞻，* 变成 .*，会跨过引号吞到整行（压缩后的整页），页面里出现 ".ts"、
+  # ".config.js" 这类字样时英文页的站内链接就不再加 /en/。
+  # 仓根的构建产物与工具配置
+  - scope:
+      path: "*.gem"
+    values:
+      published: false
+  - scope:
+      path: "*.gemspec"
+    values:
+      published: false
+  - scope:
+      path: "*.config.js"
+    values:
+      published: false
+  - scope:
+      path: "package*.json"
+    values:
+      published: false
+  # lab 的 .ts/.mts/tsconfig 是源码、测试与类型，浏览器只加载生成的 .mjs
+  - scope:
+      path: "labs/**/*.ts"
+    values:
+      published: false
+  - scope:
+      path: "labs/**/*.mts"
+    values:
+      published: false
+  - scope:
+      path: "labs/**/tsconfig.json"
+    values:
+      published: false
+
+sass:
+  style: compressed
+  sourcemap: never
+
+compress_html:
+  clippings: all
+  comments: all
+  endings: all
+  profile: false
+  blanklines: false
+  ignore:
+    envs: [development]
+
+exclude:
+  - AGENTS.md
+  - docs
+  - tools
+  - README.md
+  - LICENSE
+  - purgecss.js
+  - scripts
+  # labs/exploded 软链到 .agents/skills/exploded：只发布 kit 与 examples，skill 文档和审计脚本不进站点
+  - labs/exploded/SKILL.md
+  - labs/exploded/references
+  - labs/exploded/scripts
+  - labs/exploded/package.json
+
+jekyll-archives:
+  enabled: [categories, tags]
+  layouts:
+    category: category
+    tag: tag
+  permalinks:
+    tag: /tags/:name/
+    category: /categories/:name/
