@@ -134,7 +134,7 @@ gitgator install
 
 The installer creates the private test repository (the canary) and verifies that the gateway can write to it and also blocks a sample test secret. It then issues a read-only token for each owner and walks you through revoking **this machine's** write authorizations on the web, keeping credentials that other devices or CI still use. Only after confirming that direct writes over SSH, HTTPS and the API are refused, and that the gateway can still write, does it turn on the global push rewrite and run a real push through a freshly cloned test repository.
 
-If it is interrupted, run `gitgator install` again to resume. For step-by-step installation, revoking access and uninstalling, see [the manual for that version](https://github.com/cognirail/gitgator/blob/v0.2.3/docs/manual.md).
+If it is interrupted, run `gitgator install` again to resume. For step-by-step installation, revoking access and uninstalling, see [the manual for that version](https://github.com/cognirail/gitgator/blob/v0.2.3/docs/manual.en.md).
 
 The installer prints "Step N" as it goes. Wait until it reports "Step 7 done: the global push rewrite is on" before letting an agent work in your repositories. The global rewrite alone is not enough: if old write credentials have not been revoked, the gateway is not the only way out.
 
