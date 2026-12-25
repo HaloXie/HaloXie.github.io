@@ -1,11 +1,7 @@
 # 侧栏头像与站点图标
 
-一只趴在书上打盹的橘猫，耳边落了一片银杏叶。通过本地网关用 `gpt-image-2` 生成一次，请求 1024 × 1024、high，返回 1254 × 1254 PNG。缩小并去除元数据后导出为 `assets/img/avatar.webp`，512 × 512，98,880 字节。
+2026 年 12 月 25 日更新。原先的卡通猫图标辨识度高，但会削弱技术博客的正式感。这次改为一套确定性几何标记，以大写 H 与 X 的交叠结构表达站点名称。深海军蓝底、白色主体、青绿色与琥珀色斜线在深浅主题和小尺寸下都保持清楚，标记不包含人物表情、文字或装饰性角色。
 
-## 实际使用的提示词
+唯一源文件是 `assets/img/favicons/favicon.svg`。头像和 favicon 的 PNG / WebP / ICO 文件均从该 SVG 导出，避免不同入口出现两套图形。头像使用 512 × 512 WebP，标签页图标包含 SVG、96 × 96 PNG、180 × 180 Apple Touch Icon、192 × 192 与 512 × 512 Web App 图标，以及 16 / 32 / 48 / 64 多尺寸 ICO。
 
-A square edge-to-edge hand-painted gouache illustration for a personal literary blog avatar. Intimate front close-up of one sleepy orange tabby cat resting its round head sideways just a little on its white paws on top of an open ivory book with a deep teal cloth cover. The cat has two unmistakable pointed orange ears, three dark russet forehead stripes, little closed smiling arc eyes, small dark pink triangle nose, white muzzle, and a blissful expression. A single tiny yellow ginkgo leaf has landed jauntily on its head near one ear. Warm afternoon sun kisses the fur. Beautiful blue-green deep teal background with soft dappled light, just abstract shapes. Rich burnt orange, cream, dark warm umber. Tactile brushstrokes, toothy paper, subtle dry brush edges, striking light and shadow like a vintage Japanese picture book. Simple, graphic, charming silhouette and very clear readability when reduced to 80px. Full bleed square background with NO frame. Center composition safe for circular crop, both ear tips inside the central 72 percent, face occupies most of image, paws and a sliver of the open book along the bottom. No text, no letters, no human, no glasses, no computer, no tech, no clothes, no logos, no watermark, no border.
-
-## 标签页图标
-
-按头像里的耳朵、额纹、笑眼和银杏叶手绘 `assets/img/favicons/favicon.svg`，用 ImageMagick 导出 96 像素 PNG、16/32/48/64 像素多尺寸 ICO、180 像素 Apple Touch 图标及 192/512 像素应用图标。512 像素版本给系统遮罩预留了边缘。已检查圆形头像裁切和 16 像素图标的辨识度。
+本次没有可用的内置图片生成入口，本地图像网关返回 `401 virtual key required`，因此这套图标采用确定性 SVG 绘制，不声称由 `gpt-image-2` 生成。已检查 16px 预览、各文件尺寸、`git diff --check` 和 `ruby scripts/check-content-images.rb`。
