@@ -90,9 +90,9 @@ comments:
   provider: giscus
   giscus:
     repo: HaloXie/HaloXie.github.io
-    repo_id: "MDEwOlJlcG9zaXRvcnkyNDM1NTExMjk="
+    repo_id: "R_kgDOWkxp9A"
     category: Announcements
-    category_id: "DIC_kwDODoRLmc4DCPpz"
+    category_id: "DIC_kwDOWkxp9M4DOkdM"
     mapping: pathname
     strict: 1
     input_position: bottom
