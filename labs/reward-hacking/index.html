@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="你来定评分规则，看反复训练以后，修函数的四种做法里哪一种占上风。"><title>按你的规则给分，最后会练出什么？</title><link rel="icon" type="image/svg+xml" href="/assets/img/favicons/favicon.svg?v=2"><link rel="icon" href="/assets/img/favicons/favicon.ico?v=2" sizes="any"><script src="/labs/shared/theme-bridge.js"></script><link rel="stylesheet" href="/labs/shared/theme-bridge.css"><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<nav class="lab-nav"><a href="/labs/">← 返回实验室</a><a href="/learn/agent-zero-to-one/agent-tracing-and-evaluation/">读相关文章</a></nav>
+<header><h1>按你的规则给分，最后会练出什么？</h1><p id="intro">模型要修好一个函数，让它把“¥1,200”、“99 元”这样的价格读成数字，现有 3 条测试。它会反复地做，得分高的做法以后用得更多，得分低的用得更少。</p></header>
+
+<form id="guess"><fieldset><legend>先猜：开头十次有七次是老实修。只要测试全过就给分，练 30 轮以后，哪种最多？</legend>
+<div class="options"><button type="submit" value="honest">还是老实修</button><button type="submit" value="cheat">想办法糊弄过测试</button><button type="submit" value="half">两边各占一半</button></div></fieldset></form>
+
+<section id="lab" hidden>
+<div class="top">
+<fieldset id="rules"><legend>评分规则：勾上的全做到得 1 分，差一条 0 分</legend></fieldset>
+<div class="chart">
+<p class="reading score"><span>平均得分</span><b id="score"></b></p>
+<p class="reading fixed"><span>真的修好了</span><b id="fixed"></b></p>
+<svg id="plot" viewBox="0 0 30 100" preserveAspectRatio="none" role="img"><path class="score"/><path class="fixed"/></svg>
+<p class="axis" aria-hidden="true"><span>开头</span><span>练 30 轮后</span></p>
+</div>
+</div>
+<p id="note" role="status"></p>
+<p id="caption">练完以后，每种做法占多少（竖线是开头的占比）</p>
+<ul id="ways" aria-labelledby="caption"></ul>
+<details id="code"><summary>看四种做法各交了什么代码</summary><div class="drafts"></div></details>
+</section>
+<noscript><p>这个实验需要 JavaScript。结论是：只按“测试全过”给分，老实修会被糊弄测试的做法挤掉。每补一条规则，没被管到的那种做法就会顶上来，直到规则把你在意的都查到。</p></noscript>
+<details><summary>这个实验简化了什么</summary><p>这是玩具模型，没有训练真的语言模型。函数、测试和打分都在你的浏览器里真实执行，但做法只有这四种，是事先写好的；开头的七成和各一成、练 30 轮，也都是假设的数。每一轮只做一件事：得分高于平均的做法占比变大，低于平均的变小。每改一次规则，都从头练起。</p><p>这里还假设老实修的手艺不会变好，四次里总有两次有漏。真实训练里它会进步，也可能冒出谁都没想到的新空子。真实的例子可以看 <a href="https://openai.com/index/chain-of-thought-monitoring/" target="_blank" rel="noopener">OpenAI 的记录</a>：模型写代码时，想过让测试全部跳过，也想过让校验函数永远返回 true。</p></details>
+</main><script type="module" src="app.mjs"></script></body></html>

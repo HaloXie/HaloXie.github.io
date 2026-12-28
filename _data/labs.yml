@@ -12,6 +12,22 @@ labs:
         path: /labs/prompt-cache-prefix/?lang=en
         description: Change the start of one prompt segment and see where cache reuse stops, how many tokens are recomputed, and how input cost moves.
         action: Open experiment
+  - id: subagent-cost
+    path: /labs/subagent-cost/
+    format: { zh-CN: 成本模型, en: Cost model }
+    locales:
+      zh-CN:
+        title: 派子 Agent，总共会更省吗？
+        description: 拖动资料份数和长度，看主对话和总 token 怎样变，什么时候会反过来。
+        action: 开始实验
+  - id: reward-hacking
+    path: /labs/reward-hacking/
+    format: { zh-CN: 训练模拟, en: Training simulation }
+    locales:
+      zh-CN:
+        title: 按你的规则给分，最后会练出什么？
+        description: 你来定评分规则，看反复训练以后，修函数的四种做法里哪一种占上风。
+        action: 开始实验
   - id: sprint-git-flow
     path: /labs/sprint-git-flow/
     format: { zh-CN: 场景推演, en: Scenarios }
