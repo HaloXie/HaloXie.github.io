@@ -1,10 +1,6 @@
 import { crossover, delegated, MEASURED, predict, solo } from './model.mjs';
 
 const $ = (selector) => document.querySelector(selector);
-if (new URLSearchParams(location.search).has('embed')) document.documentElement.dataset.embed = 'true';
-// 嵌入文章时，iframe 跟着内容高度走：答题前短，答完变长。
-const host = window.frameElement;
-if (host) new ResizeObserver(() => { host.style.height = `${Math.ceil($('main').getBoundingClientRect().height)}px`; }).observe($('main'));
 const number = (value) => Math.round(value).toLocaleString('zh-CN');
 
 function draw(id, { requests, last, total }, tallest, cheaper) {

@@ -1,0 +1,59 @@
+/* 平面实验页的共用外壳：页宽、标题、图版、卡片、按钮、表单、表格、嵌入。
+   颜色、字号、间距只引用博客 Base（theme-bridge.css）；导航在 theme-bridge.scss，嵌入高度在 theme-bridge.js。
+   各实验的 style.css 只写自己独有的图形。要改外观先改这里，不在单页另写一份。 */
+*, ::before, ::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:focus-visible { outline: var(--focus-width) solid var(--accent); outline-offset: var(--focus-offset); }
+body { margin: 0; background: var(--canvas); color: var(--ink); font: var(--text-base)/1.65 var(--font-ui); }
+main { max-width: 75rem; margin: auto; padding: 0 var(--space-5) var(--space-6); }
+
+h1, h2, h3, b, strong { color: var(--ink-strong); }
+h1 { margin: var(--space-5) 0 var(--space-2); font-size: var(--text-h1); line-height: 1.25; }
+h2 { margin: 0; font-size: var(--text-h5); line-height: 1.4; }
+h3 { margin: 0; font-size: var(--text-base); line-height: 1.4; }
+p { margin: var(--space-2) 0; }
+a { color: var(--link-color); text-underline-offset: 4px; }
+small { display: block; line-height: 1.4; }
+small, details, .muted { color: var(--ink-muted); font-size: var(--text-sm); }
+details { margin: var(--space-4) 0; }
+summary { cursor: pointer; }
+code, pre, textarea { font-family: var(--font-mono); }
+pre { margin: 0; padding: .625rem; overflow: auto; border-radius: var(--radius-sm); background: var(--canvas); color: var(--ink); font-size: .8rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* 图版放整个实验，卡片放图版里并排的几块，说明条放结论。anatomy 的图版用同一套边框。 */
+.lab-plate, .iso .iso-plate { margin: var(--space-4) 0; padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--canvas); box-shadow: none; }
+.lab-card { min-width: 0; margin: 0; padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+.lab-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+/* 并排的图版靠 gap 隔开 */
+.lab-cols > .lab-plate { margin: 0; }
+.lab-note { padding-left: var(--space-3); border-left: 4px solid var(--accent); }
+
+/* 按钮零权重：antd 按钮和单页的特殊按钮都能盖过它；它同时是 antd 加载失败时的样子。 */
+:where(button:not(.ant-btn)) { min-height: 2.5rem; padding: var(--space-2) var(--space-3); border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); color: var(--ink); font: inherit; font-size: var(--text-sm); cursor: pointer; }
+:where(button:not(.ant-btn):hover) { border-color: var(--accent); }
+:where(button:not(.ant-btn)[aria-pressed="true"], button.primary) { border-color: var(--accent); background: var(--accent); color: var(--accent-contrast); }
+:where(button:not(.ant-btn):disabled) { opacity: .45; cursor: default; }
+.buttons { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.options { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); }
+
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+/* 浮动让标题待在边框里面，不骑在边框上。 */
+legend { float: left; width: 100%; margin-bottom: var(--space-2); padding: 0; color: var(--ink-strong); font-weight: 600; }
+legend + * { clear: both; }
+input { accent-color: var(--accent); }
+select, textarea { display: block; width: 100%; margin: var(--space-1) 0; padding: .625rem; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); color: var(--ink-strong); font-size: var(--text-base); }
+select { font-family: inherit; }
+
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+th, td { padding: .3rem var(--space-3) .3rem 0; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+
+/* 嵌入文章：标题由文章给，这里只留说明和实验。 */
+[data-embed] main { max-width: none; padding: var(--space-1) var(--space-1) var(--space-3); }
+[data-embed] h1 { display: none; }
+@media (max-width: 600px) {
+  main { padding-inline: var(--space-3); }
+  .lab-plate, .iso .iso-plate { padding: var(--space-3); }
+  .lab-cols, .options { grid-template-columns: 1fr; }
+}

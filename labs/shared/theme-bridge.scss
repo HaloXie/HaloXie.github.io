@@ -35,33 +35,30 @@
   --exploded-floor: color-mix(in oklab, var(--canvas), var(--ink) 20%);
 }
 
-// 独立打开的 lab 页面：博客的返回导航跟随 Base。
+// 所有实验页共用的顶栏：左边回实验室，右边去相关文章。嵌入文章时不显示。
+:root { --lab-nav-height: 3rem; }
 .lab-nav {
-  border-bottom-color: var(--border);
-  background: color-mix(in srgb, var(--canvas) 88%, transparent);
-}
-.lab-nav a { color: var(--ink); font-family: var(--font-ui); }
-.lab-nav a:hover, .lab-nav a:focus-visible { color: var(--ink-strong); }
-
-// 没有 3D 外壳的 lab：导航就放在 main 顶部，左边回实验室，右边去相关文章。
-main:not(.lab) > .lab-nav {
+  position: sticky;
+  z-index: 1000;
+  top: 0;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: var(--space-4);
-  margin-bottom: var(--space-4);
-  padding-bottom: var(--space-3);
+  height: var(--lab-nav-height);
+  padding: 0 var(--space-5);
   border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--canvas) 88%, transparent);
+  backdrop-filter: blur(12px);
 }
-:root[data-embed] main > .lab-nav { display: none; }
+.lab-nav a { color: var(--ink); font: 600 var(--text-sm)/1.4 var(--font-ui); text-decoration: none; }
+.lab-nav a:hover, .lab-nav a:focus-visible { color: var(--ink-strong); text-decoration: underline; text-underline-offset: .2em; }
+:root:is([data-embed], [data-exploded-embed]) .lab-nav { display: none; }
 // 「全屏打开」只在嵌入文章时有用；独立打开时它会再开一个一样的页面。
 :root:not([data-embed]) .lab-fullscreen { display: none; }
 
-// 嵌入文章（?embed=1）时去掉返回导航，场景占满 iframe。
-:root[data-exploded-embed] {
-  .lab-nav { display: none; }
-  .lab-content { padding-top: 0; }
-  body .lab-content > #app { height: 100vh; min-height: 0; }
-}
+// 嵌入文章（?embed=1）时场景占满 iframe。
+:root[data-exploded-embed] body .lab-content > #app { height: 100vh; min-height: 0; }
 
 // anatomy（平面交互图）：卡片、文字、边框、字体跟博客 Base；零件的明暗面由各 lab 自己定义。
 :root[data-bs-theme] .iso {

@@ -12,7 +12,6 @@ if (english) {
       if (element.hasAttribute(attribute)) element.setAttribute(attribute, t(element.getAttribute(attribute)));
     }
   });
-  document.querySelector('.topbar a[href^="/posts/"]').href = '/en/posts/general/prompt-cache-prefix/';
 }
 const plate = document.querySelector('.iso-plate');
 const items = [...document.querySelectorAll('[data-item]')];

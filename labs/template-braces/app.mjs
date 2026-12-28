@@ -1,10 +1,6 @@
 import { INPUTS, loose, position, PRESETS, strict, textOf, VALUES } from './model.mjs';
 
 const $ = (selector) => document.querySelector(selector);
-if (new URLSearchParams(location.search).has('embed')) document.documentElement.dataset.embed = 'true';
-// 嵌入文章时，iframe 跟着内容高度走：答题前短，答完变长。
-const host = window.frameElement;
-if (host) new ResizeObserver(() => { host.style.height = `${Math.ceil($('main').getBoundingClientRect().height)}px`; }).observe($('main'));
 
 const field = $('#template');
 const NAMES = { grade: '年级', question: '题目' };

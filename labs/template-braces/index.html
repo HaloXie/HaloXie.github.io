@@ -1,21 +1,22 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="先猜，再改模板里的一个花括号，看宽松替换发出去什么、严格检查报了什么错、错在第几个字。"><title>花括号写错了，检查拦得住吗？</title><link rel="icon" type="image/svg+xml" href="/assets/img/favicons/favicon.svg?v=2"><link rel="icon" href="/assets/img/favicons/favicon.ico?v=2" sizes="any"><script src="/labs/shared/theme-bridge.js"></script><link rel="stylesheet" href="/labs/shared/theme-bridge.css"><link rel="stylesheet" href="style.css"></head>
-<body><main>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="先猜，再改模板里的一个花括号，看宽松替换发出去什么、严格检查报了什么错、错在第几个字。"><title>花括号写错了，检查拦得住吗？</title><link rel="icon" type="image/svg+xml" href="/assets/img/favicons/favicon.svg?v=2"><link rel="icon" href="/assets/img/favicons/favicon.ico?v=2" sizes="any"><script src="/labs/shared/theme-bridge.js"></script><link rel="stylesheet" href="/labs/shared/theme-bridge.css"><link rel="stylesheet" href="/labs/shared/lab-page.css"><link rel="stylesheet" href="style.css"></head>
+<body class="lab-page">
 <nav class="lab-nav"><a href="/labs/">← 返回实验室</a><a href="/learn/promptweave/promptweave-template-diagnostics/">读相关文章</a></nav>
-<header><h1>花括号写错了，检查拦得住吗？</h1><p id="intro">发给模型的提示词是一段模板，<code>{{question}}</code> 会换成学生的题目。有人把这一处写错了，发出去之前还有一道严格检查。</p></header>
+<main>
+<header><h1>花括号写错了，检查拦得住吗？</h1><p>发给模型的提示词是一段模板，<code>{{question}}</code> 会换成学生的题目。有人把这一处写错了，发出去之前还有一道严格检查。</p></header>
 
-<form id="guess"><fieldset><legend>先猜：哪种写错，连严格检查也不拦？</legend>
+<form id="guess" class="lab-plate"><fieldset><legend>先猜：哪种写错，连严格检查也不拦？</legend>
 <div class="options"></div></fieldset></form>
 
-<section id="lab" hidden>
+<section id="lab" class="lab-plate" hidden>
 <div id="presets" role="group" aria-label="换一种写法"></div>
 <label for="template">模板，可以直接改</label>
 <textarea id="template" rows="3" maxlength="2000" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
-<p id="values"></p>
-<p id="note" role="status"></p>
-<div class="results">
-<article id="loose"><h2>宽松做法</h2><p class="how">认得的就换，没有值就填空，其余原样留下</p><p class="verdict"></p><pre tabindex="0" aria-label="宽松做法发给模型的文字"></pre></article>
-<article id="strict"><h2>严格检查</h2><p class="how">草稿能存，有错误就不能生成版本，也发不出去</p><p class="verdict"></p><ul></ul><pre tabindex="0" aria-label="严格检查放行后发给模型的文字"></pre></article>
+<p id="values" class="muted"></p>
+<p id="note" class="lab-note" role="status"></p>
+<div class="results lab-cols">
+<article id="loose" class="lab-card"><h2>宽松做法</h2><p class="muted">认得的就换，没有值就填空，其余原样留下</p><p class="verdict lab-note"></p><pre tabindex="0" aria-label="宽松做法发给模型的文字"></pre></article>
+<article id="strict" class="lab-card"><h2>严格检查</h2><p class="muted">草稿能存，有错误就不能生成版本，也发不出去</p><p class="verdict lab-note"></p><ul></ul><pre tabindex="0" aria-label="严格检查放行后发给模型的文字"></pre></article>
 </div>
 </section>
 <noscript><p>这个实验需要 JavaScript。结论是：拼错的变量名和少一个括号，严格检查都会拦下；两边各少一个括号会变成普通文字，检查只给一条提醒，照样发出去。</p></noscript>

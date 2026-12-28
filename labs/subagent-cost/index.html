@@ -1,25 +1,26 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="先猜，再拖动资料份数和长度，看一个 Agent 全包和派子 Agent，主对话各有多长、总共各花多少 token。"><title>派子 Agent，总共会更省吗？</title><link rel="icon" type="image/svg+xml" href="/assets/img/favicons/favicon.svg?v=2"><link rel="icon" href="/assets/img/favicons/favicon.ico?v=2" sizes="any"><script src="/labs/shared/theme-bridge.js"></script><link rel="stylesheet" href="/labs/shared/theme-bridge.css"><link rel="stylesheet" href="style.css"></head>
-<body><main>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="先猜，再拖动资料份数和长度，看一个 Agent 全包和派子 Agent，主对话各有多长、总共各花多少 token。"><title>派子 Agent，总共会更省吗？</title><link rel="icon" type="image/svg+xml" href="/assets/img/favicons/favicon.svg?v=2"><link rel="icon" href="/assets/img/favicons/favicon.ico?v=2" sizes="any"><script src="/labs/shared/theme-bridge.js"></script><link rel="stylesheet" href="/labs/shared/theme-bridge.css"><link rel="stylesheet" href="/labs/shared/lab-page.css"><link rel="stylesheet" href="style.css"></head>
+<body class="lab-page">
 <nav class="lab-nav"><a href="/labs/">← 返回实验室</a><a href="/learn/agent-zero-to-one/supervisor-handoff-multi-agent/">读相关文章</a></nav>
-<header><h1>派子 Agent，总共会更省吗？</h1><p id="intro">要从一批资料里各查一件事。可以让一个 Agent 全包，也可以给每份资料派一个子 Agent，读完只把结论交回来。</p></header>
+<main>
+<header><h1>派子 Agent，总共会更省吗？</h1><p>要从一批资料里各查一件事。可以让一个 Agent 全包，也可以给每份资料派一个子 Agent，读完只把结论交回来。</p></header>
 
-<form id="guess"><fieldset><legend>先猜：改成派人，总 token 会怎样？</legend>
-<p class="setup">12 份资料，每份约 600 token。全包的那个一次都读进来；派人就是 12 个子 Agent，各读一份。</p>
+<form id="guess" class="lab-plate"><fieldset><legend>先猜：改成派人，总 token 会怎样？</legend>
+<p>12 份资料，每份约 600 token。全包的那个一次都读进来；派人就是 12 个子 Agent，各读一份。</p>
 <div class="options"><button type="submit" value="less">少一大半，原文不用挤在一起</button><button type="submit" value="same">差不多，反正都是读 12 份</button><button type="submit" value="more">更多</button></div></fieldset></form>
 
-<section id="lab" hidden>
+<section id="lab" class="lab-plate" hidden>
 <div class="controls">
 <fieldset id="how"><legend>全包的那个怎么读</legend><label><input type="radio" name="how" value="batch" checked>一次读完</label><label><input type="radio" name="how" value="serial">一份一份读</label></fieldset>
 <label class="slider">资料 <output id="count-out"></output><input id="count" type="range" min="1" max="12" step="1" value="12"></label>
 <label class="slider">每份 <output id="size-out"></output><input id="size" type="range" min="200" max="1600" step="100" value="600"></label>
 </div>
-<div class="agents">
-<article id="solo"><h2>一个 Agent 全包</h2><div class="chart" role="img"></div><dl><div><dt>主对话最后有多长</dt><dd class="last"></dd></div><div><dt>总共发了多少 token</dt><dd class="total"></dd></div></dl></article>
-<article id="delegated"><h2></h2><div class="chart" role="img"></div><dl><div><dt>主对话最后有多长</dt><dd class="last"></dd></div><div><dt>总共发了多少 token</dt><dd class="total"></dd></div></dl></article>
+<div class="lab-cols">
+<article id="solo" class="lab-card"><h2>一个 Agent 全包</h2><div class="chart" role="img"></div><dl><div><dt>主对话最后有多长</dt><dd class="last"></dd></div><div><dt>总共发了多少 token</dt><dd class="total"></dd></div></dl></article>
+<article id="delegated" class="lab-card"><h2></h2><div class="chart" role="img"></div><dl><div><dt>主对话最后有多长</dt><dd class="last"></dd></div><div><dt>总共发了多少 token</dt><dd class="total"></dd></div></dl></article>
 </div>
-<p class="legend">一根柱子是一次请求，两边同一把尺。<span class="key new"></span>第一次发的 <span class="key resent"></span>发过、又发一遍的 <span class="key child"></span>子 Agent 的请求</p>
-<p id="note" role="status"></p>
+<p class="muted">一根柱子是一次请求，两边同一把尺。<span class="key new"></span>第一次发的 <span class="key resent"></span>发过、又发一遍的 <span class="key child"></span>子 Agent 的请求</p>
+<p id="note" class="lab-note" role="status"></p>
 </section>
 <noscript><p>这个实验需要 JavaScript。结论是：派子 Agent 一定能让主对话变短，总账却不一定省。全包的那个一次读完时，派人总是更贵；一份一份读时，过了两到五份，派人反而更便宜。</p></noscript>
 <details id="basis" hidden><summary>数字怎么来的，简化了什么</summary>

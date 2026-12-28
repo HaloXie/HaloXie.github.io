@@ -25,14 +25,22 @@
 
   const params = new URLSearchParams(location.search);
   if (params.get('embed') === '1') root.dataset.embed = 'true';
-  // 英文页的「返回实验室」要回英文列表
-  if (params.get('lang') === 'en' || location.pathname.startsWith('/en/')) {
-    addEventListener('DOMContentLoaded', () => {
-      for (const link of document.querySelectorAll('nav a[href$="/labs/"]')) {
-        link.href = '/en/labs/';
-        link.textContent = '← Back to Labs';
-        link.removeAttribute('aria-label');
-      }
-    });
-  }
+  const english = params.get('lang') === 'en' || location.pathname.startsWith('/en/');
+  addEventListener('DOMContentLoaded', () => {
+    // 英文页的顶栏要回英文列表、去英文文章
+    if (english) for (const link of document.querySelectorAll('.lab-nav a')) {
+      const path = link.pathname;
+      const back = path === '/labs/';
+      if (!back && !/^\/(posts|learn)\//.test(path)) continue;
+      link.href = `/en${path}`;
+      link.textContent = back ? '← Back to Labs' : 'Read the article';
+      link.removeAttribute('aria-label');
+    }
+    // 平面实验嵌入文章时，iframe 跟着内容高度走：答题前短，答完变长。
+    // 量 main，不量 document.scrollHeight：后者不会小于 iframe 自己的高度。
+    if (parentRoot && document.body.classList.contains('lab-page')) {
+      const main = document.querySelector('main');
+      new ResizeObserver(() => { window.frameElement.style.height = `${Math.ceil(main.getBoundingClientRect().height)}px`; }).observe(main);
+    }
+  });
 })();

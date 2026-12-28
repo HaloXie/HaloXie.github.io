@@ -401,10 +401,10 @@ const probe = document.createElement('i');
 probe.hidden = true;
 document.body.append(probe);
 function tokenColor(name) {
-  probe.style.color = `var(--exploded-${name})`;
+  probe.style.color = `var(--${name})`;
   return getComputedStyle(probe).color;
 }
-new MutationObserver(renderHistory).observe(document.documentElement, { attributes: true, attributeFilter: ['data-exploded-scheme', 'style'] });
+new MutationObserver(renderHistory).observe(document.documentElement, { attributes: true, attributeFilter: ['data-bs-theme'] });
 
 function drawTrendChart(avgs) {
   const ctx = trendCanvas.getContext('2d');
@@ -416,7 +416,7 @@ function drawTrendChart(avgs) {
   const stepX = avgs.length > 1 ? (w - pad * 2) / (avgs.length - 1) : 0;
 
   // grid lines
-  ctx.strokeStyle = tokenColor('line');
+  ctx.strokeStyle = tokenColor('border');
   ctx.lineWidth = 1;
   for (let i = 0; i <= 3; i++) {
     const y = pad + ((h - pad * 2) * i) / 3;
@@ -427,7 +427,7 @@ function drawTrendChart(avgs) {
   }
 
   // line
-  ctx.strokeStyle = tokenColor('cyan');
+  ctx.strokeStyle = tokenColor('accent');
   ctx.lineWidth = 2;
   ctx.beginPath();
   avgs.forEach((v, i) => {
@@ -438,7 +438,7 @@ function drawTrendChart(avgs) {
   ctx.stroke();
 
   // points
-  ctx.fillStyle = tokenColor('orange');
+  ctx.fillStyle = tokenColor('warning');
   avgs.forEach((v, i) => {
     const x = pad + i * stepX;
     const y = h - pad - (v / maxVal) * (h - pad * 2);

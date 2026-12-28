@@ -14,10 +14,7 @@ if (english) {
     node.textContent = t(node.textContent ?? '');
   }
   for (const node of document.querySelectorAll('[aria-label]')) node.setAttribute('aria-label', t(node.getAttribute('aria-label')!));
-  for (const link of document.querySelectorAll<HTMLAnchorElement>('a')) {
-    if (link.pathname === '/posts/general/sprint-git-flow/') link.pathname = '/en/posts/general/sprint-git-flow/';
-    else if (link.pathname === '/labs/sprint-git-flow/') link.search = '?lang=en';
-  }
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a')) if (link.pathname === '/labs/sprint-git-flow/') link.search = '?lang=en';
 }
 
 function element<T extends HTMLElement>(id: string, type: { new(): T }): T {
@@ -135,15 +132,5 @@ reduced.addEventListener('change', () => { stop(); render(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
 new IntersectionObserver(entries => { if (!entries[0].isIntersecting) stop(); }).observe(document.querySelector('main')!);
 
-if (new URLSearchParams(location.search).get('embed') === '1') {
-  document.documentElement.dataset.embed = 'true';
-  const host = window.frameElement;
-  if (host) {
-    const main = document.querySelector('main')!;
-    const resize = () => { host.setAttribute('height', String(Math.ceil(main.getBoundingClientRect().height))); };
-    new ResizeObserver(resize).observe(main);
-    document.fonts.ready.then(resize);
-  }
-}
 stop();
 render();

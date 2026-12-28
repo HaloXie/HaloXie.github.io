@@ -1,10 +1,6 @@
 import { disk, END, EVENTS, recoverAppend, recoverOverwrite, spent, UNIT, WRITE_FROM } from './model.mjs';
 
 const $ = (selector) => document.querySelector(selector);
-if (new URLSearchParams(location.search).has('embed')) document.documentElement.dataset.embed = 'true';
-// 嵌入文章时，iframe 跟着内容高度走：答题前短，答完变长。
-const host = window.frameElement;
-if (host) new ResizeObserver(() => { host.style.height = `${Math.ceil($('main').getBoundingClientRect().height)}px`; }).observe($('main'));
 const time = $('#time');
 time.max = String(END);
 time.value = String(5 * UNIT + 82); // 第 6 步写到一半，正是题目问的那一刻

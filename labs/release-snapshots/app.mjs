@@ -56,5 +56,3 @@ $('reset').addEventListener('click', () => {
   $('reason').value='';
   $('desired').focus();
 });
-const host = window.frameElement;
-if(host){const resize=()=>host.style.height=`${Math.ceil(document.querySelector('main').getBoundingClientRect().height)}px`;new ResizeObserver(resize).observe(document.querySelector('main'));resize();document.fonts.ready.then(resize);}

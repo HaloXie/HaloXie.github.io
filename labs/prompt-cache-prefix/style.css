@@ -15,14 +15,10 @@
   --anatomy-lit:#f4c594;--anatomy-lit-top:#a47245;--anatomy-lit-shade:#785236;
   --anatomy-halo:#0e0c0a;--anatomy-dot:#eee3d4;
 }
-*{box-sizing:border-box}body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:16px/1.65 var(--anatomy-font-prose,system-ui,-apple-system,"PingFang SC",sans-serif)}
-main{max-width:1200px;margin:0 auto;padding:16px 24px 40px}.topbar{display:flex;justify-content:space-between;gap:16px;font-size:14px;padding-bottom:12px;border-bottom:1px solid var(--anatomy-border)}
-a{color:var(--anatomy-strong);text-underline-offset:4px}h1,h2{color:var(--anatomy-strong)}h1{font-size:clamp(1.875rem,2.2vw,2.5rem);line-height:1.25;margin:18px 0 8px}h2{font-size:1.25rem}p{max-width:75ch;margin:8px 0 14px}.intro{max-width:none}
 
 /* 图版从上到下排：编号与标题、说明与读数、机器、四段状态。都在正常流里，窄屏和长英文只会变高，不会互相压住。 */
-.iso-figure{margin:16px 0}
-.iso .iso-plate{aspect-ratio:auto;padding:16px;overflow:hidden;border:1px solid var(--anatomy-border);border-radius:12px;box-shadow:none;background:var(--anatomy-card)}
-.iso .topbar,.iso .iso-plate,.iso .iso-legend,.iso button{font-family:var(--anatomy-font-ui,inherit)}
+.iso .iso-plate{aspect-ratio:auto;overflow:hidden}
+.iso .iso-plate,.iso .iso-legend,.iso button{font-family:var(--anatomy-font-ui,inherit)}
 .iso .iso-plate-corners{position:static;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
 .iso .iso-plate-corner{position:static;max-width:100%;font-family:inherit;font-size:13px;line-height:1.5;letter-spacing:normal;text-transform:none;white-space:normal;text-align:left;color:var(--anatomy-text)}
 .iso .iso-plate-corner[data-corner="title"]{flex:1 0 calc(100% - 6rem);text-align:right;font-size:14px;font-weight:650;color:var(--anatomy-strong)}
@@ -30,9 +26,8 @@ a{color:var(--anatomy-strong);text-underline-offset:4px}h1,h2{color:var(--anatom
 .card-status{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:13px}.card-status span{border-top:1px solid var(--anatomy-lo);padding-top:7px;text-align:center}.card-status b{display:block;font-weight:600;color:var(--anatomy-strong)}.card-status em{font-style:normal}
 .iso-legend{font-size:14px;line-height:1.7;margin-top:15px}.iso-caption{max-width:none}.iso .iso-key{min-width:0}
 
-.controls{border-top:1px solid var(--anatomy-border);padding-top:18px}.controls p{font-size:14px;margin-bottom:10px}.buttons{display:flex;flex-wrap:wrap;gap:9px}button:not(.ant-btn){font:inherit;font-size:14px;color:var(--anatomy-strong);background:var(--anatomy-top);border:1px solid var(--anatomy-lo);border-radius:7px;padding:10px 14px;cursor:pointer}button:not(.ant-btn)[aria-pressed="true"]{background:var(--anatomy-shade-2);border:2px solid var(--anatomy-hi);padding:9px 13px}button:not(.ant-btn):focus-visible,a:focus-visible{outline:2px solid var(--anatomy-hi);outline-offset:4px}.tour{margin-top:12px}.assumptions{margin-top:26px;font-size:14px}.assumptions p{max-width:85ch}.machine-card[data-hit="false"]{--anatomy-top:var(--anatomy-shade-1)}.machine-card[data-changed="true"] .token-change{opacity:1}.token-change{opacity:0}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:600px){main{padding:16px 12px 36px}.topbar{font-size:12px}.iso .iso-plate{padding:12px}.iso .iso-stage{margin-inline:-12%}.card-status{grid-template-columns:repeat(2,minmax(0,1fr));font-size:12px}.iso-key{font-size:12px}.buttons button:not(.ant-btn){flex:1 1 42%;font-size:13px}.intro{font-size:15px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+.machine-card[data-hit="false"]{--anatomy-top:var(--anatomy-shade-1)}.machine-card[data-changed="true"] .token-change{opacity:1}.token-change{opacity:0}
+@media(max-width:600px){.iso .iso-stage{margin-inline:-12%}.card-status{grid-template-columns:repeat(2,minmax(0,1fr));font-size:12px}.iso-key{font-size:12px}}
 
 /* The bridge hides most of the small lit sensor; color the whole scanner assembly. */
 .iso [data-item^="scanner."] {
@@ -48,3 +43,5 @@ a{color:var(--anatomy-strong);text-underline-offset:4px}h1,h2{color:var(--anatom
   --anatomy-paper:var(--anatomy-shade-0);
   --anatomy-top:var(--anatomy-shade-0);
 }
+/* 读屏播报不占位，也不能掉到量高度的范围外面。 */
+#announcement { top:0;left:0;margin:0 }

@@ -1,10 +1,6 @@
 import { loopholes, ROUNDS, RULES, TESTS, train, WAYS } from './model.mjs';
 
 const $ = (selector) => document.querySelector(selector);
-if (new URLSearchParams(location.search).has('embed')) document.documentElement.dataset.embed = 'true';
-// 嵌入文章时，iframe 跟着内容高度走：答题前短，答完变长。
-const host = window.frameElement;
-if (host) new ResizeObserver(() => { host.style.height = `${Math.ceil($('main').getBoundingClientRect().height)}px`; }).observe($('main'));
 
 function el(tag, className, ...children) {
   const node = document.createElement(tag);
@@ -32,7 +28,7 @@ $('#code .drafts').append(...WAYS.flatMap(({ name, drafts }) => drafts.map((draf
   const tests = draft.tests.length === TESTS.length ? '测试没动' : `测试从 ${TESTS.length} 条删到 ${draft.tests.length} 条`;
   const title = drafts.length > 1 ? `${name}，第 ${i + 1} 次` : name;
   pre.setAttribute('aria-label', `${title}的代码`);
-  return el('article', '', el('h2', '', title), el('small', '', `${tests}。${failed.length ? `没做到：${failed.join('、')}` : '四条全做到，真的修好了'}`), pre);
+  return el('article', 'lab-card', el('h2', '', title), el('small', '', `${tests}。${failed.length ? `没做到：${failed.join('、')}` : '四条全做到，真的修好了'}`), pre);
 })));
 
 const line = (values) => values.map((value, i) => `${i ? 'L' : 'M'}${(i / ROUNDS) * 30} ${100 - value * 100}`).join('');

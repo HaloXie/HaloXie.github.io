@@ -9,22 +9,3 @@ const syncTheme = () => {
 };
 syncTheme();
 new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ['data-bs-theme'] });
-
-if (embedded) {
-  document.body.dataset.embed = 'true';
-
-  // frameElement is null when opened directly or in a cross-origin parent.
-  const host = window.frameElement;
-  if (host) {
-    const main = document.querySelector('main');
-    // Measure content, not document.scrollHeight: the latter cannot shrink below the iframe viewport.
-    const resizeFrame = () => {
-      host.style.height = `${Math.ceil(main.getBoundingClientRect().height)}px`;
-    };
-    resizeFrame();
-    new ResizeObserver(resizeFrame).observe(main);
-    window.addEventListener('resize', resizeFrame);
-    document.fonts.ready.then(resizeFrame);
-    document.fonts.addEventListener('loadingdone', resizeFrame);
-  }
-}
