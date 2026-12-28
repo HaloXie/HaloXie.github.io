@@ -3,7 +3,7 @@
  * 首屏先画 Jekyll 输出的 #sidebar，antd 接管后换成 #site-sidebar，脚本加载失败时停在前者。
  * 两者共用下面的尺寸，切换时不能有位移。
  * 菜单图标、组织图标、底部第一个按钮的中心都在距左 32px 处，收起后（宽 64px）正好居中。
- * 展开时头像独占一行，站名和标语在它下面，左边和菜单图标对齐；收起时头像缩回 36px。 */
+ * 展开时头像独占一行，站名和标语在它下面，三样都在侧栏里居中；收起时头像缩回 36px。 */
 :is(#sidebar, #site-sidebar) {
   background: var(--surface-soft);
   border-inline-end: 1px solid var(--border);
@@ -12,10 +12,10 @@
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
-    align-items: flex-start;
+    align-items: center;
     width: 100%;
     margin: 0;
-    padding: 20px 16px 12px 22px;
+    padding: 20px 16px 12px;
   }
 
   #avatar {
@@ -250,7 +250,6 @@
 :root[data-sidebar='collapsed'] #sidebar,
 #site-sidebar.ant-layout-sider-collapsed {
   .profile-wrapper {
-    align-items: center;
     padding: 16px 0 12px;
   }
 
