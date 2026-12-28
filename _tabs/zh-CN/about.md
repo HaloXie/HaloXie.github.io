@@ -1,6 +1,7 @@
 ---
 # the default layout is 'page'
 title: 关于
+description: "明昊（Halo Xie）是谁、在做什么，以及第一次来该从哪几篇读起。"
 lang: zh-CN
 page_id: about
 permalink: /about/

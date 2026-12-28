@@ -10,8 +10,14 @@ module Halo
   module ProductPages
     TITLES = {
       "hub" => { "zh-CN" => "%s", "en" => "%s" },
-      "docs" => { "zh-CN" => "%s 手册", "en" => "%s Manual" },
+      "docs" => { "zh-CN" => "%s 操作手册", "en" => "%s Manual" },
       "changelog" => { "zh-CN" => "%s 更新日志", "en" => "%s Changelog" }
+    }.freeze
+
+    # Meta description; the hub uses the product's own summary.
+    DESCRIPTIONS = {
+      "docs" => { "zh-CN" => "%s 的安装、配置与日常使用说明。", "en" => "How to install, configure, and use %s." },
+      "changelog" => { "zh-CN" => "%s 每个版本改了什么。", "en" => "What changed in each release of %s." }
     }.freeze
 
     module_function
@@ -26,6 +32,12 @@ module Halo
       JSON.parse(File.read(path))
     end
 
+    def description(product, kind, language)
+      return product.fetch("locales").fetch(language).fetch("summary") if kind == "hub"
+
+      format(DESCRIPTIONS.fetch(kind).fetch(language), product.fetch("name"))
+    end
+
     def page(site, product, release, kind, language, content: "", source: nil)
       id = product.fetch("id")
       path = kind == "hub" ? "/projects/#{id}/" : "/projects/#{id}/#{kind}/"
@@ -34,6 +46,7 @@ module Halo
         page.data.merge!(
           "layout" => "product",
           "title" => format(TITLES.fetch(kind).fetch(language), product.fetch("name")),
+          "description" => description(product, kind, language),
           "lang" => language,
           "page_id" => "product-#{id}-#{kind}",
           "permalink" => path,

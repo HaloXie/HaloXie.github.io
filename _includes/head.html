@@ -8,6 +8,7 @@
   >
 
   {% include language-preference.html %}
+  {% include sidebar-preference.html %}
 
   {%- capture seo_tags -%}
     {% seo title=false canonical=false %}
@@ -137,6 +138,8 @@
         {%- if page.collection == 'tabs' -%}
           {%- assign tab_key = page.title | downcase -%}
           {{- site.data.locales[include.lang].tabs[tab_key] | default: page.title -}}
+        {%- elsif page.url == '/tags/research/' -%}
+          {%- if include.lang == 'en' -%}Research{%- else -%}调研{%- endif -%}
         {%- else -%}
           {{- page.title -}}
         {%- endif -%}
@@ -163,7 +166,7 @@
   {% endunless %}
 
   <!-- Theme style -->
-  <link rel="stylesheet" {% static_href %}href="{{ '/assets/css/:THEME.css' | replace: ':THEME', site.theme | relative_url }}?v=20261222-card-fix"{% endstatic_href %}>
+  <link rel="stylesheet" {% static_href %}href="{{ '/assets/css/:THEME.css' | replace: ':THEME', site.theme | relative_url }}?v=20261226-sider"{% endstatic_href %}>
 
   {% if page.layout == 'post' %}
     <script data-reading-highlights-bootstrap>

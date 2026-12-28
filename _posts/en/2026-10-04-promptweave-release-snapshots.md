@@ -73,7 +73,7 @@ In this example, rolling back to `r1` restores the complete 50/50 A/B plan. Rest
 ## How snapshots protect execution
 
 ```mermaid
-flowchart LR
+flowchart TB
   D[Draft] --> T[Validate snapshot in test]
   T -->|Pass| A[Approve complete diff and hash]
   T -->|Fail| D
@@ -97,5 +97,3 @@ Phase 2 adds `scenarioCode`, experiments, automatic retirement, deterministic Pr
 Changing only the prompt cannot prove that B's complete execution path was tested. Pinning the prompt, model, fallback, and rules in an immutable snapshot lets testing, production, and rollback refer to the same configuration.
 
 **Configurations that jointly change runtime behavior should be tested together, released together, and recoverable as a whole.**
-
-Previous: [A Trustworthy Fallback Path](/en/learn/promptweave/promptweave-fallback-observability/)

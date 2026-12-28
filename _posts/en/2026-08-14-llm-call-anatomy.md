@@ -105,17 +105,16 @@ That is why application code cannot stop at extracting text. `length` may mean a
 
 ## Run a minimal model call with Pi
 
-This example was checked against **v0.84.2** of `@earendil-works/pi-ai` in [`earendil-works/pi`](https://github.com/earendil-works/pi), which requires Node.js `>= 22.19.0`. Interfaces will continue to change: pin your project's version and check the corresponding README.
+This example was checked against **v1.12.0** of `@earendil-works/pi-ai` in [`earendil-works/pi`](https://github.com/earendil-works/pi) on Node.js 26. Interfaces will continue to change: pin your project's version and check the corresponding README.
 
 Install the dependencies:
 
 ```bash
+pnpm add --ignore-scripts @earendil-works/pi-ai@1.12.0
 npm pkg set type=module
-pnpm add @earendil-works/pi-ai@0.84.2
-pnpm add -D tsx
 ```
 
-Pi's published package uses ESM, so the first command declares `type: module` for the project. Skip that command if the project already uses ESM.
+Pi's published package uses ESM, so the second command declares `type: module` for the project. Skip that command if the project already uses ESM. `--ignore-scripts` skips the dependencies' install scripts, which this example does not need; without it, pnpm 11 reports an unapproved script and exits with an error.
 
 Create `llm-call.ts`:
 
@@ -161,12 +160,12 @@ console.log({
 });
 ```
 
-Configure credentials for the provider, then run it. For an OpenAI API key:
+Configure credentials for the provider, then run the TypeScript file directly with Node.js. For an OpenAI API key:
 
 ```bash
 OPENAI_API_KEY="..." \
 PI_MODEL="gpt-4o-mini" \
-pnpm exec tsx llm-call.ts
+node llm-call.ts
 ```
 
 Do not put a real key in source code or commit it to Git. To switch providers, use the appropriate provider factory, credential environment variable, and model ID. Changing a string does not make all vendors' protocols interchangeable.
@@ -239,10 +238,10 @@ The next lesson unpacks `Context`: messages, roles, tokens, and the context wind
 
 ## References
 
-- [`@earendil-works/pi-ai` README](https://github.com/earendil-works/pi/blob/main/packages/ai/README.md): Pi's provider, Context, stream, complete, usage, and stop-reason interfaces.
-- [Pi `AssistantMessage` and event types](https://github.com/earendil-works/pi/blob/main/packages/ai/src/types.ts): the code behind the response structure and stop reasons described here.
+- [`@earendil-works/pi-ai` README](https://github.com/earendil-works/pi/blob/v1.12.0/packages/ai/README.md): Pi's provider, Context, stream, complete, usage, and stop-reason interfaces.
+- [Pi `AssistantMessage` and event types](https://github.com/earendil-works/pi/blob/v1.12.0/packages/ai/src/types.ts): the code behind the response structure and stop reasons described here.
 - [Hugging Face Transformers: Generation strategies](https://github.com/huggingface/transformers/blob/main/docs/source/en/generation_strategies.md): greedy decoding, sampling, beam search, and other generation strategies.
 - Holtzman et al., [The Curious Case of Neural Text Degeneration](https://arxiv.org/abs/1904.09751): a foundational paper on probabilistic and nucleus sampling.
-- [OpenAI Cookbook: Reproducible outputs with `seed`](https://github.com/openai/openai-cookbook/blob/main/examples/Reproducible_outputs_with_the_seed_parameter.ipynb): why reproducibility usually means greater stability rather than an absolute guarantee.
+- [OpenAI Cookbook: Reproducible outputs with `seed`](https://developers.openai.com/cookbook/examples/reproducible_outputs_with_the_seed_parameter): why reproducibility usually means greater stability rather than an absolute guarantee.
 
 The sequences, examples, and analogies in this article are teaching aids, not translations or reproductions of figures from these sources.

@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>一起测试，分别上线 · Sprint Git Flow</title><link rel="icon" type="image/svg+xml" href="/assets/img/favicons/favicon.svg"><link rel="icon" href="/assets/img/favicons/favicon.ico" sizes="any">
+  <meta name="description" content="逐个体验五个场景：先想答案，再点「下一步」，看一起测过的改动怎样分别发布。">
+  <title>一起测试，分别上线 · Sprint Git Flow</title><link rel="icon" type="image/svg+xml" href="/assets/img/favicons/favicon.svg?v=2"><link rel="icon" href="/assets/img/favicons/favicon.ico?v=2" sizes="any">
   <script src="/labs/shared/theme-bridge.js"></script>
   <link rel="stylesheet" href="/labs/shared/theme-bridge.css">
   <link rel="stylesheet" href="./style.css">
@@ -15,7 +16,8 @@
 </head>
 <body>
   <main>
-    <header><a href="/posts/general/sprint-git-flow/">返回文章</a><h1>一起测试，分别上线</h1></header>
+    <nav class="lab-nav"><a href="/labs/">← 返回实验室</a><a href="/posts/general/sprint-git-flow/">读相关文章</a></nav>
+    <header><h1>一起测试，分别上线</h1></header>
     <section class="flow" aria-label="Sprint Git Flow 场景演示">
       <div class="eyebrow">SPRINT GIT FLOW · 可分步演示</div>
       <nav id="scenarios" aria-label="选择场景"></nav>
@@ -33,7 +35,7 @@
       <p class="boundary"><strong>develop 不整体合回 main。</strong>描边变化表示本步更新；点击卡片就地展开职责说明。</p>
       <details><summary>图的边界与术语</summary><p>这是文章流程的确定性演示，不执行 Git 或部署。卡片是内容清单，不是提交祖先图；省略 merge commit、CI 耗时和实际版本命名。MR 是合并请求，CI 是自动流水线，tag 固定候选提交，构建产物是可部署的程序包或镜像。Sprint 是一轮开发周期。gray 是发布前验证环境，不是长期分支，也不是流量灰度。</p></details>
       <noscript><p>需要 JavaScript 才能操作；下图保留主路径。</p><img src="/assets/img/sprint-git-flow/flow.webp" alt="原开发分支进入 develop 测试，通过后由原分支回主干，再打 tag 验证发布"><p>JavaScript is required for the interactive demo. <a href="/assets/img/sprint-git-flow/flow-en.webp">Read the English flow diagram</a> or <a href="/en/posts/general/sprint-git-flow/">return to the English article</a>.</p></noscript>
-      <footer><span>确定性 HTML · 版本编号仅作示例</span><a href="/labs/sprint-git-flow/" target="_blank" rel="noopener">全屏打开</a></footer>
+      <footer><span>版本编号仅作示例</span><a class="lab-fullscreen" href="/labs/sprint-git-flow/" target="_blank" rel="noopener">全屏打开</a></footer>
     </section>
   </main>
   <script type="module" src="./app.mjs"></script>

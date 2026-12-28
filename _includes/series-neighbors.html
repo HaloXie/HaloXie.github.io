@@ -1,0 +1,25 @@
+{%- comment -%} 按课程顺序找前后两课，给出 series_previous / series_next；不在系列里时两者为空、in_series 为 false。 {%- endcomment -%}
+{%- assign in_series = false -%}
+{%- assign series_previous = nil -%}
+{%- assign series_next = nil -%}
+{%- if page.page_id -%}
+  {%- for candidate in site.data.series.series -%}
+    {%- assign seen_current = false -%}
+    {%- assign last_lesson = nil -%}
+    {%- for stage in candidate.stages -%}
+      {%- for lesson in stage.lessons -%}
+        {%- assign lesson_status = lesson.statuses[include.lang] | default: lesson.status -%}
+        {%- if lesson_status != 'published' -%}{%- continue -%}{%- endif -%}
+        {%- if lesson.page_id == page.page_id -%}
+          {%- assign in_series = true -%}
+          {%- assign seen_current = true -%}
+          {%- assign series_previous = site.posts | where: 'page_id', last_lesson | first -%}
+        {%- elsif seen_current -%}
+          {%- assign series_next = site.posts | where: 'page_id', lesson.page_id | first -%}
+          {%- assign seen_current = false -%}
+        {%- endif -%}
+        {%- assign last_lesson = lesson.page_id -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endif -%}

@@ -16,7 +16,10 @@ function readTheme() {
       borderRadius: parseFloat(value('--radius-md')) * parseFloat(style.fontSize),
       motion: !matchMedia('(prefers-reduced-motion: reduce)').matches,
     },
-    components: { Button: { defaultBg: value('--surface'), defaultColor: value('--ink'), defaultBorderColor: value('--border-strong'), primaryShadow: 'none', defaultShadow: 'none' } },
+    // 组件级 token 不经算法换算，暗色下主按钮与禁用态才会和站点同色
+    components: { Button: { colorPrimary: value('--accent'), colorPrimaryHover: value('--accent-hover'), colorPrimaryActive: value('--accent-hover'),
+      colorBorderDisabled: value('--border'), colorBgContainerDisabled: value('--surface-soft'), colorTextDisabled: value('--ink-muted'),
+      defaultBg: value('--surface'), defaultColor: value('--ink'), defaultBorderColor: value('--border-strong'), primaryShadow: 'none', defaultShadow: 'none' } },
   };
 }
 

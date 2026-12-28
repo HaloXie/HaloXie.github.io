@@ -2,7 +2,7 @@
 
 个人技术博客，基于 [Jekyll](https://jekyllrb.com/) + [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) 主题，通过 GitHub Actions 自动构建部署。
 
-改样式先看 [Base HTML](docs/design/blog-base-style-demo.html)，用浏览器打开本地文件可切换明暗主题。文章配图看[成品样例](docs/design/blog-base-style-demo.html#media)。
+[Base HTML](docs/design/blog-base-style-demo.html) 用于核对阅读和版面，[Ant Design Demo](docs/design/blog-antd-demo.html#navigation-specimen) 用于试用控件。文章配图看[成品样例](docs/design/blog-base-style-demo.html#media)。
 
 ## 本地开发
 

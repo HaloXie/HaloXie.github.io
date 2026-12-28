@@ -5,7 +5,7 @@ description: "Start with design scenarios where prompts, models, and experiments
 lang: en
 page_id: promptweave
 series_id: promptweave
-parent_title: Learning paths
+parent_title: Learn
 parent_path: /learn/
 permalink: /learn/promptweave/
 icon: fas fa-diagram-project

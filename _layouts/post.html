@@ -72,65 +72,8 @@ script_includes:
     {% endif %}
 
     <h1 data-toc-skip>{{ page.title }}</h1>
-    {% if page.description %}
-      <p class="post-desc">{{ page.description }}</p>
-    {% endif %}
-
-    {% if page.categories.size > 0 or page.tags.size > 0 %}
-      <nav class="post-taxonomy" aria-label="{% if lang == 'en' %}Article categories and topics{% else %}文章分类与主题{% endif %}">
-        {% if page.categories.size > 0 %}
-          <div class="post-taxonomy__group">
-            <span class="post-taxonomy__label">{% if lang == 'en' %}Category{% else %}分类{% endif %}</span>
-            {% for category in page.categories %}
-              <a class="post-taxonomy__link" href="{{ site.baseurl }}/categories/{{ category | slugify | url_encode }}/">{{ category }}</a>
-              {%- unless forloop.last -%}<span class="post-taxonomy__separator" aria-hidden="true">·</span>{%- endunless -%}
-            {% endfor %}
-          </div>
-        {% endif %}
-
-        {% if page.tags.size > 0 %}
-          <div class="post-taxonomy__group">
-            <span class="post-taxonomy__label">{% if lang == 'en' %}Topics{% else %}主题{% endif %}</span>
-            {% for tag in page.tags %}
-              <a class="post-taxonomy__link" href="{{ site.baseurl }}/tags/{{ tag | slugify | url_encode }}/">#{{ tag }}</a>
-              {%- unless forloop.last -%}<span class="post-taxonomy__separator" aria-hidden="true">·</span>{%- endunless -%}
-            {% endfor %}
-          </div>
-        {% endif %}
-      </nav>
-    {% endif %}
-
-    <div class="post-meta text-muted">
-      <span>
-        {{ site.data.locales[lang].post.posted }}
-        {% include datetime.html date=page.date tooltip=true lang=lang %}
-      </span>
-
-      {% if page.last_modified_at and page.last_modified_at != page.date %}
-        <span>
-          {{ site.data.locales[lang].post.updated }}
-          {% include datetime.html date=page.last_modified_at tooltip=true lang=lang %}
-        </span>
-      {% endif %}
-
-      {% if page.image %}
-        {% capture src %}src="{{ page.image.path | default: page.image }}"{% endcapture %}
-        {% capture class %}class="preview-img{% if page.image.no_bg %}{{ ' no-bg' }}{% endif %}"{% endcapture %}
-        {% capture alt %}alt="{{ page.image.alt | xml_escape | default: "Preview Image" }}"{% endcapture %}
-
-        {% if page.image.lqip %}
-          {%- capture lqip -%}lqip="{{ page.image.lqip }}"{%- endcapture -%}
-        {% endif %}
-
-        <div class="mt-3 mb-3">
-          <img {{ src }} {{ class }} {{ alt }} w="1200" h="675" {{ lqip }}>
-          {%- if page.image.alt -%}
-            <figcaption class="text-center pt-2 pb-2">{{ page.image.alt }}</figcaption>
-          {%- endif -%}
-        </div>
-      {% endif %}
-
-      <div class="d-flex justify-content-between">
+    <div class="post-meta text-muted d-flex flex-wrap align-items-center">
+      <div class="d-flex flex-wrap">
         <span>
           {% if page.author %}
             {% assign authors = page.author %}
@@ -138,8 +81,7 @@ script_includes:
             {% assign authors = page.authors %}
           {% endif %}
 
-          {{ site.data.locales[lang].post.written_by }}
-
+          <span class="visually-hidden">{{ site.data.locales[lang].post.written_by }}</span>
           <em>
             {% if authors %}
               {% for author in authors %}
@@ -156,18 +98,60 @@ script_includes:
           </em>
         </span>
 
-        <div>
-          {% if site.pageviews.provider and site.analytics[site.pageviews.provider].id %}
-            <span>
-              <em id="pageviews"><i class="fas fa-spinner fa-spin small"></i></em>
-              {{ site.data.locales[lang].post.pageview_measure }}
-            </span>
-          {% endif %}
+        <span>
+          <span class="visually-hidden">{{ site.data.locales[lang].post.posted }}</span>
+          {% include datetime.html date=page.date tooltip=true lang=lang %}
+        </span>
 
-          {% include read-time.html content=content prompt=true lang=lang %}
-        </div>
+        {% if page.last_modified_at and page.last_modified_at != page.date %}
+          <span>
+            {{ site.data.locales[lang].post.updated }}
+            {% include datetime.html date=page.last_modified_at tooltip=true lang=lang %}
+          </span>
+        {% endif %}
+
+        {% if site.pageviews.provider and site.analytics[site.pageviews.provider].id %}
+          <span>
+            <em id="pageviews"><i class="fas fa-spinner fa-spin small"></i></em>
+            {{ site.data.locales[lang].post.pageview_measure }}
+          </span>
+        {% endif %}
+
+        {% include read-time.html content=content prompt=true lang=lang %}
       </div>
+
+      {% if page.categories.size > 0 or page.tags.size > 0 %}
+        <nav class="post-taxonomy d-flex flex-wrap" aria-label="{% if lang == 'en' %}Article categories and tags{% else %}文章分类与标签{% endif %}">
+          {% for category in page.categories %}
+            <a class="post-taxonomy__link post-taxonomy__link--category" href="{{ site.baseurl }}/categories/{{ category | slugify | url_encode }}/">{{ category }}</a>
+          {% endfor %}
+          {% for tag in page.tags %}
+            <a class="post-taxonomy__link" href="{{ site.baseurl }}/tags/{{ tag | slugify | url_encode }}/">#{{ tag }}</a>
+          {% endfor %}
+        </nav>
+      {% endif %}
     </div>
+
+    {% if page.description %}
+      <p class="post-desc">{{ page.description }}</p>
+    {% endif %}
+
+    {% if page.image %}
+      {% capture src %}src="{{ page.image.path | default: page.image }}"{% endcapture %}
+      {% capture class %}class="preview-img{% if page.image.no_bg %}{{ ' no-bg' }}{% endif %}"{% endcapture %}
+      {% capture alt %}alt="{{ page.image.alt | xml_escape | default: "Preview Image" }}"{% endcapture %}
+
+      {% if page.image.lqip %}
+        {%- capture lqip -%}lqip="{{ page.image.lqip }}"{%- endcapture -%}
+      {% endif %}
+
+      <div class="mt-3 mb-3">
+        <img {{ src }} {{ class }} {{ alt }} w="1200" h="675" {{ lqip }}>
+        {%- if page.image.alt -%}
+          <figcaption class="text-center pt-2 pb-2">{{ page.image.alt }}</figcaption>
+        {%- endif -%}
+      </div>
+    {% endif %}
   </header>
 
   {% if enable_toc %}
@@ -202,16 +186,22 @@ script_includes:
     </div>
 
     {% if post_series %}
-      <a class="post-series-return" href="{{ post_series_path | relative_url }}">
+      {% include series-neighbors.html lang=lang %}
+      <a class="post-series-return" href="{{ series_next.url | default: post_series_path | relative_url }}">
         <span>
-          <small>{% if lang == 'en' %}Back to learning path{% else %}返回完整学习路线{% endif %}</small>
-          <strong>{{ post_series_locale.title }}</strong>
+          {% if series_next %}
+            <small>{% if lang == 'en' %}Next lesson{% else %}下一课{% endif %}</small>
+            <strong>{{ series_next.title }}</strong>
+          {% else %}
+            <small>{% if lang == 'en' %}Back to learning path{% else %}返回完整学习路线{% endif %}</small>
+            <strong>{{ post_series_locale.title }}</strong>
+          {% endif %}
         </span>
         <span aria-hidden="true">→</span>
       </a>
     {% endif %}
 
-    <div class="post-tail-bottom d-flex justify-content-between align-items-center mt-5 pb-2">
+    <div class="post-tail-bottom d-flex justify-content-between align-items-center mt-3 pb-2">
       <div class="license-wrapper">
         {% if lang == 'en' %}
           All rights reserved. Reproduction requires permission.

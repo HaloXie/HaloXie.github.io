@@ -47,13 +47,22 @@ function enhanceCopy() {
       const code = button.parentElement?.nextElementSibling;
       const text = button.id === 'copy-link' ? location.href : (code?.querySelector('.rouge-code') || code?.querySelector('code'))?.textContent;
       if (!text) return;
+      let failed = false;
       try {
         await navigator.clipboard.writeText(text);
         status.textContent = button.dataset.titleSucceed || (english ? 'Copied' : '已复制');
       } catch {
+        failed = true;
         status.textContent = english ? 'Copy failed. Select and copy the text manually.' : '复制失败，请选中文本手动复制。';
       }
       button.title = status.textContent;
+      if (failed) return;
+      // The icon is the visible receipt; the status node only serves screen readers.
+      const icon = button.querySelector('i');
+      if (!icon || icon.dataset.idle) return;
+      icon.dataset.idle = icon.className;
+      icon.className = 'fas fa-check';
+      setTimeout(() => {icon.className = icon.dataset.idle!;delete icon.dataset.idle;}, 2000);
     });
   });
 }
@@ -101,7 +110,15 @@ function enhanceFigures() {
     drawing = drawing.then(async () => {
       if (!window.mermaid || !charts.length) return;
       for (const {element,source} of charts) {element.removeAttribute('data-processed');element.textContent=source;}
-      window.mermaid.initialize({startOnLoad:false,theme:dark ? 'dark' : 'default'});
+      // 图的颜色和字体取自 Base；base 是 mermaid 唯一允许整套换色的主题。
+      const style = getComputedStyle(document.documentElement);
+      const token = (name: string) => style.getPropertyValue(name).trim();
+      window.mermaid.initialize({startOnLoad:false,theme:'base',themeVariables:{
+        darkMode:dark,background:token('--canvas'),fontFamily:token('--font-ui'),
+        primaryColor:token('--surface'),primaryTextColor:token('--ink-strong'),primaryBorderColor:token('--accent'),
+        secondaryColor:token('--surface-soft'),tertiaryColor:token('--surface-soft'),tertiaryBorderColor:token('--border-strong'),
+        lineColor:token('--ink-muted'),edgeLabelBackground:token('--canvas')
+      }});
       await window.mermaid.run({nodes:charts.map(chart=>chart.element)});
     }).catch(error => console.error('Diagram rendering failed',error));
   };
@@ -118,7 +135,7 @@ function initContent() {
   window.addEventListener('scroll',scroll,{passive:true});scroll();
   back?.addEventListener('click',() => window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'}));
   // CDN failure still leaves mobile navigation usable without any old UI bundle.
-  if (!window.React || !window.antd) {
+  if (!window.React || !window.ReactDOM || !window.antd || !window.dayjs) {
     document.body.dataset.navigationFallback = 'true';
     const trigger = document.getElementById('sidebar-trigger');
     const mask = document.getElementById('mask');

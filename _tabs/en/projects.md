@@ -28,6 +28,20 @@ order: 1.5
       </div>
     </div>
     <div class="project-grid">
+      {% for product in site.data.products %}
+        {% assign locale = product.locales.en %}
+        {% assign product_path = '/projects/' | append: product.id | append: '/' %}
+        <a class="project-card" href="{{ product_path | relative_url }}">
+          <div class="project-card__topline">
+            <span>npm</span>
+            <span class="project-card__status project-card__status--active">v{{ product.version }}</span>
+          </div>
+          <h3>{{ product.name }}</h3>
+          <p class="project-card__summary">{{ locale.summary }}</p>
+          <p class="project-card__note">Try a push in the browser before you install anything.</p>
+          <span class="project-card__cta">Product page, manual, and live lab <span aria-hidden="true">→</span></span>
+        </a>
+      {% endfor %}
       {% for project in projects %}
         {% if project.group == 'building' %}
           {% assign locale = project.locales.en %}
@@ -54,7 +68,7 @@ order: 1.5
         <p>Not necessarily the loudest work, but part of the path that led here.</p>
       </div>
     </div>
-    <div class="project-grid project-grid--compact">
+    <div class="project-grid">
       {% for project in projects %}
         {% if project.group == 'meaningful' %}
           {% assign locale = project.locales.en %}

@@ -43,6 +43,19 @@
 .lab-nav a { color: var(--ink); font-family: var(--font-ui); }
 .lab-nav a:hover, .lab-nav a:focus-visible { color: var(--ink-strong); }
 
+// 没有 3D 外壳的 lab：导航就放在 main 顶部，左边回实验室，右边去相关文章。
+main:not(.lab) > .lab-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+:root[data-embed] main > .lab-nav { display: none; }
+// 「全屏打开」只在嵌入文章时有用；独立打开时它会再开一个一样的页面。
+:root:not([data-embed]) .lab-fullscreen { display: none; }
+
 // 嵌入文章（?embed=1）时去掉返回导航，场景占满 iframe。
 :root[data-exploded-embed] {
   .lab-nav { display: none; }
@@ -50,8 +63,8 @@
   body .lab-content > #app { height: 100vh; min-height: 0; }
 }
 
-// anatomy（平面交互图）嵌入文章时：卡片、文字、边框、字体跟博客 Base；零件的明暗面由各 lab 自己定义。
-:root[data-bs-theme] .iso[data-embed="true"] {
+// anatomy（平面交互图）：卡片、文字、边框、字体跟博客 Base；零件的明暗面由各 lab 自己定义。
+:root[data-bs-theme] .iso {
   --anatomy-page: var(--canvas);
   --anatomy-card: var(--canvas);
   --anatomy-paper: var(--canvas);

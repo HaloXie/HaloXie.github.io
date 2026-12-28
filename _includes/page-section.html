@@ -1,0 +1,29 @@
+{%- comment -%}
+  详情页归哪个栏目，侧栏高亮与面包屑共用这一份判断。
+  section_url：所属栏目的地址；页面本身就是栏目时等于 page.url。
+  section_series：课程所属的系列，没有就是 nil。
+{%- endcomment -%}
+{%- assign section_url = page.url -%}
+{%- assign section_series = nil -%}
+{%- if page.url contains '/learn/' -%}
+  {%- assign section_url = '/learn/' -%}
+  {%- if page.layout == 'post' -%}
+    {%- for series in site.data.series.series -%}
+      {%- if page.url contains series.path -%}{%- assign section_series = series -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- elsif page.url contains '/projects/' -%}
+  {%- assign section_url = '/projects/' -%}
+{%- elsif page.layout == 'post' -%}
+  {%- if page.tags contains 'research' -%}
+    {%- assign section_url = '/tags/research/' -%}
+  {%- elsif page.tags contains 'fiction' -%}
+    {%- assign section_url = '/fiction/' -%}
+  {%- else -%}
+    {%- assign section_url = '/blog/' -%}
+  {%- endif -%}
+{%- elsif page.layout == 'category' -%}
+  {%- assign section_url = '/categories/' -%}
+{%- elsif page.layout == 'tag' and page.url != '/tags/research/' -%}
+  {%- assign section_url = '/tags/' -%}
+{%- endif -%}

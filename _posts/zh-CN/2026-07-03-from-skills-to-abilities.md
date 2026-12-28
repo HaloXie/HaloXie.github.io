@@ -2,7 +2,6 @@
 title: "Skill 让 AI 会做事，Ability 让 AI 会判断"
 description: "从 Skill 到 Ability 的工程演进：如何让 AI 稳定继承一类判断，而不只是按步骤执行"
 date: 2026-07-03 18:53:55 +0800
-pin: true
 lang: zh-CN
 page_id: from-skills-to-abilities
 permalink: /posts/general/from-skills-to-abilities/

@@ -7,6 +7,13 @@
 .btns > .lab-control { flex: 1; }
 .opts > .lab-control, .opts > .lab-control > .ant-btn { width: 100%; }
 .lab-control .ant-btn { height: auto; min-height: 2.5rem; white-space: normal; font-family: var(--font-ui); }
+/* 两三个字的动作按钮不折行；标题行里的小按钮不撑高标题。 */
+.btns .ant-btn, h3 .ant-btn { padding-inline: var(--space-2); white-space: nowrap; }
+.btns .ant-btn { width: 100%; }
+h3 .lab-control { flex: none; }
+h3 .lab-control .ant-btn { min-height: 1.75rem; font-size: var(--text-xs); }
+/* 嵌入正文时场景只有 450px 高，控件收紧一档。 */
+:root[data-embed] :is(.lab-seg, .btns) .ant-btn { min-height: 2rem; padding: .125rem .625rem; font-size: var(--text-xs); }
 .lab-control .ant-btn:focus-visible { outline: var(--focus-width) solid var(--accent); outline-offset: var(--focus-offset); }
 @media (max-width: 600px) {
   .buttons > .lab-control, #scenarios > .lab-control { flex: 1 1 auto; }

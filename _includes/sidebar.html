@@ -2,6 +2,7 @@
 
 {% assign active_lang = site.active_lang | default: site.lang %}
 
+<div id="sidebar-react-root">
 <aside aria-label="Sidebar" id="sidebar" class="d-flex flex-column align-items-end">
   <header class="profile-wrapper">
     <a href="{{ '/' | relative_url }}" id="avatar" class="rounded-circle">
@@ -13,68 +14,60 @@
       {%- endif -%}
     </a>
 
-    <a class="site-title d-block" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-    <p class="site-subtitle fst-italic mb-0">{{ site.tagline }}</p>
-
-    {% if site.data.identity-badges %}
-      <div
-        class="identity-badges"
-        role="list"
-        aria-label="{% if active_lang == 'en' %}Profiles and organizations{% else %}个人与组织身份{% endif %}"
-      >
-        {% for badge in site.data.identity-badges %}
-          <a
-            class="identity-badge"
-            href="{{ badge.url }}"
-            target="_blank"
-            rel="noopener noreferrer"
-            role="listitem"
-            aria-label="{{ badge.name }} · {{ badge.kind[active_lang] }}"
-            title="{{ badge.name }} · {{ badge.kind[active_lang] }}"
-          >
-            <span class="identity-badge__medal" aria-hidden="true">
-              <img src="{{ badge.icon | relative_url }}" width="40" height="40" alt="">
-            </span>
-          </a>
-        {% endfor %}
-      </div>
-    {% endif %}
+    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <p class="site-subtitle mb-0">{{ site.tagline }}</p>
   </header>
   <!-- .profile-wrapper -->
 
-  <nav class="sidebar-nav d-flex flex-column flex-grow-1 w-100">
-    <ul class="nav sidebar-primary">
+  <button
+    type="button"
+    class="sidebar-toggle"
+    aria-label="{% if active_lang == 'en' %}Toggle navigation{% else %}收起或展开导航{% endif %}"
+  >
+    <i class="fas fa-angles-left" aria-hidden="true"></i>
+  </button>
+
+  <nav class="sidebar-nav">
+    <ul class="nav">
       <!-- home -->
       <li class="nav-item{% if page.layout == 'home' %}{{ " active" }}{% endif %}">
         <a href="{{ '/' | relative_url }}" class="nav-link">
           <i class="fa-fw fas fa-home"></i>
-          <span>{{ site.data.locales[include.lang].tabs.home | upcase }}</span>
+          <span>{{ site.data.locales[include.lang].tabs.home }}</span>
         </a>
       </li>
-      <!-- the real tabs -->
+      <!-- 每组的第一项开一个新列表，aria-label 就是界面上的组名 -->
+      {% include page-section.html %}
       {% for tab in site.tabs %}
         {% if tab.hidden %}
           {% continue %}
         {% endif %}
-        {% if tab.page_id == 'categories' %}
-          </ul>
-          <ul class="nav sidebar-index">
-        {% endif %}
-        <li class="nav-item{% if tab.url == page.url %}{{ " active" }}{% endif %}">
+        {% case tab.page_id %}
+          {% when 'blog' %}
+            </ul>
+            <ul class="nav" aria-label="{% if active_lang == 'en' %}Read{% else %}阅读{% endif %}">
+          {% when 'labs' %}
+            </ul>
+            <ul class="nav" aria-label="{% if active_lang == 'en' %}Build{% else %}作品{% endif %}">
+          {% when 'categories' %}
+            </ul>
+            <ul class="nav sidebar-index" aria-label="{% if active_lang == 'en' %}Browse{% else %}索引{% endif %}">
+        {% endcase %}
+        {% assign tab_label = tab.title | split: ' · ' %}
+        <li class="nav-item{% if tab.url == section_url %}{{ " active" }}{% endif %}">
           <a href="{{ tab.url | relative_url }}" class="nav-link">
             <i class="fa-fw {{ tab.icon }}"></i>
-            {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}
-
-            <span>{{ site.data.locales[include.lang].tabs.[tab_name] | default: tab.title | upcase }}</span>
+            <span>{{ tab_label[0] }}</span>
+            {%- if tab_label[1] -%}<small class="nav-tag">{{ tab_label[1] }}</small>{%- endif -%}
           </a>
         </li>
         <!-- .nav-item -->
 
         {% if tab.page_id == 'learn' and site.tags.research.size > 0 %}
-          <li class="nav-item{% if page.url == '/tags/research/' or page.tags contains 'research' %} active{% endif %}">
+          <li class="nav-item{% if section_url == '/tags/research/' %} active{% endif %}">
             <a href="{{ '/tags/research/' | relative_url }}" class="nav-link">
               <i class="fa-fw fas fa-magnifying-glass-chart"></i>
-              <span>{% if active_lang == 'en' %}RESEARCH{% else %}调研{% endif %}</span>
+              <span>{% if active_lang == 'en' %}Research{% else %}调研{% endif %}</span>
             </a>
           </li>
         {% endif %}
@@ -82,7 +75,20 @@
     </ul>
   </nav>
 
-  <div class="sidebar-bottom d-flex flex-wrap align-items-center w-100">
+  <div class="sidebar-orgs">
+    <ul class="nav" aria-label="{% if active_lang == 'en' %}Organizations{% else %}开源组织{% endif %}">
+      {% for badge in site.data.identity-badges %}
+        <li>
+          <a href="{{ badge.url }}" class="nav-link" target="_blank" rel="noopener noreferrer">
+            <img src="{{ badge.icon | relative_url }}" width="24" height="24" alt="">
+            <span>{{ badge.name }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="sidebar-bottom w-100">
     {% unless site.theme_mode == 'light' or site.theme_mode == 'dark' %}
       {%- capture icon_system -%}
         <i class="fa-solid fa-display" data-theme-mode="system"></i>
@@ -129,10 +135,6 @@
           </li>
         </ul>
       </div>
-
-      {% if site.data.contact.size > 0 %}
-        <span class="icon-border"></span>
-      {% endif %}
     {% endunless %}
 
     {% for entry in site.data.contact %}
@@ -160,7 +162,8 @@
       {% if url %}
         <a
           href="{{ url }}"
-          aria-label="{{ entry.type }}"
+          aria-label="{{ entry.label[active_lang] | default: entry.type }}"
+          data-contact="{{ entry.type }}"
           {% assign link_types = '' %}
 
           {% unless entry.noblank %}
@@ -183,4 +186,5 @@
   </div>
   <!-- .sidebar-bottom -->
 </aside>
+</div>
 <!-- #sidebar -->

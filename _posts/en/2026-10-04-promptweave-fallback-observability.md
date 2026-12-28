@@ -76,5 +76,3 @@ The debug page calls the same execution engine, adding only `runType=debug`. Deb
 The purpose is to answer concrete questions: did the failure occur during selection, input validation, the primary call, or fallback? Did the configuration used belong to the published snapshot?
 
 The next article follows this execution chain into test and production: **why must releases and rollbacks operate on complete snapshots instead of editing individual fields?**
-
-Previous: [PromptCode, ModelConfig, and Routing](/en/learn/promptweave/promptweave-routing-boundaries/) · Next: [Release and Roll Back Complete Snapshots](/en/learn/promptweave/promptweave-release-snapshots/)

@@ -1,0 +1,51 @@
+<!-- Overrides Chirpy 7.6.0 post-nav: lessons follow the series order, other posts follow the date. -->
+{% include series-neighbors.html lang=include.lang %}
+{% if in_series %}
+  {% assign nav_previous = series_previous %}
+  {% assign nav_next = series_next %}
+  {% if include.lang == 'en' %}
+    {% assign previous_label = 'Previous lesson' %}
+    {% assign next_label = 'Next lesson' %}
+  {% else %}
+    {% assign previous_label = '上一课' %}
+    {% assign next_label = '下一课' %}
+  {% endif %}
+{% else %}
+  {%- comment -%} Blog 文章只在 Blog 文章之间翻：遇到课程就继续往前（后）找。 {%- endcomment -%}
+  {% assign lesson_ids = '|' %}
+  {% for candidate in site.data.series.series %}{% for stage in candidate.stages %}{% for lesson in stage.lessons %}
+    {% capture lesson_ids %}{{ lesson_ids }}{{ lesson.page_id }}|{% endcapture %}
+  {% endfor %}{% endfor %}{% endfor %}
+  {% assign nav_previous = page.previous %}
+  {% for post in site.posts %}
+    {% capture nav_key %}|{{ nav_previous.page_id }}|{% endcapture %}
+    {% unless nav_previous.page_id and lesson_ids contains nav_key %}{% break %}{% endunless %}
+    {% assign nav_previous = nav_previous.previous %}
+  {% endfor %}
+  {% assign nav_next = page.next %}
+  {% for post in site.posts %}
+    {% capture nav_key %}|{{ nav_next.page_id }}|{% endcapture %}
+    {% unless nav_next.page_id and lesson_ids contains nav_key %}{% break %}{% endunless %}
+    {% assign nav_next = nav_next.next %}
+  {% endfor %}
+  {% assign previous_label = site.data.locales[include.lang].post.button.previous %}
+  {% assign next_label = site.data.locales[include.lang].post.button.next %}
+{% endif %}
+
+<nav class="post-navigation d-flex justify-content-between" aria-label="Post Navigation">
+  {% if nav_previous.url %}
+    <a href="{{ site.baseurl }}{{ nav_previous.url }}" class="btn btn-outline-primary" aria-label="{{ previous_label }}">
+      <p>{{ nav_previous.title }}</p>
+    </a>
+  {% else %}
+    <div class="btn btn-outline-primary disabled" aria-label="{{ previous_label }}"><p>-</p></div>
+  {% endif %}
+
+  {% if nav_next.url %}
+    <a href="{{ site.baseurl }}{{ nav_next.url }}" class="btn btn-outline-primary" aria-label="{{ next_label }}">
+      <p>{{ nav_next.title }}</p>
+    </a>
+  {% else %}
+    <div class="btn btn-outline-primary disabled" aria-label="{{ next_label }}"><p>-</p></div>
+  {% endif %}
+</nav>

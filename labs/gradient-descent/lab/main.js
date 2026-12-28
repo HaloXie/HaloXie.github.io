@@ -317,7 +317,6 @@ renderer.domElement.addEventListener('pointerup', (e) => {
 // ---------- 帧循环 ----------
 const STEP_MS = 140;
 let lastStep = 0;
-let logT = 0;
 const target = new THREE.Vector3();
 stage.onFrame((dt, now) => {
   if (st.running && now * 1000 - lastStep > STEP_MS) { lastStep = now * 1000; doStep(false); }
@@ -327,13 +326,7 @@ stage.onFrame((dt, now) => {
   moveProgress = Math.min(1, moveProgress + dt / 0.1);
   ball.position.lerpVectors(ballFrom, target, moveProgress);
   const [x, y] = toModel(ball.position);
-  lift(toWorld(x, y, undefined, ball.position));
-  if (now - logT > 1) {
-    logT = now;
-    const p = stage.stats;
-    $('perf').textContent = `主画面 ${p.mainCalls} draw · ${p.fps.toFixed(0)} fps`;
-  }
-});
+  lift(toWorld(x, y, undefined, ball.position));});
 
 // URL 带 steps=N：先跑 N 步（截图与分享直接看到结果）
 for (let i = 0, k = Number(q.get('steps')) || 0; i < k && !st.s.outcome; i++) doStep(false);

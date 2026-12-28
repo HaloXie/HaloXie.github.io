@@ -2,7 +2,6 @@
 title: "Harness Engineering: A New Engineering Paradigm for the AI Agent Era"
 description: "A systematic breakdown of Harness Engineering's core ideas, six components, OpenAI's million-line code case study, and strategic implications"
 date: 2026-07-24 15:14:59 +0800
-pin: true
 lang: en
 page_id: harness-engineering
 permalink: /posts/general/harness-engineering/
@@ -12,6 +11,7 @@ categories: [AI]
 tags: [harness-engineering, ai-agent, openai, codex, context-engineering]
 image:
   path: /assets/img/harness-engineering/cover-en-bright.webp
+  alt: "A driver holds the reins of a white horse: the horse stands for the model, its harness carries tool and memory bags, and the cart has a verification gauge"
 toc: true
 ---
 

@@ -1,7 +1,8 @@
 // Display-only translations: model state and release invariants stay unchanged.
 export const EN: Record<string, string> = {
   '一起测试，分别上线 · Sprint Git Flow': 'Test together, release separately · Sprint Git Flow',
-  '返回文章': 'Back to article',
+  '← 返回实验室': '← Back to Labs',
+  '读相关文章': 'Read the article',
   '一起测试，分别上线': 'Test together, release separately',
   'Sprint Git Flow 场景演示': 'Sprint Git Flow scenario demo',
   'SPRINT GIT FLOW · 可分步演示': 'SPRINT GIT FLOW · STEP BY STEP',
@@ -15,7 +16,7 @@ export const EN: Record<string, string> = {
   '这是文章流程的确定性演示，不执行 Git 或部署。卡片是内容清单，不是提交祖先图；省略 merge commit、CI 耗时和实际版本命名。MR 是合并请求，CI 是自动流水线，tag 固定候选提交，构建产物是可部署的程序包或镜像。Sprint 是一轮开发周期。gray 是发布前验证环境，不是长期分支，也不是流量灰度。': 'This deterministic demonstration follows the article; it runs no Git commands or deployments. Cards list contents rather than commit ancestry. Merge commits, CI duration, and real version naming are omitted. An MR is a merge request; CI is an automated pipeline; a tag fixes a candidate commit; a build artifact is a deployable package or image. A Sprint is a development period. Gray is a pre-release validation environment, not a permanent branch or a gradual traffic rollout.',
   '需要 JavaScript 才能操作；下图保留主路径。': 'JavaScript is required for interaction; the diagram below preserves the main path.',
   '原开发分支进入 develop 测试，通过后由原分支回主干，再打 tag 验证发布': 'Test original development branches in develop, merge accepted branches into main, then tag and validate the release',
-  '确定性 HTML · 版本编号仅作示例': 'Deterministic HTML · illustrative version IDs', '全屏打开': 'Open full screen',
+  '版本编号仅作示例': 'Version numbers are illustrative', '全屏打开': 'Open full screen',
   '尚未选择候选': 'No candidate selected', 'gray 已通过': 'Gray passed', 'gray 未通过放行': 'Not cleared by gray',
   'main · 生产候选基线': 'main · production-candidate baseline',
   '只接收已放行的功能或修复分支': 'Receives only accepted feature or fix branches',

@@ -405,7 +405,7 @@ Everyday analogy: you download an apparently normal App from the phone's app sto
 
 ### 5.3 Large Numbers of Exposed Instances
 
-After scanning the internet, security researchers found that **more than 135,000 OpenClaw instances were directly exposed to the public internet**, according to a [SecurityScorecard report](https://securityscorecard.com/research/mcp-security-exposure-report/). It is like leaving your front door unlocked with the key hanging from the handle.
+After scanning the internet, security researchers found that **more than 135,000 OpenClaw instances were directly exposed to the public internet**, according to February 2026 scans by SecurityScorecard, cited in a [Cloud Security Alliance report](https://labs.cloudsecurityalliance.org/research/enterprise-openclaw-zero-trust-hardening-guide-v1/). It is like leaving your front door unlocked with the key hanging from the handle.
 
 In a more severe case, someone's **cryptocurrency wallet key** was stolen through OpenClaw, and the digital assets were transferred away—**irreversibly and without recourse**.
 

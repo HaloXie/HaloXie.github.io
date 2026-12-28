@@ -10,7 +10,6 @@
 .read { font-size: 11px; line-height: 1.5; color: var(--exploded-text-soft); margin-top: 4px; }
 .note { font-size: 10.5px; line-height: 1.5; color: var(--exploded-dim); margin-top: 5px; }
 .mini { border: 0; background: var(--exploded-hover); color: var(--exploded-text-soft); font: 700 10px var(--exploded-font); padding: 2px 8px; border-radius: 99px; cursor: pointer; letter-spacing: 0; text-transform: none; }
-#perf { font: 600 9.5px var(--exploded-mono); color: var(--exploded-dim); margin-top: 4px; }
 .kit-seg.locked { opacity: .45; pointer-events: none; }
 
 /* 模拟照片 */

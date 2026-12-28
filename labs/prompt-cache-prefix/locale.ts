@@ -3,10 +3,10 @@ import { CONFIG, model, describe } from './model.mjs';
 // Exact text entries keep the generated Chinese page and its English UI together.
 export const ENGLISH = {
   '前缀校验机 · Prompt caching': 'Prefix machine · Prompt caching',
-  '← 返回文章': '← Back to article',
-  '交互解释图 · Prompt caching': 'Interactive explainer · Prompt caching',
+  '← 返回实验室': '← Back to Labs',
+  '读相关文章': 'Read the article',
   '改动一个 token，缓存停在哪里？': 'Change one token. Where does reuse stop?',
-  '从左到右沿用同一段前缀。改变一张卡片的开头，校验头就停在它前面；后面的文字即使没变，也要重新计算。': 'Reuse follows one continuous prefix. Change the start of a card and the scanner stops before it. Later text needs recomputation even when unchanged.',
+  '从左到右，每个段末对应从开头到这里的完整前缀。改变一张卡片的开头，校验头就停在它前面；后面的文字即使没变，也要重新计算。': 'Reuse follows one continuous prefix. Change the start of a card and the scanner stops before it. Later text needs recomputation even when unchanged.',
   '图 1': 'Figure 1',
   '前缀校验机': 'Prefix machine',
   '校验头停在可复用前缀的边界': 'The scanner stops at the reusable prefix boundary',
@@ -28,9 +28,9 @@ export const ENGLISH = {
   '减少动态效果：自动演示已关闭': 'Reduced motion: tour disabled',
   '校验头定位中…': 'Moving scanner…',
   '这台机器假设了什么': 'What this machine assumes',
-  '每个段末的前缀都已经缓存、仍然有效，本次也能查询这些边界。卡片只是教学分段，不代表厂商真实 block 大小或断点规则。一次只修改所选段的首个 token，输入总长度不变。': 'A valid cache already exists at every segment end, and this request can query those boundaries. Cards are teaching segments, not provider block sizes or breakpoint rules. Each edit changes only the selected segment’s first token; total input length stays constant.',
+  '每个段末的前缀都已经缓存、仍然有效，本次请求也能在这些边界查到缓存。卡片只是教学分段，不代表厂商真实 block 大小或断点规则。一次只修改所选段的首个 token，输入总长度不变。': 'A valid cache already exists at every segment end, and this request can query those boundaries. Cards are teaching segments, not provider block sizes or breakpoint rules. Each edit changes only the selected segment’s first token; total input length stays constant.',
   'Anthropic Claude Sonnet 4.6 的缓存读取价 / 普通输入价': 'Anthropic Claude Sonnet 4.6 cache-read price / ordinary input price',
-  '来源：确定性 SVG（anatomy skill）。所有 token 与成本读数由同一个模型函数生成。': 'Source: deterministic SVG (anatomy skill). One model function computes all token and cost readings.',
+  '图里所有 token 与成本读数由同一个模型函数算出，不调用真实接口。': 'One model function computes every token and cost reading in the figure. No real API is called.',
 };
 
 export function translate(text, english) {

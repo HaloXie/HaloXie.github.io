@@ -4,7 +4,9 @@ import vm from 'node:vm';
 const code = (await readFile(new URL('../../../assets/js/ui/content.js',import.meta.url),'utf8')).replace(/^---[\s\S]*?---\n/,'');
 const handlers = new Map();
 const time = {dataset:{ts:'123',df:'YYYY-MM-DD'},textContent:'',title:''};
-const button = {id:'copy-link',dataset:{titleSucceed:'Copied'},title:'',addEventListener(type,handler){handlers.set(type,handler);}};
+const icon = {className:'fas fa-link',dataset:{}};
+const timers=[];
+const button = {id:'copy-link',dataset:{titleSucceed:'Copied'},title:'',querySelector:()=>icon,addEventListener(type,handler){handlers.set(type,handler);}};
 const statuses=[];
 const writes=[];
 let failCopy=false;
@@ -24,7 +26,7 @@ const list={};
 let appended;
 class Article {querySelectorAll(selector){return selector==='img'?[this.image]:[];}}
 const context = {
-  console, location:{href:'https://example.com/article/'},
+  console, setTimeout:callback=>timers.push(callback), location:{href:'https://example.com/article/'},
   navigator:{clipboard:{writeText:async text=>{if(failCopy)throw Error('denied');writes.push(text);}}},
   matchMedia:()=>({matches:false,addEventListener(){}}),
   Element:Article,
@@ -59,7 +61,11 @@ assert.equal(card.image.classes.size,0,'paginated cards receive cached-image enh
 await handlers.get('click')();
 assert.deepEqual(writes,['https://example.com/article/']);
 assert.equal(statuses[0].textContent,'Copied');
+assert.equal(icon.className,'fas fa-check','a successful copy shows a visible receipt');
+timers.shift()();
+assert.equal(icon.className,'fas fa-link','the receipt restores the original icon');
 failCopy=true;
 await handlers.get('click')();
 assert.match(statuses[0].textContent,/Copy failed/);
+assert.equal(icon.className,'fas fa-link','a failed copy must not show the success icon');
 console.log('Article enhancement tests passed: dates, copy, cached/lazy/error/LQIP images, pagination images.');

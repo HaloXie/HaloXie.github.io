@@ -21,31 +21,8 @@ exclude_from_localization:
   # Static assets are shared. Rendered asset pages are kept readable so their
   # `lang-exclusive` front matter can prevent localized copies.
   - assets/js/dist
+  # 文章图片目录由 _plugins/shared-images.rb 从磁盘读取，不在这里逐个登记
   - assets/img/avatar
-  - assets/img/agent-patterns-with-pi
-  - assets/img/agent-architecture-map
-  - assets/img/chezmoi-secure-dotfiles
-  - assets/img/chat-workflow-agent-guide
-  - assets/img/from-skills-to-abilities
-  - assets/img/harness-engineering
-  - assets/img/hindsight-shared-memory
-  - assets/img/identity
-  - assets/img/language-choose
-  - assets/img/llm-call-anatomy
-  - assets/img/openclaw-guide
-  - assets/img/thinking-on-by-default
-  - assets/img/sprint-git-flow
-  - assets/img/promptweave-architecture
-  - assets/img/promptweave-prompt-lifecycle
-  - assets/img/promptweave-routing-boundaries
-  - assets/img/promptweave-fallback-observability
-  - assets/img/promptweave-release-snapshots
-  - assets/img/prompt-cache-prefix
-  - assets/img/long-conversation-context-compaction
-  - assets/img/gitgator-unbypassable-push-gateway
-  - assets/img/is-this-product-worth-building
-  - assets/img/silent-earth
-  - assets/img/agent-fiction-editing
   - assets/img/favicons/apple-touch-icon
   - assets/img/favicons/favicon
   - assets/img/favicons/web-app-manifest
@@ -195,6 +172,8 @@ exclude:
   - LICENSE
   - purgecss.js
   - scripts
+  # 文章配套的可运行代码，读者在 GitHub 上看，不进站点
+  - examples
 
 jekyll-archives:
   enabled: [categories, tags]

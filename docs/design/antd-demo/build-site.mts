@@ -6,7 +6,7 @@ const result = await build({
   entryPoints:[new URL('./site.tsx', import.meta.url).pathname],
   bundle:true, write:false, minify:true, format:'iife', jsx:'transform',
   plugins:[{name:'cdn-globals',setup(builder){
-    builder.onResolve({filter:/^(react|react-dom\/client|antd)$/}, args => ({path:args.path,namespace:'cdn'}));
+    builder.onResolve({filter:/^(react|react-dom(\/client)?|antd)$/}, args => ({path:args.path,namespace:'cdn'}));
     builder.onLoad({filter:/.*/,namespace:'cdn'}, args => ({contents:`module.exports=window.${args.path === 'react' ? 'React' : args.path === 'antd' ? 'antd' : 'ReactDOM'};`,loader:'js'}));
   }}]
 });

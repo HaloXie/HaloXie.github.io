@@ -15,7 +15,7 @@ order: 1.5
     <p class="project-shelf__eyebrow">BUILD LOG / OPEN SOURCE</p>
     <p class="project-shelf__lead">文章记录判断，仓库负责让判断落地。这里不按 star 排名，只收录仍在生长的项目和对我有意义的工程坐标。</p>
     <a class="project-shelf__profile" href="https://github.com/cognirail" target="_blank" rel="noopener noreferrer">
-      浏览 Cognirail on GitHub <span aria-hidden="true">↗</span>
+      在 GitHub 上看 Cognirail <span aria-hidden="true">↗</span>
     </a>
   </header>
 
@@ -28,6 +28,20 @@ order: 1.5
       </div>
     </div>
     <div class="project-grid">
+      {% for product in site.data.products %}
+        {% assign locale = product.locales['zh-CN'] %}
+        {% assign product_path = '/projects/' | append: product.id | append: '/' %}
+        <a class="project-card" href="{{ product_path | relative_url }}">
+          <div class="project-card__topline">
+            <span>npm</span>
+            <span class="project-card__status project-card__status--active">v{{ product.version }}</span>
+          </div>
+          <h3>{{ product.name }}</h3>
+          <p class="project-card__summary">{{ locale.summary }}</p>
+          <p class="project-card__note">可以先在浏览器里试一次推送，再决定装不装。</p>
+          <span class="project-card__cta">产品页、手册与在线实验 <span aria-hidden="true">→</span></span>
+        </a>
+      {% endfor %}
       {% for project in projects %}
         {% if project.group == 'building' %}
           {% assign locale = project.locales['zh-CN'] %}
@@ -54,7 +68,7 @@ order: 1.5
         <p>不一定最耀眼，但它们解释了我从哪里走来。</p>
       </div>
     </div>
-    <div class="project-grid project-grid--compact">
+    <div class="project-grid">
       {% for project in projects %}
         {% if project.group == 'meaningful' %}
           {% assign locale = project.locales['zh-CN'] %}

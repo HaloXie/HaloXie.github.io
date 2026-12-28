@@ -1,0 +1,23 @@
+<script data-sidebar-preference>
+  /* Runs before first paint so a collapsed sidebar never opens and closes again on navigation. */
+  (() => {
+    const root = document.documentElement;
+    const key = 'halo.sidebar';
+    try {
+      root.dataset.sidebar = localStorage.getItem(key) === 'collapsed' ? 'collapsed' : 'expanded';
+    } catch (error) {
+      root.dataset.sidebar = 'expanded';
+    }
+
+    /* Serves the static sidebar only; the antd sidebar replaces the button and handles its own clicks. */
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest('#sidebar .sidebar-toggle')) return;
+      root.dataset.sidebar = root.dataset.sidebar === 'collapsed' ? 'expanded' : 'collapsed';
+      try {
+        localStorage.setItem(key, root.dataset.sidebar);
+      } catch (error) {
+        console.warn('Sidebar preference unavailable', error);
+      }
+    });
+  })();
+</script>

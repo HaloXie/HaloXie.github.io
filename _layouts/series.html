@@ -69,7 +69,7 @@ layout: page
       </div>
       <dl>
         <div><dt>{{ series.stages | size }}</dt><dd>{% if active_lang == 'en' %}stages{% else %}个阶段{% endif %}</dd></div>
-        <div><dt>{% if active_lang == 'en' %}Example framework{% else %}示例框架{% endif %}</dt><dd>Pi</dd></div>
+        {% if series.framework %}<div><dt>{% if active_lang == 'en' %}Example framework{% else %}示例框架{% endif %}</dt><dd>{{ series.framework }}</dd></div>{% endif %}
       </dl>
     </aside>
   </header>
@@ -145,6 +145,7 @@ layout: page
     {% endfor %}
   </div>
 
+  {% if series.resources.size > 0 %}
   <section class="series-references">
     <header>
       <h2>{{ references_label }}</h2>
@@ -161,4 +162,5 @@ layout: page
       {% endfor %}
     </ul>
   </section>
+  {% endif %}
 </div>

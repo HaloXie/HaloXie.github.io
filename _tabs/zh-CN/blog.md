@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Blog
+description: "工程实践、对系统的判断和可复用的方法，全部 Blog 文章都在这里。"
 lang: zh-CN
 page_id: blog
 permalink: /blog/

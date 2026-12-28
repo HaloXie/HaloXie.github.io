@@ -97,7 +97,7 @@ test('2 AWS key: refused with the scan report, GitHub untouched', async () => {
   assert.equal(result.code, 1);
   assert.match(
     result.text,
-    /^\[main [0-9a-f]{7}\] add prod config\n\n\[gitgator\] 拒绝：拦截：推往 github\.com\/halo\/demo 的内容命中 1 处敏感规则\n {2}仓可见性：公开\n {2}config\/prod\.env \([0-9a-f]{8}\):2 {2}secret:aws {2}AKIA[0-9A-Z]{2}\*\*\*\n\n {2}确认是误报：在你的仓里跑下面的命令登记（会显示差异并给出 activate 命令），或改内容后重推\n {4}gitgator allow add github\.com\/halo\/demo config\/prod\.env secret:aws\n\nerror: failed to push some refs to 'https:\/\/github\.com\/halo\/demo\.git'\n$/,
+    /^\[main [0-9a-f]{7}\] add prod config\n\n\[gitgator\] 拒绝：拦截：推往 github\.com\/halo\/demo 的内容命中 1 处敏感规则\n {2}仓可见性：公开\n {2}config\/prod\.env \([0-9a-f]{8}\):2 {2}secret:aws {2}mock_aws_masked\n\n {2}确认是误报：在你的仓里跑下面的命令登记（会显示差异并给出 activate 命令），或改内容后重推\n {4}gitgator allow add github\.com\/halo\/demo config\/prod\.env secret:aws\n\nerror: failed to push some refs to 'https:\/\/github\.com\/halo\/demo\.git'\n$/,
   );
   assert.deepEqual(pushes, ['deny']);
   assert.deepEqual(await github(machine, 'halo/demo'), ['initial commit']);

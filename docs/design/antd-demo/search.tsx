@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Alert, Button, Input, Modal, Spin } from 'antd';
-import { SearchController, pagefindModuleUrl, type SearchResult } from './search-controller';
+import { SearchController, pagefindModuleUrl, type SearchAPI, type SearchResult } from './search-controller';
 
 export const SEARCH_DEBOUNCE_MS = 300;
 
-export function SearchDialog({ trigger, pagefindUrl, label, cancelLabel }: {trigger: HTMLElement; pagefindUrl: string; label: string; cancelLabel: string}) {
+export function SearchDialog({label, cancelLabel, pagefindUrl, sample}: {
+  label:string; cancelLabel:string;
+} & ({pagefindUrl:string; sample?:never} | {pagefindUrl?:never; sample:SearchAPI})) {
   const english = document.documentElement.lang === 'en';
   const text = english ? {loading:'Loading search…',empty:'No results found.',error:'Search is temporarily unavailable.',retry:'Retry',hint:'Search this language'} : {loading:'正在加载搜索…',empty:'没有找到结果。',error:'搜索暂时不可用。',retry:'重试',hint:'搜索当前语言'};
   const [open, setOpen] = useState(false);
@@ -12,22 +14,28 @@ export function SearchDialog({ trigger, pagefindUrl, label, cancelLabel }: {trig
   const [results, setResults] = useState<SearchResult[]>([]);
   const [status, setStatus] = useState<'idle'|'loading'|'done'|'error'>('idle');
   const [retry, setRetry] = useState(0);
-  const controller = useRef(new SearchController(retry => {
+  const controller = useRef(new SearchController(async retry => {
+    if (sample) return sample;
     const moduleUrl = pagefindModuleUrl(pagefindUrl, retry, location.origin);
     return import(/* @vite-ignore */ moduleUrl);
-  }, document.documentElement.lang, location.origin));
+  }, document.documentElement.lang, location.href));
   const opener = useRef<HTMLElement | null>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
   const closeSearch = () => {controller.current.cancel();setOpen(false);setQuery('');setResults([]);setStatus('idle');};
+  const show = (element:HTMLElement | null) => {
+    opener.current = element;
+    setOpen(true);
+  };
   useEffect(() => {
-    const show = () => {opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : trigger;setOpen(true);};
     const shortcut = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {event.preventDefault();show();}
+      if (!open && (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        show(document.activeElement instanceof HTMLElement ? document.activeElement : null);
+      }
     };
-    trigger.addEventListener('click', show);
     document.addEventListener('keydown', shortcut);
-    return () => {trigger.removeEventListener('click',show);document.removeEventListener('keydown',shortcut);};
-  }, [trigger]);
+    return () => document.removeEventListener('keydown',shortcut);
+  }, [open]);
   useEffect(() => {
     controller.current.cancel();
     if (!open || !query.trim()) {setResults([]);setStatus('idle');return;}
@@ -41,7 +49,16 @@ export function SearchDialog({ trigger, pagefindUrl, label, cancelLabel }: {trig
     }, SEARCH_DEBOUNCE_MS);
     return () => {window.clearTimeout(timer);controller.current.cancel();};
   }, [open,query,retry]);
-  return <Modal open={open} title={label} footer={null} onCancel={closeSearch} keyboard destroyOnHidden width="min(42rem, calc(100vw - 2rem))"
+  return <>
+    <Button id="search-trigger" type="text" className="command-search-trigger" aria-label={label}
+      aria-haspopup="dialog" aria-expanded={open} aria-controls="command-search-dialog" aria-keyshortcuts="Meta+K Control+K"
+      icon={<i className="fas fa-search fa-fw" aria-hidden="true"/>} onClick={event => show(event.currentTarget)}>
+      {!sample && <span className="command-search-placeholder">{label}</span>}
+      {!sample && <kbd className="command-search-shortcut" aria-hidden="true">
+        <span className="command-search-shortcut-mac">⌘</span><span className="command-search-shortcut-other">Ctrl</span>K
+      </kbd>}
+    </Button>
+    <Modal open={open} title={label} footer={null} onCancel={closeSearch} keyboard destroyOnHidden width="min(42rem, calc(100vw - 2rem))"
     closeIcon={<span aria-label={cancelLabel}>×</span>}
     afterClose={() => opener.current?.focus()}
     afterOpenChange={value => {if(value) document.getElementById('search-input')?.focus();}}>
@@ -51,7 +68,7 @@ export function SearchDialog({ trigger, pagefindUrl, label, cancelLabel }: {trig
         onKeyDown={event => {
           if(event.key === 'Escape'){event.preventDefault();closeSearch();}
           if(event.key === 'ArrowDown'){event.preventDefault();resultsRef.current?.querySelector<HTMLAnchorElement>('a')?.focus();}
-          if(event.key === 'Enter'){event.preventDefault();resultsRef.current?.querySelector<HTMLAnchorElement>('a')?.click();}
+          if(event.key === 'Enter' && !event.nativeEvent.isComposing){event.preventDefault();resultsRef.current?.querySelector<HTMLAnchorElement>('a')?.click();}
         }}/>
       <div id="search-results" className="command-search-results" ref={resultsRef} role="list" aria-live="polite" aria-busy={status === 'loading'} style={{maxHeight:'min(60vh, 30rem)',overflowY:'auto',marginTop:16}}
         onKeyDown={event => {
@@ -61,13 +78,14 @@ export function SearchDialog({ trigger, pagefindUrl, label, cancelLabel }: {trig
           const index = links.findIndex(link => link === document.activeElement) + (event.key === 'ArrowDown' ? 1 : -1);
           if(index < 0) document.getElementById('search-input')?.focus(); else links[Math.min(index,links.length-1)]?.focus();
         }}>
-        {results.map(result => <div key={result.url} role="listitem" className="command-search-result"><a href={result.url}>
+        {results.map(result => <div key={result.url} role="listitem" className="command-search-result"><a href={result.url} onClick={sample ? closeSearch : undefined}>
           <span className="command-search-result-title">{result.meta.title}</span><span className="command-search-result-excerpt" dangerouslySetInnerHTML={{__html:result.excerpt}}/>
         </a></div>)}
       </div>
       <div role="status">{status === 'loading' ? <><Spin size="small"/> {text.loading}</> : status === 'done' && !results.length ? text.empty : null}</div>
       {status === 'error' && <Alert type="error" title={text.error} action={<Button onClick={() => setRetry(value => value + 1)}>{text.retry}</Button>}/>}
-      <p>{text.hint}</p>
+      <p>{sample ? '搜索本页示例' : text.hint}</p>
     </div>
-  </Modal>;
+    </Modal>
+  </>;
 }

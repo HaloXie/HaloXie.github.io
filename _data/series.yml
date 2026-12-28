@@ -1,6 +1,7 @@
 series:
   - id: agent-zero-to-one
     path: /learn/agent-zero-to-one/
+    framework: Pi
     status: active
     final_project: evidence-first-research-agent
     locales:
@@ -99,6 +100,10 @@ series:
           - number: "05"
             page_id: messages-tokens-context
             status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/agent-zero-to-one/messages-tokens-context/
             locales:
               zh-CN:
                 title: Message、Role、Token 和 Context Window
@@ -109,6 +114,10 @@ series:
           - number: "06"
             page_id: minimal-pi-agent-loop
             status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/agent-zero-to-one/minimal-pi-agent-loop/
             locales:
               zh-CN:
                 title: 用 Pi 实现最小 Agent Loop
@@ -130,6 +139,10 @@ series:
           - number: "07"
             page_id: tool-calling-is-not-agent
             status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/agent-zero-to-one/tool-calling-is-not-agent/
             locales:
               zh-CN:
                 title: Tool Calling 不是 Agent
@@ -140,6 +153,10 @@ series:
           - number: "08"
             page_id: good-agent-tool-schema
             status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/agent-zero-to-one/good-agent-tool-schema/
             locales:
               zh-CN:
                 title: 一个好 Tool 的 Schema 应该怎么写
@@ -150,6 +167,10 @@ series:
           - number: "09"
             page_id: tool-errors-retries-timeouts
             status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/agent-zero-to-one/tool-errors-retries-timeouts/
             locales:
               zh-CN:
                 title: Tool 的错误、重试、超时和结果语义
@@ -160,6 +181,10 @@ series:
           - number: "10"
             page_id: tool-side-effects-and-approval
             status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/agent-zero-to-one/tool-side-effects-and-approval/
             locales:
               zh-CN:
                 title: 副作用、幂等、审批、并行和取消
@@ -181,6 +206,10 @@ series:
           - number: "11"
             page_id: prompt-vs-context-engineering
             status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/agent-zero-to-one/prompt-vs-context-engineering/
             locales:
               zh-CN:
                 title: Prompt Engineering 与 Context Engineering
@@ -191,6 +220,10 @@ series:
           - number: "12"
             page_id: sessions-history-compaction
             status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/agent-zero-to-one/sessions-history-compaction/
             locales:
               zh-CN:
                 title: Session、历史消息和 Context Compaction
@@ -201,6 +234,10 @@ series:
           - number: "13"
             page_id: rag-tool-or-context
             status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/agent-zero-to-one/rag-tool-or-context/
             locales:
               zh-CN:
                 title: RAG 应该是 Tool，还是自动注入 Context
@@ -211,6 +248,10 @@ series:
           - number: "14"
             page_id: agent-memory-types
             status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/agent-zero-to-one/agent-memory-types/
             locales:
               zh-CN:
                 title: Working、Episodic、Semantic 与 Procedural Memory
@@ -232,16 +273,24 @@ series:
           - number: "15"
             page_id: react-pattern-with-pi
             status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/agent-zero-to-one/react-pattern-with-pi/
             locales:
               zh-CN:
-                title: ReAct：边观察边行动
-                description: 在每次真实工具结果之后重新判断下一步。
+                title: ReAct：给了循环，它也未必会追下去
+                description: 用固定流程做对照，找出循环真正值得用的问题。
               en:
                 title: "ReAct: Observe, Then Act Again"
                 description: Reconsider the next step after every real tool result.
           - number: "16"
             page_id: plan-and-execute-with-pi
             status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/agent-zero-to-one/plan-and-execute-with-pi/
             locales:
               zh-CN:
                 title: Plan-and-Execute：先规划再执行
@@ -252,6 +301,10 @@ series:
           - number: "17"
             page_id: reflection-evaluator-optimizer
             status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/agent-zero-to-one/reflection-evaluator-optimizer/
             locales:
               zh-CN:
                 title: Reflection 与 Evaluator-Optimizer
@@ -262,6 +315,10 @@ series:
           - number: "18"
             page_id: router-parallel-blackboard
             status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/agent-zero-to-one/router-parallel-blackboard/
             locales:
               zh-CN:
                 title: Router、Parallel 与 Blackboard
@@ -272,6 +329,10 @@ series:
           - number: "19"
             page_id: supervisor-handoff-multi-agent
             status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/agent-zero-to-one/supervisor-handoff-multi-agent/
             locales:
               zh-CN:
                 title: Supervisor、Handoff 与 Multi-Agent
@@ -293,6 +354,10 @@ series:
           - number: "20"
             page_id: mcp-for-agent-tools
             status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/agent-zero-to-one/mcp-for-agent-tools/
             locales:
               zh-CN:
                 title: MCP：把外部能力接进 Agent
@@ -303,6 +368,10 @@ series:
           - number: "21"
             page_id: prompt-and-tool-injection
             status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/agent-zero-to-one/prompt-and-tool-injection/
             locales:
               zh-CN:
                 title: Prompt Injection 与 Tool Injection
@@ -313,6 +382,10 @@ series:
           - number: "22"
             page_id: sandbox-permissions-hitl
             status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/agent-zero-to-one/sandbox-permissions-hitl/
             locales:
               zh-CN:
                 title: Sandbox、权限、预算和 Human-in-the-loop
@@ -323,6 +396,10 @@ series:
           - number: "23"
             page_id: agent-tracing-and-evaluation
             status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/agent-zero-to-one/agent-tracing-and-evaluation/
             locales:
               zh-CN:
                 title: Trace、Observability 与 Agent Evaluation
@@ -344,6 +421,10 @@ series:
           - number: "24"
             page_id: research-agent-spec
             status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/agent-zero-to-one/research-agent-spec/
             locales:
               zh-CN:
                 title: 项目 Spec、架构与验收标准
@@ -354,6 +435,10 @@ series:
           - number: "25"
             page_id: research-agent-source-tools
             status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/agent-zero-to-one/research-agent-source-tools/
             locales:
               zh-CN:
                 title: 搜索、网页读取、资料标准化与引用工具
@@ -364,6 +449,10 @@ series:
           - number: "26"
             page_id: research-agent-planner
             status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/agent-zero-to-one/research-agent-planner/
             locales:
               zh-CN:
                 title: Planner、Researcher 与任务恢复
@@ -374,6 +463,10 @@ series:
           - number: "27"
             page_id: research-agent-evaluator
             status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/agent-zero-to-one/research-agent-evaluator/
             locales:
               zh-CN:
                 title: Citation、Evaluator、Context 与持久化
@@ -384,6 +477,10 @@ series:
           - number: "28"
             page_id: research-agent-release
             status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/agent-zero-to-one/research-agent-release/
             locales:
               zh-CN:
                 title: CLI、HTTP/SSE API、评估集与发布门禁
@@ -416,23 +513,443 @@ series:
 
   - id: build-pi-agent
     path: /learn/build-pi-agent/
-    status: planned
+    framework: Pi
+    status: active
+    final_project: mini-pi
     locales:
       zh-CN:
         title: 从 0 到 1 实现 Pi Agent
         eyebrow: Pi Agent 实现路线
-        description: 从最小运行循环开始，逐步拆解并实现一个可运行、可测试、可扩展的 Pi Agent。
+        description: 从空目录写出一个能改代码的小 Agent，每一步都和 Pi 1.12.0 的源码对照。
         audience: 适合完成当前 Agent 入门路线后，想继续理解 Harness 与 Agent Runtime 内部实现的开发者。
         outcome: 最终会得到一个从控制循环、工具协议到状态恢复都能自己解释和维护的 Pi Agent 项目。
-        planned_note: 当前专栏定稿后展开
       en:
         title: Build a Pi Agent from 0 to 1
         eyebrow: A Pi Agent implementation path
-        description: Start with the smallest runtime loop, then build a runnable, testable, and extensible Pi Agent step by step.
+        description: Write a small coding agent from an empty directory, comparing each step with the Pi 1.12.0 source.
         audience: For developers who finish the current agent path and want to understand how the harness and runtime work internally.
         outcome: The final project will be a Pi Agent whose control loop, tool protocol, and recovery model you can explain and maintain.
-        planned_note: Roadmap follows after the current series is finalized
-    stages: []
+    stages:
+      - id: loop
+        number: "01"
+        locales:
+          zh-CN:
+            title: "让循环转起来"
+            description: "先有能按脚本回话的假模型，再写循环，最后让外面看得见每一步。"
+          en:
+            title: "Make the loop turn"
+            description: "Start with a scripted model, write the loop, then make every step observable."
+        lessons:
+          - number: "01"
+            page_id: pi-faux-model-first
+            status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/build-pi-agent/pi-faux-model-first/
+            locales:
+              zh-CN:
+                title: "先写假模型"
+                description: "真模型不可重复，循环写错了也看不出来；先定下模型函数不抛错的约定。"
+              en:
+                title: "Write the Fake Model First"
+                description: "Real models are not repeatable, so start with a scripted one and a no-throw contract."
+          - number: "02"
+            page_id: pi-two-level-loop
+            status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/build-pi-agent/pi-two-level-loop/
+            locales:
+              zh-CN:
+                title: "循环为什么有两层"
+                description: "模型正在跑工具，用户又说了一句：插话和排队分别送到哪里。"
+              en:
+                title: "Why the Loop Has Two Levels"
+                description: "Where steering and follow-up messages go while tools are still running."
+          - number: "03"
+            page_id: pi-turn-events
+            status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/build-pi-agent/pi-turn-events/
+            locales:
+              zh-CN:
+                title: "一轮对话发出哪些事件"
+                description: "界面、存档和统计都靠听事件工作；听的人慢了，循环要不要等。"
+              en:
+                title: "The Events of a Turn"
+                description: "UI, storage, and usage all listen to events; decide whether the loop waits for them."
+      - id: model
+        number: "02"
+        locales:
+          zh-CN:
+            title: "接上真模型"
+            description: "处理一段段到达的回答、不同厂商的格式，以及没写完就停下的输出。"
+          en:
+            title: "Connect real models"
+            description: "Handle streamed output, provider formats, and responses that stop too early."
+        lessons:
+          - number: "04"
+            page_id: pi-streaming-partial-json
+            status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/build-pi-agent/pi-streaming-partial-json/
+            locales:
+              zh-CN:
+                title: "拼装流式消息与半截 JSON"
+                description: "工具参数只到了一半，界面怎样先显示，程序为什么不能先执行。"
+              en:
+                title: "Assembling Streams and Partial JSON"
+                description: "Show half-arrived tool arguments without ever executing them."
+          - number: "05"
+            page_id: pi-provider-adapters
+            status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/build-pi-agent/pi-provider-adapters/
+            locales:
+              zh-CN:
+                title: "抹平两家接口的差异"
+                description: "同一段对话在两种接口里长什么样，中间格式怎样选，换模型会丢什么。"
+              en:
+                title: "Smoothing Over Two Provider APIs"
+                description: "Choose one internal format for two APIs and see what a model switch loses."
+          - number: "06"
+            page_id: pi-truncated-output
+            status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/build-pi-agent/pi-truncated-output/
+            locales:
+              zh-CN:
+                title: "输出被截断时，一个工具都不执行"
+                description: "看起来完整的参数也可能少了一截；哪些错误能重试，哪些不能。"
+              en:
+                title: "When Output Is Cut Off, Run Nothing"
+                description: "Arguments that parse can still be incomplete; decide what may be retried."
+      - id: tools
+        number: "03"
+        locales:
+          zh-CN:
+            title: "管住工具执行"
+            description: "参数检查、拦截、并行、进度和取消，都集中在一个执行器里。"
+          en:
+            title: "Control tool execution"
+            description: "Put validation, hooks, parallelism, progress, and cancellation in one executor."
+        lessons:
+          - number: "07"
+            page_id: pi-tool-validation-hooks
+            status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/build-pi-agent/pi-tool-validation-hooks/
+            locales:
+              zh-CN:
+                title: "参数校验与前后钩子"
+                description: "错误怎样写模型才改得对，拦截该放在校验前还是校验后。"
+              en:
+                title: "Validation and Tool Hooks"
+                description: "Write errors a model can fix, and decide where interception belongs."
+          - number: "08"
+            page_id: pi-parallel-tool-order
+            status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/build-pi-agent/pi-parallel-tool-order/
+            locales:
+              zh-CN:
+                title: "并行执行，结果不乱序"
+                description: "谁先做完先通知界面，送给模型的结果仍按发起顺序排。"
+              en:
+                title: "Parallel Tools, Ordered Results"
+                description: "Report completion as it happens while keeping results in source order."
+          - number: "09"
+            page_id: pi-cancel-and-progress
+            status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/build-pi-agent/pi-cancel-and-progress/
+            locales:
+              zh-CN:
+                title: "取消与进度"
+                description: "按下取消以后，历史仍要完整，迟到的进度也不能再冒出来。"
+              en:
+                title: "Cancellation and Progress"
+                description: "Keep history valid after a cancel and drop progress that arrives too late."
+      - id: coding
+        number: "04"
+        locales:
+          zh-CN:
+            title: "让它能改代码"
+            description: "读文件、改文件、跑命令，三个工具各有一个容易忽略的坑。"
+          en:
+            title: "Let it change code"
+            description: "Read, edit, and run: each tool hides one easily missed trap."
+        lessons:
+          - number: "10"
+            page_id: pi-read-output-limits
+            status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/build-pi-agent/pi-read-output-limits/
+            locales:
+              zh-CN:
+                title: "读文件与输出上限"
+                description: "截断之后要告诉模型怎样接着读，文件取头，命令输出取尾。"
+              en:
+                title: "Reading Files with Output Limits"
+                description: "Tell the model how to continue, keep file heads, and keep command tails."
+          - number: "11"
+            page_id: pi-exact-edit
+            status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/build-pi-agent/pi-exact-edit/
+            locales:
+              zh-CN:
+                title: "精确编辑与同文件排队"
+                description: "找不到、找到多处、两次编辑同时到，分别怎样处理。"
+              en:
+                title: "Exact Edits and Per-File Queues"
+                description: "Handle missing matches, duplicate matches, and concurrent edits."
+          - number: "12"
+            page_id: pi-bash-process-tree
+            status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/build-pi-agent/pi-bash-process-tree/
+            locales:
+              zh-CN:
+                title: "跑命令、超时、清理子进程"
+                description: "只结束 shell 会留下它启动的程序，要清理的是整组进程。"
+              en:
+                title: "Commands, Timeouts, and Process Trees"
+                description: "Stopping only the shell leaves children behind; clean up the whole group."
+      - id: session
+        number: "05"
+        locales:
+          zh-CN:
+            title: "记住对话"
+            description: "把对话存成一棵树，能续、能退回去再走一条路，也能压缩。"
+          en:
+            title: "Remember conversations"
+            description: "Store a conversation as a tree you can resume, branch, and compact."
+        lessons:
+          - number: "13"
+            page_id: pi-session-tree
+            status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/build-pi-agent/pi-session-tree/
+            locales:
+              zh-CN:
+                title: "一个文件存一棵对话树"
+                description: "只追加不改写，写到一半断电也能读回来。"
+              en:
+                title: "A Conversation Tree in One File"
+                description: "Append only, and survive a power cut halfway through a line."
+          - number: "14"
+            page_id: pi-session-branching
+            status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/build-pi-agent/pi-session-branching/
+            locales:
+              zh-CN:
+                title: "回到过去再分叉"
+                description: "对话退回去了，文件没有；离开的那一支要不要带话过去。"
+              en:
+                title: "Going Back and Branching"
+                description: "The conversation rewinds but files do not; decide what crosses branches."
+          - number: "15"
+            page_id: pi-compaction-cut-point
+            status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/build-pi-agent/pi-compaction-cut-point/
+            locales:
+              zh-CN:
+                title: "压缩从哪里下刀"
+                description: "切在哪一条消息上，决定模型压缩后还能不能接着干活。"
+              en:
+                title: "Where Compaction Cuts"
+                description: "The cut position decides whether the model can keep working afterwards."
+      - id: extend
+        number: "06"
+        locales:
+          zh-CN:
+            title: "让它可以扩展"
+            description: "提示词、Skill 和扩展，三种加东西的方式，成本和权限各不相同。"
+          en:
+            title: "Make it extensible"
+            description: "Prompts, skills, and extensions add capability at different cost and trust."
+        lessons:
+          - number: "16"
+            page_id: pi-system-prompt-assembly
+            status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/build-pi-agent/pi-system-prompt-assembly/
+            locales:
+              zh-CN:
+                title: "系统提示词怎样拼出来"
+                description: "哪些内容放进去、按什么顺序放，陌生仓库里的说明文件能不能信。"
+              en:
+                title: "Assembling the System Prompt"
+                description: "What goes in, in what order, and whether to trust a stranger’s repo files."
+          - number: "17"
+            page_id: pi-skills-on-demand
+            status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/build-pi-agent/pi-skills-on-demand/
+            locales:
+              zh-CN:
+                title: "Skill 按需加载"
+                description: "先只放名字和描述，描述怎样写，模型才会在该用的时候打开它。"
+              en:
+                title: "Loading Skills on Demand"
+                description: "Show names and descriptions first, and write them so they trigger."
+          - number: "18"
+            page_id: pi-extension-api
+            status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/build-pi-agent/pi-extension-api/
+            locales:
+              zh-CN:
+                title: "写一个扩展接口"
+                description: "注册工具、拦截调用、改上下文；一个扩展出错时，其他的怎么办。"
+              en:
+                title: "Designing an Extension API"
+                description: "Register tools, intercept calls, and contain a failing extension."
+      - id: interface
+        number: "07"
+        locales:
+          zh-CN:
+            title: "接上界面"
+            description: "同一个内核，接终端界面，也接脚本和别的程序。"
+          en:
+            title: "Attach interfaces"
+            description: "Drive one core from a terminal, a script, or another program."
+        lessons:
+          - number: "19"
+            page_id: pi-terminal-diff-render
+            status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/build-pi-agent/pi-terminal-diff-render/
+            locales:
+              zh-CN:
+                title: "终端只重画变化的部分"
+                description: "整屏重画会闪；只改动过的行，还要算对中文和 emoji 的宽度。"
+              en:
+                title: "Redraw Only What Changed"
+                description: "Avoid flicker by rewriting changed lines and measuring wide characters."
+          - number: "20"
+            page_id: pi-typing-while-running
+            status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/build-pi-agent/pi-typing-while-running/
+            locales:
+              zh-CN:
+                title: "模型干活时，用户还能打字"
+                description: "按键怎样变成插话、排队或取消，没送出去的话怎样还回来。"
+              en:
+                title: "Typing While the Model Works"
+                description: "Turn keys into steering, queueing, or cancelling, and return unsent text."
+          - number: "21"
+            page_id: pi-one-core-many-modes
+            status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/build-pi-agent/pi-one-core-many-modes/
+            locales:
+              zh-CN:
+                title: "同一内核接命令行、JSON 和 RPC"
+                description: "标准输出里混进一行日志，另一端就读不懂；怎样守住这条通道。"
+              en:
+                title: "One Core for CLI, JSON, and RPC"
+                description: "Keep standard output clean so another program can read it."
+      - id: reliable
+        number: "08"
+        locales:
+          zh-CN:
+            title: "让它靠得住"
+            description: "崩溃后能接着跑，能把杂活交给脚本，好不好用由评测说了算。"
+          en:
+            title: "Make it dependable"
+            description: "Recover from crashes, delegate chores to scripts, and judge by evaluation."
+        lessons:
+          - number: "22"
+            page_id: pi-crash-recovery
+            status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/build-pi-agent/pi-crash-recovery/
+            locales:
+              zh-CN:
+                title: "进程中途被杀，怎样接着跑"
+                description: "区分没开始、不知道做没做完和做完了，再决定能不能重跑。"
+              en:
+                title: "Resuming After a Kill"
+                description: "Separate not started, unknown, and done before deciding to rerun."
+          - number: "23"
+            page_id: pi-code-mode
+            status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/build-pi-agent/pi-code-mode/
+            locales:
+              zh-CN:
+                title: "让模型写脚本调工具"
+                description: "中间结果不进上下文，能省多少；脚本又该关在哪里跑。"
+              en:
+                title: "Letting the Model Script Its Tools"
+                description: "Keep intermediate results out of context and run scripts in a box."
+          - number: "24"
+            page_id: pi-behavior-evals
+            status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/build-pi-agent/pi-behavior-evals/
+            locales:
+              zh-CN:
+                title: "用行为评测和真 Pi 对比"
+                description: "不看它怎么说，只看文件改对没有，再列出还差什么。"
+              en:
+                title: "Behavior Evals Against the Real Pi"
+                description: "Judge by the resulting files, then list what is still missing."
+    resources:
+      - title: Pi 1.12.0
+        url: https://github.com/earendil-works/pi/tree/v1.12.0
+        kind: framework
 
   - id: promptweave
     path: /learn/promptweave/
@@ -546,10 +1063,55 @@ series:
               en:
                 title: Why Releases and Rollbacks Use Full Snapshots
                 description: Derive immutable versions, environment pointers, approval hashes, and full rollback from an A/B winner promotion.
-    resources:
-      - title: PromptWeave README
-        url: https://github.com/HaloXie/promptweave
-        kind: project
-      - title: PromptWeave Architecture Contract
-        url: https://github.com/HaloXie/promptweave/blob/main/docs/ARCHITECTURE.md
-        kind: architecture
+      - id: authoring
+        number: "04"
+        locales:
+          zh-CN:
+            title: 把设计做出来
+            description: 从模板诊断、多人编辑到不可变候选，看前面的设计落成代码时遇到了什么。
+          en:
+            title: Build the design
+            description: Follow template diagnostics, concurrent editing, and immutable candidates from design into code.
+        lessons:
+          - number: "05"
+            page_id: promptweave-template-diagnostics
+            status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/promptweave/promptweave-template-diagnostics/
+            locales:
+              zh-CN:
+                title: "模板里的花括号：变量写错了，要在保存时知道"
+                description: "Prompt 里既有变量又有 LaTeX，单花括号分不清。从选语法、逐字解析到字段级诊断，让拼写错误到不了模型面前"
+              en:
+                title: "Template Diagnostics: Catch the Error While Writing"
+                description: "Define how variables, snippets, and escapes are checked, and point each problem at the exact field."
+          - number: "06"
+            page_id: promptweave-concurrent-edits
+            status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/promptweave/promptweave-concurrent-edits/
+            locales:
+              zh-CN:
+                title: "两个人同时改一份 Prompt：发现冲突只要一个数字，难的是后面"
+                description: "用版本号挡住静默覆盖，再处理三个真实出过的问题：读到旧缓存、载入对方内容时留下残余、生成的版本不是自己看到的那一份"
+              en:
+                title: "Two People Editing One Prompt"
+                description: "Use an optimistic lock and a readable conflict flow so a later save never silently overwrites an earlier one."
+          - number: "07"
+            page_id: promptweave-draft-to-candidate
+            status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/promptweave/promptweave-draft-to-candidate/
+            locales:
+              zh-CN:
+                title: "从草稿到候选版本：内容一样，指纹就必须一样"
+                description: "把草稿和它依赖的一切固定成一份快照，用规范化 JSON 算出内容指纹；再看数据库重排了键的顺序，怎样让草稿永远显示“未保存”"
+              en:
+                title: "From an Editable Draft to an Immutable Candidate"
+                description: "Freeze resolved content with canonical JSON and a digest, then compare candidates by category."

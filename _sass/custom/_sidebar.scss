@@ -1,0 +1,370 @@
+/* 侧栏
+ *
+ * 首屏先画 Jekyll 输出的 #sidebar，antd 接管后换成 #site-sidebar，脚本加载失败时停在前者。
+ * 两者共用下面的尺寸，切换时不能有位移。
+ * 菜单图标、组织图标、底部第一个按钮的中心都在距左 32px 处，收起后（宽 64px）正好居中。
+ * 展开时头像独占一行，站名和标语在它下面，左边和菜单图标对齐；收起时头像缩回 36px。 */
+:is(#sidebar, #site-sidebar) {
+  background: var(--surface-soft);
+  border-inline-end: 1px solid var(--border);
+
+  .profile-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    align-items: flex-start;
+    width: 100%;
+    margin: 0;
+    padding: 20px 16px 12px 22px;
+  }
+
+  #avatar {
+    width: 80px;
+    height: 80px;
+    box-shadow: none;
+    line-height: 0;
+  }
+
+  #avatar :is(img, .ant-avatar) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .site-title {
+    width: auto;
+    margin: 10px 0 0;
+    color: var(--ink-strong);
+    font-family: var(--font-ui);
+    font-size: 1.25rem;
+    font-weight: 650;
+    letter-spacing: normal;
+    line-height: 26px;
+  }
+
+  .site-subtitle {
+    width: auto;
+    height: auto;
+    margin: 0;
+    color: var(--ink-muted);
+    font-family: var(--font-ui);
+    font-size: 0.875rem;
+    line-height: 20px;
+    white-space: nowrap;
+    word-spacing: normal;
+  }
+
+  /* 图标按钮统一 32px；次要操作，颜色比菜单轻一级 */
+  .sidebar-bottom > a:nth-child(n),
+  .sidebar-bottom #mode-toggle {
+    display: inline-grid;
+    width: 32px;
+    min-width: 0;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: none;
+    box-shadow: none;
+    color: var(--ink-muted);
+    font-size: 1rem;
+    line-height: 1;
+    place-items: center;
+  }
+
+  /* 收起 / 展开：骑在右边线正中的圆形把手，两种状态高度不变 */
+  .sidebar-toggle {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    right: -15px;
+    display: grid;
+    width: 30px;
+    min-width: 0;
+    height: 30px;
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.75rem;
+    line-height: 1;
+    place-items: center;
+    transform: translateY(-50%);
+  }
+
+  .sidebar-toggle:hover {
+    border-color: var(--accent);
+    background: var(--surface-accent);
+    color: var(--accent-hover);
+  }
+
+  .sidebar-bottom > a:hover,
+  .sidebar-bottom #mode-toggle:hover {
+    background: var(--sidebar-hover-bg);
+    color: var(--ink-strong);
+  }
+
+  .sidebar-nav {
+    flex: 1 1 0;
+    width: 100%;
+    min-height: 0;
+    padding-bottom: 12px;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+
+  .sidebar-orgs {
+    flex-shrink: 0;
+    width: 100%;
+    padding-bottom: 4px;
+  }
+
+  .sidebar-bottom {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0;
+    padding: 8px 16px;
+    border-top: 1px solid var(--border);
+  }
+}
+
+#site-sidebar > .ant-layout-sider-children {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 组名：静态侧栏从 aria-label 取，antd 用自己的标题节点，尺寸一致 */
+#sidebar .sidebar-nav > ul[aria-label]::before,
+:is(#site-sidebar, .ant-drawer-body) .ant-menu-item-group-title {
+  height: 24px;
+  margin-top: 14px;
+  padding: 0 22px;
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+/* 重复 id 是为了压过主题的 #sidebar ul li.nav-item a.nav-link i，否则脚本接管时文字会左移 8px */
+#sidebar#sidebar :is(.sidebar-nav, .sidebar-orgs) {
+  > ul {
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+
+  &.sidebar-nav > ul[aria-label]::before {
+    display: block;
+    content: attr(aria-label);
+  }
+
+  > ul > li,
+  > ul > li.nav-item:nth-child(n) {
+    width: auto;
+    margin: 2px 8px;
+    padding: 0;
+    opacity: 1;
+  }
+
+  a.nav-link {
+    display: flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: var(--radius-md);
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  a.nav-link:hover {
+    background: var(--sidebar-hover-bg);
+  }
+
+  .active a.nav-link {
+    background: var(--surface-accent);
+    color: var(--accent-hover);
+    font-weight: 600;
+  }
+
+  a.nav-link i {
+    flex: none;
+    width: 20px;
+    margin-inline-end: 16px;
+    font-size: 1rem;
+    opacity: 1;
+  }
+
+  .nav-link img + span {
+    margin-inline-start: 16px;
+  }
+
+  a.nav-link span {
+    font-size: 1rem;
+    letter-spacing: normal;
+  }
+}
+
+:is(#site-sidebar, .ant-drawer-body) {
+  .ant-menu-item-selected {
+    font-weight: 600;
+  }
+
+  .ant-menu-item-icon {
+    width: 20px;
+  }
+}
+
+:is(#sidebar, #site-sidebar, .ant-drawer-body) {
+  /* 24px 的组织图标占 20px 的图标列，左右各让出 2px，文字仍和菜单对齐 */
+  .sidebar-orgs img {
+    flex: none;
+    width: 24px;
+    min-width: 24px;
+    height: 24px;
+    margin-inline: -2px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .nav-tag {
+    margin-inline-start: 8px;
+    padding: 1px 6px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    color: var(--ink-muted);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 16px;
+    vertical-align: 1px;
+  }
+}
+
+/* 收起：只留图标列，组名的位置换成一道短线，图标左右不动 */
+:root[data-sidebar='collapsed'] #sidebar,
+#site-sidebar.ant-layout-sider-collapsed {
+  .profile-wrapper {
+    align-items: center;
+    padding: 16px 0 12px;
+  }
+
+  #avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .sidebar-bottom {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .sidebar-nav > ul.nav[aria-label]::before,
+  .ant-menu-item-group-title {
+    height: 1px;
+    margin: 10px 20px;
+    padding: 0;
+    overflow: hidden;
+    background: var(--border-strong);
+    color: transparent;
+  }
+
+  .ant-menu-item {
+    padding-inline: 14px !important;
+  }
+}
+
+/* 矮窗口：缩小头像、收紧组间距，让最后几个菜单项不用滚动也看得到 */
+@media (max-height: 806px) {
+  :root:not([data-sidebar='collapsed']) :is(#sidebar, #site-sidebar:not(.ant-layout-sider-collapsed)) {
+    .profile-wrapper {
+      padding-block: 14px 6px;
+    }
+
+    #avatar {
+      width: 56px;
+      height: 56px;
+    }
+
+    .sidebar-nav > ul.nav[aria-label]::before,
+    .ant-menu-item-group-title {
+      margin-top: 6px;
+    }
+  }
+}
+
+@media (min-width: 850px) {
+  :root[data-sidebar='collapsed'] {
+    --sidebar-static-width: 64px;
+  }
+
+  #sidebar {
+    width: var(--sidebar-static-width, var(--desktop-sidebar-width));
+    overflow: visible;
+    transform: none;
+    transition: none;
+    visibility: visible;
+  }
+
+  #main-wrapper {
+    margin-left: var(--sidebar-static-width, var(--desktop-sidebar-width));
+  }
+
+  #sidebar-trigger {
+    display: none;
+  }
+
+  :root[data-sidebar='collapsed'] #sidebar {
+    .site-title,
+    .site-subtitle {
+      display: none;
+    }
+
+    .sidebar-toggle i {
+      transform: scaleX(-1);
+    }
+
+    a.nav-link :is(span, .nav-tag) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+}
+
+@media (max-width: 849.98px) {
+  #sidebar .sidebar-toggle {
+    display: none;
+  }
+}
+
+/* Let Sider's own width reserve space next to the static Jekyll content. */
+@media (min-width: 850px) {
+  body:has(#site-sidebar) {
+    display: flex;
+  }
+
+  #site-sidebar {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    height: 100dvh;
+  }
+
+  #sidebar-react-root:has(#site-sidebar) + #main-wrapper {
+    margin-left: 0;
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 849.98px) {
+  #site-sidebar { display: none; }
+}

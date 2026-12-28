@@ -12,6 +12,7 @@ categories: [Blockchain]
 tags: [blockchain, programming-language, javascript, solidity, golang, rust]
 image:
   path: /assets/img/language-choose/Programming-languages-in-blockchain-industry.webp
+  alt: "Icons of eight languages used in the blockchain industry: Javascript, C#, C++, Python, Go, Solidity, Java and Rust"
 toc: true
 ---
 

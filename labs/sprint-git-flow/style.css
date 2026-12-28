@@ -1,8 +1,8 @@
 * { box-sizing: border-box; }
 body { margin: 0; color: var(--ink); background: var(--canvas); font-family: var(--font-ui); line-height: 1.6; }
-main { max-width: 68rem; margin: auto; padding: var(--space-5); }
-header { margin-bottom: var(--space-6); }
-h1 { font-size: var(--text-h1); }
+main { max-width: 68rem; margin: auto; padding: var(--space-4) var(--space-5); }
+header { margin-bottom: var(--space-4); }
+h1 { margin: var(--space-4) 0 0; font-size: var(--text-h1); }
 h2 { font-size: var(--text-h2); margin: var(--space-4) 0 var(--space-2); }
 h3 { margin: 0 0 var(--space-2); font-size: var(--text-h4); }
 p { margin: var(--space-2) 0; }
@@ -12,13 +12,13 @@ button:not(.ant-btn):hover { border-color: var(--accent); }
 button:not(.ant-btn)[aria-pressed="true"] { color: var(--accent-contrast); background: var(--accent); }
 button:not(.ant-btn):disabled { opacity: .45; cursor: default; }
 :focus-visible { outline: var(--focus-width) solid var(--accent); outline-offset: var(--focus-offset); }
-.flow { border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-5); }
+.flow { border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-4); }
 .eyebrow, .hint, footer { color: var(--ink-muted); font-size: .85rem; }
 #scenarios, .controls { display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center; }
 #scenarios { margin-top: var(--space-3); }
 .controls { margin: var(--space-4) 0; }
 #progress { margin-left: auto; font-variant-numeric: tabular-nums; }
-.narration { padding: var(--space-4); border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--canvas)); min-height: 8rem; }
+.narration { padding: var(--space-3) var(--space-4); border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--canvas)); min-height: 8rem; }
 .action { font-family: var(--font-mono); font-size: .9rem; padding: var(--space-3) 0; overflow-wrap: anywhere; }
 .board { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
 .board > section { min-width: 0; }

@@ -1,9 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
   <title id="title">Halo Xie site mark</title>
-  <desc id="desc">A geometric H and X mark for the Halo Xie technical blog.</desc>
-  <rect width="512" height="512" rx="112" fill="#111827"/>
-  <path fill="#F8FAFC" d="M128 132h64v248h-64zM320 132h64v248h-64zM176 224h160v64H176z"/>
-  <path fill="#2DD4BF" d="m228 132 52 0-52 248h-52z"/>
-  <path fill="#F59E0B" d="m284 132h52l-52 248h-52z" opacity=".95"/>
-  <circle cx="256" cy="256" r="13" fill="#F8FAFC"/>
+  <desc id="desc">An otter wearing dark round glasses and a green roll-neck sweater.</desc>
+  <clipPath id="tile"><rect width="512" height="512" rx="112"/></clipPath>
+  <clipPath id="head"><path d="M84 420C76 356 44 300 44 214 44 100 140 26 266 26c118 0 178 72 198 190 12 78-14 126-42 160v110H86z"/></clipPath>
+  <g clip-path="url(#tile)">
+    <rect width="512" height="512" fill="#AFC08F"/>
+    <g transform="translate(33 41) scale(.92)">
+    <ellipse cx="66" cy="140" rx="46" ry="54" fill="#6B3F27"/>
+    <ellipse cx="410" cy="82" rx="40" ry="46" fill="#6B3F27"/>
+    <ellipse cx="54" cy="142" rx="20" ry="30" fill="#2A1812"/>
+    <ellipse cx="412" cy="90" rx="19" ry="25" fill="#2A1812"/>
+    <g clip-path="url(#head)">
+      <path fill="#8A5436" d="M0 0h512v512H0z"/>
+      <path fill="#F0D6B0" d="M96 282c30-34 84-42 138-16 26-20 60-34 98-34 46-2 88-14 140-22v260H172C150 400 108 344 96 282z"/>
+      <path fill="#B59479" d="M170 384c86 14 170 2 232-50l20 60-112 70z"/>
+    </g>
+    <path fill="#1F4630" d="M66 408c100 34 256 40 366-10l40 134H32z"/>
+    <path fill="#9A6136" d="M-60 530V500L60 430l60 100zM580 530v-34L454 426l-44 104z"/>
+    <path fill="#2A1812" d="M282 238c6-18 34-26 58-26s46 6 48 22c0 24-26 40-48 48-24-4-56-20-58-44z"/>
+    <g fill="none" stroke="#2A1812" stroke-linecap="round">
+      <g stroke-width="15" fill="#BD8A60">
+        <ellipse cx="196" cy="196" rx="66" ry="50" transform="rotate(-10 196 196)"/>
+        <ellipse cx="386" cy="160" rx="54" ry="44" transform="rotate(-10 386 160)"/>
+        <path fill="none" d="M261 180q34-22 72-10M130 208l-62 14"/>
+      </g>
+      <path stroke-width="12" d="M226 330q66 14 114-26 48 6 82-32"/>
+    </g>
+    <g fill="#2A1812">
+      <path d="M164 192q32-16 66 4c-6 18-18 26-34 26s-28-10-32-30z"/>
+      <path d="M358 158q26-16 54-4c-4 18-14 26-28 26s-24-8-26-22z"/>
+    </g>
+    </g>
+  </g>
 </svg>

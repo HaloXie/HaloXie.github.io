@@ -6,12 +6,14 @@ const source = await readFile(new URL('../blog-base-style-demo.html', import.met
 const start = source.indexOf('          <section id="components">');
 const end = source.indexOf('          <section id="extraction">', start);
 assert.ok(start > 0 && end > start, 'Canonical section boundaries changed');
-const cdn = [
-  'https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js',
-  'https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js',
-  'https://cdn.jsdelivr.net/npm/dayjs@1.11.13/dayjs.min.js',
-  'https://cdn.jsdelivr.net/npm/antd@6.5.0/dist/antd.min.js'
-];
+const runtime = await readFile(new URL('../../../_includes/antd-runtime.html', import.meta.url), 'utf8');
+// _sidebar.scss only uses syntax that is also valid native CSS, so the demo can inline it as is.
+const sidebarStyle = await readFile(new URL('../../../_sass/custom/_sidebar.scss', import.meta.url), 'utf8');
+const { dependencies } = JSON.parse(await readFile(new URL('./package.json', import.meta.url), 'utf8'));
+const cdn = [...runtime.matchAll(/src="(https:\/\/cdn\.jsdelivr\.net\/npm\/[^"]+)"/g)].map(match => match[1]);
+assert.deepEqual(cdn.map(url => url.split('/')[4]),
+  ['react','react-dom','dayjs','antd'].map(name => `${name}@${dependencies[name]}`),
+  'Demo dependencies must match the site runtime and load order');
 // Official browser distributions expose globals; bundle only our demo code.
 const result = await build({ entryPoints: [new URL('./app.tsx', import.meta.url).pathname], bundle: true, write: false, minify: true, format: 'iife', jsx: 'transform', plugins: [{
   name: 'cdn-globals', setup(builder) {
@@ -21,7 +23,9 @@ const result = await build({ entryPoints: [new URL('./app.tsx', import.meta.url)
 }], legalComments: 'inline' });
 let html = source.slice(0, start) + '<div id="antd-demo"></div>\n' + source.slice(end);
 html = html.replace(/<script>[\s\S]*?<\/script>/g, '')
-  .replace('<title>Halo\'s Blog · 组件与阅读实验室</title>', '<title>Halo’s Blog · React + Ant Design 对比</title>')
+  .replace(/<title>.*?<\/title>/, '<title>Halo’s Blog · Ant Design 组件验收</title>')
+  .replace('</head>', () => `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7/css/all.min.css"><style>\n${sidebarStyle}</style></head>`)
+  .replace('blog-antd-demo.html#navigation-specimen', '#navigation-specimen')
   .replace('blog / component-lab', 'React 18 · Ant Design 6 · CDN 版')
   .replace('</body>', () => `${cdn.map(url => `<script src="${url}" crossorigin="anonymous"></script>`).join('\n')}<script>
 if (!window.React || !window.ReactDOM || !window.dayjs || !window.antd) {

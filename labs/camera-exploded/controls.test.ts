@@ -18,7 +18,10 @@ for (const react of [true, false]) {
     setAttribute() {}, hasAttribute: () => true, getAttribute: () => 'false', click: () => { clicks += 1; },
   };
   const scope = {
-    document: { body: {}, querySelectorAll: () => mounts ? [original, visible] : [original] },
+    document: { body: {}, querySelectorAll: (selector: string) => {
+      assert.ok(selector.includes(':not(.ph-card)'), 'Photo thumbnails must keep their canvas and click handler');
+      return mounts ? [original, visible] : [original];
+    } },
     MutationObserver: class { constructor(fn: () => void) { observers.push(fn); } observe() {} },
     mountButton: (_: unknown, callback: () => void) => { mounts++; handler = callback; return { update: (value: any) => { props = value; } }; },
   };

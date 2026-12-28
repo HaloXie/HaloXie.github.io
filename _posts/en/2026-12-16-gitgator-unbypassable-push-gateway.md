@@ -2,6 +2,7 @@
 title: "GitHub Charges $19 per Committer a Month to Block Custom Keywords, So I Built a Gate on My Mac"
 description: "Personal accounts cannot buy GitHub's custom keyword blocking, and local hooks can be skipped. gitGator keeps the GitHub write token in a separate macOS system user and checks secret formats and custom keywords before forwarding each push."
 date: 2026-12-16 12:00:00 +0800
+pin: true
 lang: en
 page_id: gitgator-unbypassable-push-gateway
 permalink: /posts/general/gitgator-unbypassable-push-gateway/
@@ -61,7 +62,7 @@ With the check moved into the gateway, what can the everyday account still do?
 
 | Rule | Public repo | Private repo |
 | --- | --- | --- |
-| Secret formats: private keys, AWS, GitHub, GitLab, OpenAI, Anthropic, Slack, Google | Block | Block |
+| Secret formats: private keys, plus several hundred others, including AWS, Google, Azure, GitHub, GitLab, OpenAI, Anthropic, Slack, Stripe, and npm | Block | Block |
 | Your keyword list | Block | List not checked |
 | Identity on new commits (author and committer) | Verify | Verify |
 
@@ -105,7 +106,7 @@ The gateway cannot update its own branches first and forward afterwards. [Git do
 
 ## What it costs to install
 
-- **It is slower.** Before every push, the gateway refreshes its cache from GitHub, then checks and forwards the push. On December 16 I pushed 4 times with 0.2.1 (its rules are the same as 0.2.3), each with 1 to 2 commits, and the gateway log recorded 6 to 10 seconds for checking and forwarding. That excludes the cache refresh before the push and is not the duration of the whole `git push`.
+- **It is slower.** Before every push, the gateway refreshes its cache from GitHub, then checks and forwards the push. On December 16 I pushed 4 times with 0.2.1 (later versions added several hundred secret rules, and I have not measured again), each with 1 to 2 commits, and the gateway log recorded 6 to 10 seconds for checking and forwarding. That excludes the cache refresh before the push and is not the duration of the whole `git push`.
 - **If the gateway breaks, you cannot push to the GitHub repositories under `owners`.** Use `gitgator doctor` to self-check; `--fix` asks before fixing each item. To investigate a specific push, use `gitgator log` to see the routing and gateway records. Before uninstalling, run `gitgator uninstall --dry-run` to see which settings it will touch. A real uninstall prompts you to delete the gateway write token on the web and continues only after confirming the token no longer works; uninstalling does not restore the write authorizations you revoked earlier.
 - **Your account no longer has a `gh` login with write access.** Creating repositories, changing settings and merging pull requests move to the web. `fetch`, `pull` and `clone` still go straight to GitHub: the credential helper takes a read-only Contents token from Keychain per owner, and `gh-read` uses the same token to read the GitHub API. The read-only token cannot push code, but it can read the private repositories it was granted; it is not a sandbox that keeps private code from being read.
 
@@ -125,16 +126,16 @@ The gateway write token is a [classic PAT](https://docs.github.com/en/authentica
 
 ### Install and verify
 
-The example below installs `0.2.3` from npm; you can check [the GitHub release for the same version](https://github.com/cognirail/gitgator/releases/tag/v0.2.3) first. The latest version, manual and changelog are collected on the [gitGator project page](/projects/gitgator/). Run it in your own terminal as your everyday account, and do not prefix the commands with `sudo`; the CLI will prompt when it needs administrator confirmation.
+The example below installs `0.4.1` from npm; you can check [the GitHub release for the same version](https://github.com/cognirail/gitgator/releases/tag/v0.4.1) first. The latest version, manual and changelog are collected on the [gitGator project page](/projects/gitgator/). Run it in your own terminal as your everyday account, and do not prefix the commands with `sudo`; the CLI will prompt when it needs administrator confirmation.
 
 ```sh
-pnpm add -g gitgator@0.2.3
+pnpm add -g gitgator@0.4.1
 gitgator install
 ```
 
 The installer creates the private test repository (the canary) and verifies that the gateway can write to it and also blocks a sample test secret. It then issues a read-only token for each owner and walks you through revoking **this machine's** write authorizations on the web, keeping credentials that other devices or CI still use. Only after confirming that direct writes over SSH, HTTPS and the API are refused, and that the gateway can still write, does it turn on the global push rewrite and run a real push through a freshly cloned test repository.
 
-If it is interrupted, run `gitgator install` again to resume. For step-by-step installation, revoking access and uninstalling, see [the manual for that version](https://github.com/cognirail/gitgator/blob/v0.2.3/docs/manual.en.md).
+If it is interrupted, run `gitgator install` again to resume. For step-by-step installation, revoking access and uninstalling, see [the manual for that version](https://github.com/cognirail/gitgator/blob/v0.4.1/docs/manual.en.md).
 
 The installer prints "Step N" as it goes. Wait until it reports "Step 7 done: the global push rewrite is on" before letting an agent work in your repositories. The global rewrite alone is not enough: if old write credentials have not been revoked, the gateway is not the only way out.
 

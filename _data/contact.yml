@@ -1,6 +1,7 @@
 #  The contact options.
 
 - type: github
+  label: { zh-CN: GitHub, en: GitHub }
   icon: "fab fa-github"
   url: "https://github.com/HaloXie"
 
@@ -8,16 +9,19 @@
   icon: "fa-brands fa-x-twitter"
 
 - type: message
+  label: { zh-CN: 留言, en: Message }
   icon: "fas fa-envelope"
   url: "/message/"
   localized: true
   noblank: true
 
 - type: rss
+  label: { zh-CN: RSS 订阅, en: RSS feed }
   icon: "fas fa-rss"
   noblank: true
 
 - type: about
+  label: { zh-CN: 关于, en: About }
   icon: "fas fa-info-circle"
   url: "/about/"
   localized: true

@@ -67,6 +67,30 @@ _配图：gpt-image-2。两图连续阅读，沿气泡顺序跟随讨论。_
 
 请求缺少规则所需字段时，按已发布规则定义的缺失字段策略处理，并记录原因；需要分桶却没有 `assignmentKey` 时，不能临时随机分配。默认 target 必须存在，具体缺失字段策略属于路由契约的一部分。这个限制牺牲了一点灵活性，却保住了可解释性。
 
+### 分桶看起来只是取余数，有两处容易错
+
+“稳定分桶”的意思是：同一个用户，每次来都进同一组。做法是把用户标识算成一个固定的数，再除以 100 取余，余数小于 50 进 A 组。随机数做不到这一点，同一个人这次在 A、下次在 B，看到的回答忽好忽坏，结果也没法归到任何一组。
+
+第一处容易错的是**同时跑两个实验**。一个试新 Prompt，一个试新模型，各占一半用户。我用 10 万个虚构用户算了一下，进了第一个实验的人，有多少也进了第二个：
+
+| 拿什么算余数 | 同时进第二个实验的比例 |
+| --- | ---: |
+| 只用用户标识 | **100%** |
+| 实验名 + 用户标识 | 49.8% |
+
+只用用户标识时，同一个人的余数永远不变，两个实验选中的是**同一批人**。效果变好了，分不清是 Prompt 的功劳还是模型的功劳。加上实验名，两次分组就互不相干。Google 在 2010 年的一篇论文里写过同样的办法：每一层实验算余数时，把这一层的编号也放进去。
+
+第二处是**扩大流量**。先给 10% 的用户，没问题再扩到 20%：
+
+| 扩量方式 | 原来那 10% 的人还在组里 |
+| --- | ---: |
+| 余数门槛从 10 提到 20 | 100% |
+| 重新随机抽 20% | 20.2% |
+
+重新抽签，八成的老用户会突然退回旧方案。所以规则里要保存的是“门槛是多少”，不是“抽中了谁”；调用方提交的 `assignmentKey` 也必须长期不变，用会话编号代替用户标识，就等于每次都重新抽签。
+
+这也解释了为什么缺少 `assignmentKey` 时不能临时随机：随机一次，这条记录就永远说不清该算在哪一组。
+
 ## ModelConfig 为什么要和 Prompt 分开
 
 Prompt 描述“告诉模型什么”，ModelConfig 描述“通过哪个服务和模型发送”。两者分开有两个直接收益：
@@ -90,4 +114,7 @@ Provider 决定底层协议，ModelConfig 再记录模型、通道和上游映�
 
 下一篇会继续处理这条链的失败路径：**主调用失败后，怎样确保备用调用仍然是已经验证过的方案？**
 
-上一篇：[Prompt 不只是文本：先划清配置系统的边界](/learn/promptweave/promptweave-prompt-lifecycle/) · 下一篇：[主调用失败后，怎样进入一条可信的备用路径](/learn/promptweave/promptweave-fallback-observability/)
+## 参考资料
+
+- Tang et al., [Overlapping Experiment Infrastructure: More, Better, Faster Experimentation](https://research.google.com/pubs/archive/36500.pdf)（Google，2010）：分层实验与带层编号的分桶。
+- 分桶数据的计算脚本：[examples/promptweave/simulate.mjs](https://github.com/HaloXie/HaloXie.github.io/blob/master/examples/promptweave/simulate.mjs)，用 `node simulate.mjs` 运行。

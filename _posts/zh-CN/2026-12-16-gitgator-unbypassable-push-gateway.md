@@ -2,6 +2,7 @@
 title: "GitHub 拦自定义关键字要每人每月 19 美元，我在本机造了一道门"
 description: "个人账号买不到 GitHub 的自定义关键字拦截，本地 hook 又能被跳过。gitGator 用独立的 macOS 系统用户保管 GitHub 写令牌，在转推前检查密钥格式和自定义关键字。"
 date: 2026-12-16 12:00:00 +0800
+pin: true
 lang: zh-CN
 page_id: gitgator-unbypassable-push-gateway
 permalink: /posts/general/gitgator-unbypassable-push-gateway/
@@ -61,7 +62,7 @@ _流程图：用 SVG 代码绘制。_
 
 | 规则 | 公开仓 | 私有仓 |
 | --- | --- | --- |
-| 密钥格式：私钥、AWS、GitHub、GitLab、OpenAI、Anthropic、Slack、Google | 拦 | 拦 |
+| 密钥格式：私钥，以及 AWS、Google、Azure、GitHub、GitLab、OpenAI、Anthropic、Slack、Stripe、npm 等几百种 | 拦 | 拦 |
 | 你的关键字表 | 拦 | 不检查这张表 |
 | 新提交的身份（author 与 committer） | 校验 | 校验 |
 
@@ -105,7 +106,7 @@ _流程图：用 SVG 代码绘制。_
 
 ## 五、装上它要付出什么
 
-- **慢。** 网关每次推送前都要从 GitHub 刷新缓存，再检查并转推。12 月 16 日我用 0.2.1 推了 4 次（它的检查规则与 0.2.3 相同），每次 1 到 2 个提交，网关日志记下的检查与转推耗时是 6 到 10 秒；这不含推送前的缓存刷新，也不是整条 `git push` 的耗时。
+- **慢。** 网关每次推送前都要从 GitHub 刷新缓存，再检查并转推。12 月 16 日我用 0.2.1 推了 4 次（之后的版本加了几百条密钥规则，没有重测），每次 1 到 2 个提交，网关日志记下的检查与转推耗时是 6 到 10 秒；这不含推送前的缓存刷新，也不是整条 `git push` 的耗时。
 - **网关坏了，`owners` 里的 GitHub 仓就推不出去。** 用 `gitgator doctor` 自检，`--fix` 会逐项问过再修；排查某次推送时用 `gitgator log` 看分流和网关记录。卸载前先用 `gitgator uninstall --dry-run` 看会动哪些配置。正式卸载时，它会提示你到网页删掉网关写令牌，确认令牌失效后才继续；卸载不会恢复你原来撤掉的写授权。
 - **你的账号不再保留带写权限的 `gh` 登录。** 建仓、改设置、合并 PR 要改走网页。`fetch`、`pull`、`clone` 仍直连 GitHub：凭据助手按 owner 从 Keychain 取 Contents 只读令牌；`gh-read` 读 GitHub API 也用这个令牌。只读令牌不能推代码，但能读授权给它的私有仓；这不是保护私有代码不被读取的沙箱。
 
@@ -125,16 +126,16 @@ _流程图：用 SVG 代码绘制。_
 
 ### 安装与验收
 
-下面以安装 npm 上的 `0.2.3` 为例，安装前可先看[同版本的 GitHub 发布页](https://github.com/cognirail/gitgator/releases/tag/v0.2.3)。最新版本、手册和更新记录集中在 [gitGator 产品页](/projects/gitgator/)。在自己的终端、用日常账号运行，不要在命令前加 `sudo`；需要管理员确认时，CLI 会提示。
+下面以安装 npm 上的 `0.4.1` 为例，安装前可先看[同版本的 GitHub 发布页](https://github.com/cognirail/gitgator/releases/tag/v0.4.1)。最新版本、手册和更新记录集中在 [gitGator 产品页](/projects/gitgator/)。在自己的终端、用日常账号运行，不要在命令前加 `sudo`；需要管理员确认时，CLI 会提示。
 
 ```sh
-pnpm add -g gitgator@0.2.3
+pnpm add -g gitgator@0.4.1
 gitgator install
 ```
 
 安装会新建私有测试仓（canary），验证网关能写，也能拦下测试用的密钥样例。接着签发各 owner 的只读令牌，按提示在网页撤掉**本机**的写授权，保留其他设备或 CI 在用的凭据。确认 SSH、HTTPS、API 直写被拒，且网关仍能写，才开启全局推送改写，再用新克隆的测试仓实推验收。
 
-中断后重跑 `gitgator install` 即可续上。分步安装、撤权和卸载见[对应版本的操作手册](https://github.com/cognirail/gitgator/blob/v0.2.3/docs/manual.md)。
+中断后重跑 `gitgator install` 即可续上。分步安装、撤权和卸载见[对应版本的操作手册](https://github.com/cognirail/gitgator/blob/v0.4.1/docs/manual.md)。
 
 安装过程会逐步打印「第 N 步」，等它报出「第 7 步完成：全局推送改写已开」，再把仓交给 agent。光有全局改写还不够：旧写凭据如果没撤，网关就不是必经之路。
 

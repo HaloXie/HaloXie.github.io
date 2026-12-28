@@ -20,6 +20,7 @@
   or page.layout == 'archives'
   or page.layout == 'category'
   or page.layout == 'tag'
+  or page.content contains '<time'
 %}
   {% assign locale = include.lang | split: '-' | first %}
 

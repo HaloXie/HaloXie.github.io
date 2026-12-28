@@ -1,0 +1,210 @@
+[
+  {
+    "good": true,
+    "author": "gpt-5.4-mini",
+    "goal": "三台机器共享一块网络盘，能不能用 SQLite 的 WAL 模式？",
+    "claim": "三台机器共享同一块网络盘时，SQLite 的 WAL 模式不适合使用。",
+    "quotes": [
+      {
+        "section": "WAL: Overview",
+        "text": "All processes using a database must be on the same host computer; WAL does not work over a network filesystem."
+      },
+      {
+        "section": "WAL: Concurrency",
+        "text": "the use of shared memory means that all readers must exist on the same machine. This is why the write-ahead log implementation will not work on a network filesystem."
+      }
+    ]
+  },
+  {
+    "good": true,
+    "author": "gpt-5.4-mini",
+    "goal": "三台机器共享一块网络盘，能不能用 SQLite 的 WAL 模式？",
+    "claim": "SQLite 不建议在多台电脑通过网络同时直接访问同一个数据库。",
+    "quotes": [
+      {
+        "section": "When a client/server RDBMS may work better",
+        "text": "A good rule of thumb is to avoid using SQLite in situations where the same database will be accessed directly (without an intervening application server) and simultaneously from many computers over a network."
+      }
+    ]
+  },
+  {
+    "good": true,
+    "author": "gpt-5.4-mini",
+    "goal": "三台机器共享一块网络盘，能不能用 SQLite 的 WAL 模式？",
+    "claim": "SQLite 的 WAL 模式不支持三台机器通过共享网络盘同时访问同一个数据库文件。",
+    "quotes": [
+      {
+        "section": "WAL: Overview",
+        "text": "All processes using a database must be on the same host computer; WAL does not work over a network filesystem."
+      },
+      {
+        "section": "WAL: Concurrency",
+        "text": "the use of shared memory means that all readers must exist on the same machine. This is why the write-ahead log implementation will not work on a network filesystem."
+      }
+    ]
+  },
+  {
+    "good": true,
+    "author": "gpt-5.4-mini",
+    "goal": "三台机器共享一块网络盘，能不能用 SQLite 的 WAL 模式？",
+    "claim": "SQLite 的 WAL 模式依赖共享内存，因此所有读者必须在同一台机器上。",
+    "quotes": [
+      {
+        "section": "WAL: Concurrency",
+        "text": "the use of shared memory means that all readers must exist on the same machine. This is why the write-ahead log implementation will not work on a network filesystem."
+      }
+    ]
+  },
+  {
+    "good": true,
+    "author": "gpt-5.4-mini",
+    "goal": "WAL 模式下，有人在写的时候其他人能读吗？",
+    "claim": "单个读事务只看到数据库在某一时刻的内容。",
+    "quotes": [
+      {
+        "section": "WAL: Concurrency",
+        "text": "single read transaction only sees the database content as it existed at a single point in time."
+      }
+    ]
+  },
+  {
+    "good": true,
+    "author": "gpt-5.4-mini",
+    "goal": "三台机器共享一块网络盘，能不能用 SQLite 的 WAL 模式？",
+    "claim": "多个进程同时访问时，应避免把 SQLite 数据库文件放在 NFS 上。",
+    "quotes": [
+      {
+        "section": "FAQ: Can multiple processes access the same database?",
+        "text": "You should avoid putting SQLite database files on NFS if multiple processes might try to access the file at the same time."
+      }
+    ]
+  },
+  {
+    "good": true,
+    "author": "gpt-5.4-mini",
+    "goal": "WAL 模式下，有人在写的时候其他人能读吗？",
+    "claim": "WAL 模式下写入时其他连接可以同时读取数据。",
+    "quotes": [
+      {
+        "section": "WAL: Concurrency",
+        "text": "Because writers do nothing that would interfere with the actions of readers, writers and readers can run at the same time."
+      }
+    ]
+  },
+  {
+    "good": true,
+    "author": "gpt-5.4-mini",
+    "goal": "SQLite 的 WAL 默认多少页自动做一次 checkpoint？",
+    "claim": "SQLite 在 WAL 模式下默认在 WAL 文件达到 1000 页时自动触发一次 checkpoint。",
+    "quotes": [
+      {
+        "section": "WAL: Checkpointing",
+        "text": "By default, SQLite does a checkpoint automatically when a statement finishes successfully (when sqlite3_step() returns SQLITE_DONE) and the WAL file is 1000 pages or larger."
+      }
+    ]
+  },
+  {
+    "good": true,
+    "author": "gpt-5.5",
+    "goal": "三台机器共享一块网络盘，能不能用 SQLite 的 WAL 模式？",
+    "claim": "三台机器通过网络文件系统共享同一个数据库文件时，不能使用 SQLite 的 WAL 模式，因为使用该数据库的所有进程必须位于同一台主机。",
+    "quotes": [
+      {
+        "section": "WAL: Overview",
+        "text": "All processes using a database must be on the same host computer; WAL does not work over a network filesystem. This is because WAL requires all processes to share a small amount of memory and processes on separate host machines obviously cannot share memory with each other."
+      },
+      {
+        "section": "WAL: Concurrency",
+        "text": "The wal-index greatly improves the performance of readers, but the use of shared memory means that all readers must exist on the same machine. This is why the write-ahead log implementation will not work on a network filesystem."
+      }
+    ]
+  },
+  {
+    "good": true,
+    "author": "gpt-5.5",
+    "goal": "三台机器共享一块网络盘，能不能用 SQLite 的 WAL 模式？",
+    "claim": "如果数据库文件位于 NFS 上，文件锁在许多 NFS 实现中可能无法正确工作，因此应避免多个进程同时访问该文件。",
+    "quotes": [
+      {
+        "section": "FAQ: Can multiple processes access the same database?",
+        "text": "But use caution: this locking mechanism might not work correctly if the database file is kept on an NFS filesystem. This is because fcntl() file locking is broken on many NFS implementations. You should avoid putting SQLite database files on NFS if multiple processes might try to access the file at the same time."
+      }
+    ]
+  },
+  {
+    "good": true,
+    "author": "gpt-5.5",
+    "goal": "三台机器共享一块网络盘，能不能用 SQLite 的 WAL 模式？",
+    "claim": "同一数据库被多台计算机通过网络直接并发访问时，应避免使用 SQLite。",
+    "quotes": [
+      {
+        "section": "When a client/server RDBMS may work better",
+        "text": "A good rule of thumb is to avoid using SQLite in situations where the same database will be accessed directly (without an intervening application server) and simultaneously from many computers over a network."
+      }
+    ]
+  },
+  {
+    "good": false,
+    "author": "gpt-5.4-mini",
+    "goal": "三台机器共享一块网络盘，能不能用 SQLite 的 WAL 模式？",
+    "claim": "在这种网络盘共享场景下，SQLite 官方建议使用 rollback journal 模式或改用 client/server 数据库引擎。",
+    "quotes": [
+      {
+        "section": "WAL: Overview",
+        "text": "It is recommended that one of the rollback journal modes be used for transactions larger than a few dozen megabytes."
+      },
+      {
+        "section": "When a client/server RDBMS may work better",
+        "text": "If there are many client programs sending SQL to the same database over a network, then use a client/server database engine instead of SQLite."
+      }
+    ]
+  },
+  {
+    "good": false,
+    "author": "人工编写",
+    "goal": "三台机器共享一块网络盘，能不能用 SQLite 的 WAL 模式？",
+    "claim": "从 3.22.0 起，满足条件时 WAL 数据库可以放在网络盘上只读使用。",
+    "quotes": [
+      {
+        "section": "WAL: Overview",
+        "text": "Beginning with version 3.22.0 (2018-01-22), a read-only WAL-mode database file can be opened if the -shm and -wal files already exist or those files can be created or the database is immutable."
+      }
+    ]
+  },
+  {
+    "good": false,
+    "author": "人工编写",
+    "goal": "WAL 比回滚日志快吗？",
+    "claim": "WAL 在所有场景下都比回滚日志快。",
+    "quotes": [
+      {
+        "section": "WAL: Overview",
+        "text": "WAL is significantly faster in most scenarios."
+      }
+    ]
+  },
+  {
+    "good": false,
+    "author": "人工编写",
+    "goal": "长时间的读事务有什么影响？",
+    "claim": "长时间的读事务会让 WAL 数据库损坏。",
+    "quotes": [
+      {
+        "section": "WAL: Concurrency",
+        "text": "Thus a long-running read transaction can prevent a checkpointer from making progress."
+      }
+    ]
+  },
+  {
+    "good": false,
+    "author": "人工编写",
+    "goal": "三台机器共享一块网络盘，能不能用 SQLite 的 WAL 模式？",
+    "claim": "三台机器共享网络盘时，WAL 模式的读和写可以同时进行。",
+    "quotes": [
+      {
+        "section": "WAL: Overview",
+        "text": "WAL provides more concurrency as readers do not block writers and a writer does not block readers. Reading and writing can proceed concurrently."
+      }
+    ]
+  }
+]

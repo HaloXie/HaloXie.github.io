@@ -286,7 +286,7 @@ const researchAgent: AgentArchitectureCard = {
 
 It aims to answer a research question and weighs source quality against cost. The LLM explores; deterministic code handles permissions, budgets, and acceptance. The first version uses one agent to avoid introducing coordination costs too early.
 
-Where does Pi fit? A **harness** hosts model calls, the loop that reads results and decides what happens next, tool execution, state, and runtime boundaries. Pi determines **how the agent runs**, not **which kind of agent it is**.
+Where does Pi fit? A **harness** hosts model calls, the loop that reads results and decides what happens next, tool execution, and state. Pi provides hooks for blocking a tool call and stopping the loop, but permissions, sandboxing, and turn limits are yours to add. Pi determines **how the agent runs**, not **which kind of agent it is**.
 
 In the car analogy, Pi is closer to a chassis and test bench than to a power source or fleet organization. The same Pi runtime can support different tools, control boundaries, and organizational arrangements.
 

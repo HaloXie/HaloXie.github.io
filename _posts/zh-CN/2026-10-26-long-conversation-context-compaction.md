@@ -8,7 +8,7 @@ page_id: long-conversation-context-compaction
 permalink: /posts/general/long-conversation-context-compaction/
 translation_status: pending
 categories: [AI]
-tags: [llm, context-engineering, prompt-cache]
+tags: [llm, context-engineering, prompt-caching]
 image:
   path: /assets/img/long-conversation-context-compaction/cover.webp
   alt: "完整对话留在蓝色档案盒中，一页精简内容进入橙色工作笔记本"

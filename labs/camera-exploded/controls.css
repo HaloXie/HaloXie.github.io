@@ -1,2 +1,9 @@
 /* The original buttons are renderer command endpoints, never a second visible UI. */
 [data-renderer-command] { display: none !important; }
+
+/* 渲染统计只给开发时看。 */
+#perf { display: none; }
+/* 最右边的刻度居中对齐到图的右边界，会伸出 SVG 一点。 */
+#chart { overflow: visible; }
+/* 面板比屏幕高时要滚动，主按钮始终留在面板底部。 */
+.kit-panel.right > .btns { position: sticky; z-index: 1; bottom: 0; background: var(--surface); }

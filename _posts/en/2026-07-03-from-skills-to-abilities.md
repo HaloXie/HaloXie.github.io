@@ -2,7 +2,6 @@
 title: "Skills Teach AI to Do; Abilities Teach AI to Judge"
 description: "The engineering evolution from Skill to Ability: how to help AI consistently inherit a class of judgments instead of merely following steps"
 date: 2026-07-03 18:53:55 +0800
-pin: true
 lang: en
 page_id: from-skills-to-abilities
 permalink: /posts/general/from-skills-to-abilities/

@@ -49,16 +49,3 @@
     en:
       summary: The source and publishing system behind this personal blog.
       note: The bilingual pipeline, learning paths, content-image gates, and reading experience all evolve here.
-
-- repo: HaloXie/go-first
-  url: https://github.com/HaloXie/go-first
-  group: meaningful
-  language: Go
-  status: archive
-  locales:
-    zh-CN:
-      summary: 记录早期 Go 学习经历的练习项目。
-      note: 它不代表现在的工程成熟度，但诚实记录了能力版图向后端与系统语言扩展的起点。
-    en:
-      summary: A preserved waypoint from learning Go.
-      note: It is not a claim about current maturity; it records an early step toward backend and systems programming.

@@ -1,5 +1,6 @@
 ---
 title: About
+description: "Who Halo Xie is, what they work on, and which articles to read first."
 lang: en
 page_id: about
 permalink: /about/

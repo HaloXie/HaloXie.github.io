@@ -13,7 +13,7 @@ page_id: silent-earth
 permalink: /posts/general/silent-earth/
 categories: [AI]
 tags: [fiction, ai]
-toc: false
+toc: true
 comments: false
 published: true
 ---

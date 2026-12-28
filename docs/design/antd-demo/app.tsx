@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Alert, Button, Card, Checkbox, Collapse, ConfigProvider, Divider, Dropdown, Empty, Input, Radio, Segmented, Slider, Space, Steps, Switch, Tag, theme } from 'antd';
-import type { InputRef } from 'antd';
+import { Alert, Button, Card, Checkbox, Collapse, Flex, Divider, Empty, Input, Radio, Segmented, Slider, Space, Steps, Switch, Tag } from 'antd';
+import { useDesktopNavigation, DesktopNavigation, MobileNavigation, SiteTheme, ThemeMenu, LanguageMenu, HighlightToggle } from './site-ui';
+import { SearchDialog } from './search';
+import { LoadMore, type LoadState } from './post-pagination';
 
 const css = `
 #antd-demo { min-width:0; }
@@ -37,18 +39,53 @@ const css = `
 @media(max-width:768px) { #antd-demo .board { grid-template-columns:1fr; } #antd-demo .board-index { border:0; padding:0; } #antd-demo .board-paper { padding:var(--space-4); } }
 `;
 
+const demoSearch = {
+  async init() {},
+  async search(query:string) {
+    const posts = [['一次小实验','#teaching'], ['Agent 的最小循环','#article'], ['阅读工具','#reader-specimen']];
+    return {results:posts.filter(([title]) => title.toLowerCase().includes(query.toLowerCase()))
+      .map(([title,url]) => ({data:async () => ({meta:{title},url,excerpt:''})}))};
+  }
+};
+
+function NavigationSample({preview, footer}: {preview: boolean; footer: React.ReactNode}) {
+  const narrow = !useDesktopNavigation() || preview;
+  const [collapsed, setCollapsed] = useState(false);
+  const navigation = {
+    title:'Halo Xie', label:'示例导航', footer,
+    groups:[
+      {links:[{href:'#overview', label:'总览', current:true, icon:'fas fa-home'}]},
+      {label:'样例', links:[
+        {href:'#article', label:'文章排版', current:false, icon:'fas fa-pen-nib'},
+        {href:'#teaching', label:'教学实验', tag:'Beta', current:false, icon:'fas fa-flask'}
+      ]},
+      {label:'记录', links:[{href:'#extraction', label:'迁移记录', current:false, icon:'fas fa-box-archive'}]}
+    ]
+  };
+  return <Card id="navigation-specimen" title="导航 · 站点共用组件" extra={<a href="blog-base-style-demo.html#layout">Base 布局</a>}>
+    <Flex wrap gap="large" align="start">
+      {narrow ? <MobileNavigation {...navigation}/> :
+        <DesktopNavigation {...navigation} home="#overview" avatar="../../assets/img/avatar.webp" subtitle="Coding · Open Source"
+          collapsed={collapsed} onToggle={() => setCollapsed(value => !value)}/>}
+      <Flex vertical flex="1 1 14rem" gap="small">
+        <strong>{narrow ? '打开菜单，再按 Esc 返回' : collapsed ? '把鼠标移到图标上' : '点击头像右侧的双箭头'}</strong>
+        <p>桌面展开时显示栏目名，收起后保留图标。窗口宽度低于 850px 或勾选窄屏预览时，点击菜单按钮打开抽屉。</p>
+        <p>链接跳到本页样例。菜单底部可切换外观。站点使用各语言的完整菜单，另有开源组织和联系入口。</p>
+      </Flex>
+    </Flex>
+  </Card>;
+}
+
 function Demo() {
-  const [dark, setDark] = useState(false);
+  const [mode, setMode] = useState('light');
+  const [systemDark, setSystemDark] = useState(matchMedia('(prefers-color-scheme: dark)').matches);
+  const dark = mode === 'system' ? systemDark : mode === 'dark';
   const [narrow, setNarrow] = useState(false);
   const [lang, setLang] = useState('zh-CN');
   const [pending, setPending] = useState(false);
   const [highlight, setHighlight] = useState(true);
-  const [search, setSearch] = useState(false);
-  const searchInput = useRef<InputRef>(null);
-  const searchButton = useRef<HTMLButtonElement>(null);
-  const [query, setQuery] = useState('');
   const [outcome, setOutcome] = useState('success');
-  const [load, setLoad] = useState('idle');
+  const [load, setLoad] = useState<LoadState>('idle');
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [topic, setTopic] = useState('source');
   const [answer, setAnswer] = useState<string>();
@@ -59,54 +96,53 @@ function Demo() {
   const [speed, setSpeed] = useState(6);
   const [explanation, setExplanation] = useState('');
   const [reference, setReference] = useState(false);
-  useEffect(() => { if (search) searchInput.current?.focus(); }, [search]);
+  useEffect(() => {
+    const media = matchMedia('(prefers-color-scheme: dark)');
+    const changed = () => setSystemDark(media.matches);
+    media.addEventListener('change', changed);
+    return () => {media.removeEventListener('change', changed); clearTimeout(timer.current);};
+  }, []);
   useEffect(() => {
     const button = document.querySelector<HTMLButtonElement>('#theme-toggle')!;
-    const toggle = () => setDark(value => !value);
+    const toggle = () => setMode(dark ? 'light' : 'dark');
     button.addEventListener('click', toggle);
-    return () => { button.removeEventListener('click', toggle); clearTimeout(timer.current); };
-  }, []);
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  document.documentElement.dataset.readingHighlights = highlight ? 'on' : 'off';
-  const themeButton = document.querySelector('#theme-toggle');
-  if (themeButton) themeButton.textContent = dark ? '切换浅色模式' : '切换深色模式';
-  const computed = getComputedStyle(document.documentElement);
-  const token = (name: string) => computed.getPropertyValue(name).trim();
-  const posts = ['一次小实验', 'Agent 的最小循环', '阅读工具'];
-  const matches = posts.filter(title => title.toLowerCase().includes(query.trim().toLowerCase()));
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    button.textContent = dark ? '切换浅色模式' : '切换深色模式';
+    return () => button.removeEventListener('click', toggle);
+  }, [dark]);
+  useEffect(() => {
+    document.documentElement.dataset.readingHighlights = highlight ? 'on' : 'off';
+  }, [highlight]);
   const stage = narrow ? 'lab-stage narrow' : 'lab-stage';
-  return <ConfigProvider button={{ autoInsertSpace:false }} theme={{ algorithm: dark ? theme.darkAlgorithm : theme.defaultAlgorithm, token: {
-    fontFamily: token('--font-ui-zh'), fontFamilyCode: token('--font-mono'), fontSize:16,
-    colorPrimary:token('--accent'), colorTextLightSolid:token('--accent-contrast'), colorSuccess:token('--success'), colorWarning:token('--warning'),
-    colorText:token('--ink'), colorTextHeading:token('--ink-strong'), colorTextSecondary:token('--ink-muted'),
-    colorBgContainer:token('--surface'), colorBgElevated:token('--surface'), colorBgLayout:token('--canvas'), colorBorder:token('--border-strong'), colorBorderSecondary:token('--border'),
-    colorBgContainerDisabled:token('--surface-soft'), colorTextDisabled:token('--ink-muted'),
-    borderRadius:parseFloat(token('--radius-md')) * parseFloat(computed.fontSize), controlHeight:40, motion:!matchMedia('(prefers-reduced-motion: reduce)').matches
-  }, components: { Button: {
-    defaultBg:token('--surface'), defaultColor:token('--ink'), defaultBorderColor:token('--border-strong'),
-    defaultHoverBg:token('--surface-accent'), defaultHoverColor:token('--accent'), defaultHoverBorderColor:token('--accent'),
-    primaryShadow:'none', defaultShadow:'none', primaryColor:token('--accent-contrast')
-  } } }}>
+  return <SiteTheme>
     <style>{css}</style>
     <section id="components">
       <h2>05 · React + Ant Design 控件</h2>
-      <p>原有字体与 Base 色彩，官方控件状态。此页仅作设计对比，尚未替换生产组件。</p>
-      <div className="lab-controls"><Checkbox checked={narrow} onChange={e => setNarrow(e.target.checked)}>窄屏预览</Checkbox><Space><Switch checked={dark} onChange={setDark} aria-label="深色模式"/>深色模式</Space><a href="#teaching">教学白板 ↓</a></div>
+      <p>导航、主题、阅读工具、搜索弹窗和翻页按钮与站点共用。这里用本地样本演示语言切换、搜索和加载结果。</p>
+      <div className="lab-controls"><Checkbox checked={narrow} onChange={e => setNarrow(e.target.checked)}>窄屏预览</Checkbox><Space><Switch checked={dark} onChange={value => setMode(value ? 'dark' : 'light')} aria-label="深色模式"/>深色模式</Space><a href="#teaching">教学白板 ↓</a></div>
       <div className={stage}>
+        <NavigationSample preview={narrow} footer={<ThemeMenu label="选择主题" selected={mode} onSelect={setMode}
+          modes={[{key:'light',label:'浅色'},{key:'dark',label:'深色'},{key:'system',label:'跟随系统'}]}/>}/>
         <Card id="reader-specimen" title="文章工具与搜索">
-          <Space wrap><Button aria-pressed={highlight} type={highlight ? 'primary' : 'default'} onClick={() => setHighlight(!highlight)}>重点高亮</Button>
-            <Dropdown trigger={['click']} menu={{ selectedKeys:[lang], items:[{ key:'zh-CN', label:'简体中文' }, ...(!pending ? [{key:'en',label:'English'}] : [])], onClick:({key}) => setLang(key) }}><Button>语言 · {lang === 'en' ? 'English' : '中文'} ▾</Button></Dropdown>
-            <Button ref={searchButton} aria-expanded={search} aria-controls="example-search" onClick={() => setSearch(!search)}>搜索</Button></Space>
+          <Space wrap>
+            <HighlightToggle enabled={highlight} onChange={setHighlight} enabledLabel="关闭重点高亮" disabledLabel="开启重点高亮"/>
+            <LanguageMenu label="选择语言" links={[
+              {language:'zh-CN',label:'简体中文',current:lang === 'zh-CN'},
+              ...(!pending ? [{language:'en',label:'English',current:lang === 'en'}] : [])
+            ]} onSelect={setLang}/>
+            <SearchDialog label="搜索" cancelLabel="取消" sample={demoSearch}/>
+          </Space>
           <Divider/>
           <div lang={lang} className="reader-copy"><h3>{lang === 'en' ? 'Start with a small experiment' : '从一个小实验开始'}</h3><p>{lang === 'en' ? 'Change one condition and observe whether the result matches your prediction.' : '改变一个条件，观察结果是否符合你的预期。'}</p><p className={highlight ? 'reading-highlight' : ''}><strong>{lang === 'en' ? 'Write your prediction first. Let observations refine your understanding.' : '先写下预测，再用观察修正理解。'}</strong></p></div>
-          {search && <div id="example-search" onKeyDown={e => {if(e.key === 'Escape'){setSearch(false);searchButton.current?.focus();}}}><Input.Search ref={searchInput} aria-label="搜索示例" placeholder="搜索示例文章" value={query} onChange={e => setQuery(e.target.value)}/><div aria-live="polite">{matches.length ? matches.map(title => <p key={title}><a href={title === posts[0] ? '#teaching' : title === posts[2] ? '#reader-specimen' : '#article'}>{title}</a></p>) : <Empty description="没有匹配的示例" image={Empty.PRESENTED_IMAGE_SIMPLE}/>}</div></div>}
           <Divider/><Checkbox checked={pending} onChange={e => {setPending(e.target.checked); if(e.target.checked) setLang('zh-CN');}}>模拟待译文章</Checkbox>{pending && <Tag>英文尚未发布</Tag>}
         </Card>
         <Card id="loading-specimen" title="让等待与失败都有下一步">
           <div className="lab-controls"><span>模拟结果</span><Segmented aria-label="模拟加载结果" value={outcome} options={[{label:'成功',value:'success'},{label:'失败',value:'error'}]} onChange={setOutcome}/><Button onClick={() => {clearTimeout(timer.current); setLoad('idle');}}>重置样例</Button></div>
-          <ul><li>从一个小实验开始</li>{load === 'done' && <><li>把观察写成解释</li><li>为下一次实验留下问题</li></>}</ul>
-          <Space direction="vertical" size="middle" style={{width:'100%'}}><Button type="primary" loading={load === 'loading'} disabled={load === 'done'} onClick={() => {setLoad('loading'); timer.current = setTimeout(() => setLoad(outcome === 'error' ? 'error' : 'done'), 600);}}>{load === 'done' ? '已全部加载' : load === 'error' ? '重试加载' : '加载更多文章'}</Button>
-          <div role="status">{load === 'error' ? <Alert type="error" showIcon title="加载失败，已有文章仍可阅读。"/> : load === 'done' ? '已显示全部 3 篇示例文章' : load === 'loading' ? '正在加载…' : '还有 2 篇示例文章'}</div></Space>
+          <ul><li>从一个小实验开始</li>{load === 'end' && <><li>把观察写成解释</li><li>为下一次实验留下问题</li></>}</ul>
+          <LoadMore state={load} onClick={() => {
+            setLoad('loading');
+            timer.current = setTimeout(() => setLoad(outcome === 'error' ? 'error' : 'end'), 600);
+          }} status={load === 'error' ? '加载失败，已有文章仍可阅读。' : load === 'end' ? '已显示全部 3 篇示例文章' : load === 'idle' ? '还有 2 篇示例文章' : undefined}/>
         </Card>
       </div>
     </section>
@@ -124,7 +160,7 @@ function Demo() {
         {!locked ? <Button type="primary" disabled={!prediction} onClick={() => setLocked(true)}>锁定预测，查看观察</Button> : <><Alert showIcon type={prediction === 'half' ? 'success' : 'warning'} title="观察：用时从 120 分钟变成 60 分钟。"/><Divider/><label htmlFor="speed">匀速 {speed} km/h · 固定路程 6 km</label><Slider id="speed" aria-label="匀速" min={1} max={6} value={speed} onChange={setSpeed}/><output className="readout">{360 / speed} 分钟</output><p>用时 = 路程 ÷ 速度；不包含停留。</p><Collapse items={[{key:'hint',label:'需要一点提示',children:'每小时走得更远，走完相同路程需要的小时数就更少。'}]}/><Divider/><label htmlFor="explanation">用自己的话解释，什么保持不变？</label><Input.TextArea id="explanation" rows={3} value={explanation} onChange={e => {setExplanation(e.target.value);setReference(false);}}/><Button style={{marginTop:16}} disabled={!explanation.trim()} onClick={() => setReference(true)}>对照解释</Button>{reference && <Alert style={{marginTop:16}} type="info" title="路程固定为 6 km。速度翻倍，用时从 2 小时变成 1 小时。此处不自动评价你的解释。"/>}</>}
       </div></Card></div>
     </section>
-  </ConfigProvider>;
+  </SiteTheme>;
 }
 
 createRoot(document.getElementById('antd-demo')!).render(<Demo/>);

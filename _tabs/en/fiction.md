@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Fiction
+description: "Stories built on experiments, technology, and imagined futures, with the fictional parts marked in the text."
 lang: en
 page_id: fiction
 permalink: /fiction/
@@ -16,6 +17,6 @@ order: 1.1
 
 {% include post-card-grid.html posts=fiction_posts id='fiction-post-list' lang='en' %}
 
-{% if fiction_posts.size > 0 %}
-  <p>You can also browse the same collection on the <a href="{{ '/tags/fiction/' | relative_url }}">fiction tag page</a>.</p>
+{% if fiction_posts.size == 0 %}
+  <p>Nothing here has been translated yet. The stories are available <a {% static_href %}href="/fiction/"{% endstatic_href %} hreflang="zh-CN">in Chinese</a>.</p>
 {% endif %}

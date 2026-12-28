@@ -22,9 +22,7 @@ layout: default
       <p class="project-shelf__eyebrow">OPEN SOURCE / {{ product.name | upcase }}</p>
       <h1>{{ product.name }}</h1>
       <p class="product-release">
-        {% if active_lang == 'en' %}Latest release{% else %}最新版本{% endif %} {{ release_tag }} ·
-        {% if active_lang == 'en' %}built on{% else %}构建于{% endif %}
-        <time datetime="{{ site.time | date_to_xmlschema }}">{{ site.time | date: '%Y-%m-%d' }}</time>
+        {% if active_lang == 'en' %}Latest release{% else %}最新版本{% endif %} {{ release_tag }}
       </p>
       <p class="project-shelf__lead">{{ locale.summary }}</p>
       {% capture install_block %}```shell
@@ -41,7 +39,7 @@ layout: default
           <h2 id="product-entries-title">{% if active_lang == 'en' %}Start here{% else %}从哪里开始{% endif %}</h2>
         </div>
       </div>
-      <div class="project-grid project-grid--compact">
+      <div class="project-grid project-grid--thirds">
         {% if lab %}
           <a class="project-card" href="{{ lab.path | relative_url }}">
             <div class="project-card__topline"><span>LAB</span><span>{{ lab.path }}</span></div>
@@ -117,7 +115,7 @@ layout: default
         </div>
       </div>
       {% if product_posts.size > 0 %}
-        <div class="project-grid project-grid--compact">
+        <div class="project-grid">
           {% for post in product_posts %}
             <a class="project-card" href="{{ post.url | relative_url }}">
               <div class="project-card__topline"><span>ARTICLE</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time></div>

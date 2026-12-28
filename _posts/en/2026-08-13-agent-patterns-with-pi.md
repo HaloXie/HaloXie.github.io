@@ -165,7 +165,7 @@ Multi-Agent is not the final evolutionary stage of an Agent. Many tasks need onl
 
 ## Why Pi is useful for showing a minimal Agent
 
-Pi describes itself as a **minimal terminal coding harness**. The examples below target `earendil-works/pi` and `@earendil-works/pi-coding-agent` **v0.84.1**, which requires **Node.js >= 22.19.0**. Versions and interfaces change; consult the current project documentation before adopting the examples.
+Pi describes itself as a **minimal, extensible agent harness**. The examples below target `earendil-works/pi` and `@earendil-works/pi-coding-agent` **v1.12.0** on **Node.js 26**. Versions and interfaces change; consult the current project documentation before adopting the examples.
 
 Pi is useful pedagogically because its minimal pieces remain visible:
 
@@ -187,7 +187,7 @@ One security fact is essential: **Pi is not a complete operating-system permissi
 Install the pinned version used by this article:
 
 ```bash
-pnpm add -g --ignore-scripts @earendil-works/pi-coding-agent@0.84.1
+pnpm add -g --ignore-scripts @earendil-works/pi-coding-agent@1.12.0
 ```
 
 After configuring model credentials, run this inside a project you want to inspect:
@@ -207,7 +207,7 @@ If the project contains local Pi settings, Extensions, or Skills, review the pro
 
 ## Practice 2: embed a minimal Agent with the Pi SDK
 
-After installing the same package, a Node/TypeScript application can create an in-memory session:
+To call the SDK from a Node/TypeScript application, first install the same package in your project with `pnpm add --ignore-scripts`, because a program cannot import the global copy from Practice 1. Then create an in-memory session:
 
 ```ts
 import {
@@ -330,7 +330,7 @@ If you have not yet decided whether a business problem needs Chat, Workflow, or 
 
 ## References
 
-- [Pi Coding Agent README (v0.84.1)](https://github.com/earendil-works/pi/blob/v0.84.1/packages/coding-agent/README.md): CLI usage, built-in tools, and run modes.
-- [Pi SDK documentation (v0.84.1)](https://github.com/earendil-works/pi/blob/v0.84.1/packages/coding-agent/docs/sdk.md): `createAgentSession()` and embedded usage.
-- [Pi Extension documentation (v0.84.1)](https://github.com/earendil-works/pi/blob/v0.84.1/packages/coding-agent/docs/extensions.md): custom tools and the Extension API.
-- [Pi Security documentation (v0.84.1)](https://github.com/earendil-works/pi/blob/v0.84.1/packages/coding-agent/docs/security.md): permission boundaries and security notes.
+- [Pi Coding Agent README (v1.12.0)](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/README.md): CLI usage, built-in tools, and run modes.
+- [Pi SDK documentation (v1.12.0)](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/docs/sdk.md): `createAgentSession()` and embedded usage.
+- [Pi Extension documentation (v1.12.0)](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/docs/extensions.md): custom tools and the Extension API.
+- [Pi Security documentation (v1.12.0)](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/docs/security.md): permission boundaries and security notes.

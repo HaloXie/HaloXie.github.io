@@ -66,7 +66,7 @@
 
   function isExcludedBlock(element) {
     const className = element.className || '';
-    return /(?:^|\s)(?:prompt|callout|alert)(?:\s|$)/i.test(className)
+    return /(?:^|\s)(?:prompt(?:-\w+)?|callout|alert)(?:\s|$)/i.test(className)
       || element.hasAttribute('data-prompt')
       || Boolean(element.querySelector('table, pre, code, figure, nav, h1, h2, h3, h4, h5, h6, ul, ol'));
   }

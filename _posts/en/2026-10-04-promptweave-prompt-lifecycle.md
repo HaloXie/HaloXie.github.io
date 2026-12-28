@@ -82,5 +82,3 @@ PromptAsset
 Phase 1 excludes automatic health-based routing, arbitrary rule expressions, and automatic promotion. First prove that one version can be explained, executed, and recovered.
 
 The next question is: **when prompt versions, model settings, and routing rules are separate, who chooses the combination for an individual request?**
-
-Next: [PromptCode, ModelConfig, and Routing: Who Decides What?](/en/learn/promptweave/promptweave-routing-boundaries/)

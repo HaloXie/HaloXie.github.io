@@ -12,10 +12,10 @@
         <div class="category-tile__title">
           <div>
             <h3><a href="{{ lab_path | relative_url }}">{{ locale.title }}</a></h3>
-            <span>{{ lab.format }}</span>
+            <span>{{ lab.format[active_lang] }}</span>
           </div>
         </div>
-        <p>{{ locale.description }}</p>
+        <p>{{ locale.description }}{% if locale.note %} <em>{{ locale.note }}</em>{% endif %}</p>
         <a class="category-tile__link" href="{{ lab_path | relative_url }}">{{ locale.action }} <span aria-hidden="true">→</span></a>
       </article>
     {% endfor %}

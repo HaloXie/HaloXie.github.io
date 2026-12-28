@@ -218,22 +218,13 @@ function run() {
 }
 
 // ---------- 帧循环 ----------
-const perf = $('perf');
-let logT = 0;
 stage.onFrame((dt) => {
   cam.update(dt, st.focal);
   board.update(dt, d.near / 1000, d.far / 1000, d.sM);
   fov.update(dt, Math.atan(O.SENSOR_W_MM / 2 / d.f));
   L.bulbs.show(st.view !== 'top');
   for (const l of Object.values(figL)) l.show(st.view === 'side');
-  photo.update();
-  const tNow = performance.now() / 1000;
-  if (tNow - logT > 1) {
-    logT = tNow;
-    const s = stage.stats;
-    perf.textContent = `主画面 ${s.mainCalls} draw · ${s.fps.toFixed(0)} fps`;
-  }
-});
+  photo.update();});
 
 apply('init');
 showNarration(['初始状态', 'w'], narrate(d));

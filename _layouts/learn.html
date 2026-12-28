@@ -52,7 +52,7 @@ layout: page
         <div class="series-card__topline">
           <span class="series-card__eyebrow">{{ locale.eyebrow }}</span>
           <span class="series-status series-status--{{ series.status }}">
-            {% if series.status == 'planned' %}{{ planned_label }}{% else %}{{ active_label }}{% endif %}
+            {% if series.status == 'planned' %}{{ planned_label }}{% elsif published_count == lesson_count %}{{ stage_done_label }}{% else %}{{ active_label }}{% endif %}
           </span>
         </div>
         <h2>

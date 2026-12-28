@@ -12,7 +12,6 @@
 .note { font-size: 10.5px; line-height: 1.5; color: var(--exploded-dim); margin-top: 5px; }
 .btns { display: flex; gap: 6px; }
 .btns .kit-btn { flex: 1; }
-#perf { font: 600 9.5px var(--exploded-mono); color: var(--exploded-dim); margin-top: 4px; }
 
 /* 预测 */
 #predict .q { font-size: 12px; color: var(--exploded-text-soft); margin-bottom: 6px; }

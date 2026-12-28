@@ -165,7 +165,9 @@ Multi-Agent 常见三种拓扑：
 
 ## 为什么用 Pi 展示最小 Agent
 
-Pi 将自己定位为 **minimal terminal coding harness**。本文示例基于 `earendil-works/pi` 的 `@earendil-works/pi-coding-agent` **v0.84.1**；该版本要求 **Node.js >= 22.19.0**。版本和接口会变化，实际使用时应以项目当前文档为准。
+Pi 将自己定位为 **minimal, extensible agent harness**。本文示例基于 `earendil-works/pi` 的 `@earendil-works/pi-coding-agent` **v1.12.0** 和 **Node.js 26**。版本和接口会变化，实际使用时应以项目当前文档为准。
+
+> **只想读懂概念，可以不装。** 从[第 05 课](/learn/agent-zero-to-one/messages-tokens-context/)起，动手部分统一放在一个示例目录里，需要 Node.js 26 或更高版本，不需要模型凭据就能跑，也用不到本课全局安装的 `pi` 命令。
 
 Pi 适合教学，是因为它把最小组成暴露得很清楚：
 
@@ -187,7 +189,7 @@ Pi 适合教学，是因为它把最小组成暴露得很清楚：
 先安装：
 
 ```bash
-pnpm add -g --ignore-scripts @earendil-works/pi-coding-agent@0.84.1
+pnpm add -g --ignore-scripts @earendil-works/pi-coding-agent@1.12.0
 ```
 
 配置模型凭据后，在一个准备分析的项目目录运行：
@@ -207,7 +209,7 @@ pi --tools read,grep,find,ls -p \
 
 ## 实践二：用 Pi SDK 嵌入一个最小 Agent
 
-安装同一个包后，可以在 Node/TypeScript 程序中创建内存 Session：
+要在 Node/TypeScript 程序里调用 SDK，先在项目目录里用 `pnpm add --ignore-scripts` 安装同一个包，因为程序导入不了实践一全局安装的那份。然后创建内存 Session：
 
 ```ts
 import {
@@ -330,7 +332,7 @@ Demo
 
 ## 参考资料
 
-- [Pi Coding Agent README（v0.84.1）](https://github.com/earendil-works/pi/blob/v0.84.1/packages/coding-agent/README.md)：CLI、内置工具与运行模式。
-- [Pi SDK 文档（v0.84.1）](https://github.com/earendil-works/pi/blob/v0.84.1/packages/coding-agent/docs/sdk.md)：`createAgentSession()` 与嵌入式调用方式。
-- [Pi Extension 文档（v0.84.1）](https://github.com/earendil-works/pi/blob/v0.84.1/packages/coding-agent/docs/extensions.md)：自定义工具和 Extension API。
-- [Pi Security 文档（v0.84.1）](https://github.com/earendil-works/pi/blob/v0.84.1/packages/coding-agent/docs/security.md)：权限边界与安全注意事项。
+- [Pi Coding Agent README（v1.12.0）](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/README.md)：CLI、内置工具与运行模式。
+- [Pi SDK 文档（v1.12.0）](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/docs/sdk.md)：`createAgentSession()` 与嵌入式调用方式。
+- [Pi Extension 文档（v1.12.0）](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/docs/extensions.md)：自定义工具和 Extension API。
+- [Pi Security 文档（v1.12.0）](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/docs/security.md)：权限边界与安全注意事项。

@@ -12,6 +12,7 @@ categories: [区块链]
 tags: [blockchain, programming-language, javascript, solidity, golang, rust]
 image:
   path: /assets/img/language-choose/Programming-languages-in-blockchain-industry.webp
+  alt: "区块链行业常用的八种语言：Javascript、C#、C++、Python、Go、Solidity、Java、Rust，围成一圈的图标"
 toc: true
 ---
 

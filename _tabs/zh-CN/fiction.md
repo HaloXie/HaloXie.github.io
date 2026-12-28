@@ -1,6 +1,7 @@
 ---
 layout: page
 title: 小说
+description: "结合实验、技术和未来设想创作的小说，虚构部分会在正文中标明。"
 lang: zh-CN
 page_id: fiction
 permalink: /fiction/
@@ -15,7 +16,3 @@ order: 1.1
 </div>
 
 {% include post-card-grid.html posts=fiction_posts id='fiction-post-list' lang='zh-CN' %}
-
-{% if fiction_posts.size > 0 %}
-  <p>也可以在<a href="{{ '/tags/fiction/' | relative_url }}">fiction 标签页</a>查看这些文章。</p>
-{% endif %}

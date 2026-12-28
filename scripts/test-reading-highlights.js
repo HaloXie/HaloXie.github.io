@@ -26,7 +26,18 @@ assert.ok(highlights.scoreCandidate(candidate()) > 0, 'strong-led conclusion is 
 assert.ok(highlights.scoreCandidate(candidate({ kind: 'blockquote', strongText: '' })) > 0, 'compact blockquote is eligible');
 assert.equal(highlights.scoreCandidate(candidate({ kind: 'blockquote', text: 'Too short.' })), null);
 
-const sameSection = [candidate(), candidate({ text: `${candidate().text} Extra context.` })];
+const block = (className) => ({
+  tagName: 'BLOCKQUOTE',
+  className,
+  textContent: candidate().text,
+  hasAttribute: () => false,
+  querySelector: () => null,
+  querySelectorAll: () => []
+});
+const collected = highlights.collectCandidates({ children: ['prompt-info', 'prompt-warning', ''].map(block) });
+assert.equal(collected.candidates.length, 1, 'prompt-* callouts are never highlighted, plain quotes are');
+
+const sameSection =[candidate(), candidate({ text: `${candidate().text} Extra context.` })];
 assert.equal(highlights.selectCandidates(sameSection, 20).length, 1, 'each section receives at most one highlight');
 
 const manySections = Array.from({ length: 20 }, (_, section) => candidate({ section }));

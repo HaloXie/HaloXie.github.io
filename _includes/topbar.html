@@ -3,9 +3,11 @@
 
   Source: Chirpy v7.6.0 `_includes/topbar.html`.
   Local diff: insert the language switcher and Pagefind command-search trigger
-  immediately before the search controls. Keep the rest aligned when upgrading
-  Chirpy.
+  immediately before the search controls; detail pages show their section and
+  series in the breadcrumb; articles leave out their own title because the
+  heading sits right below. Keep the rest aligned when upgrading Chirpy.
 -->
+{% include page-section.html %}
 
 <header id="topbar-wrapper" class="flex-shrink-0" aria-label="Top Bar">
   <div
@@ -25,10 +27,46 @@
             {{- site.data.locales[include.lang].tabs.home | capitalize -}}
           </a>
         </span>
+        {% if page.product_id %}
+          {% assign section_tab = site.tabs | where: 'page_id', 'projects' | first %}
+          <span>
+            <a href="{{ '/projects/' | relative_url }}">{{ section_tab.title }}</a>
+          </span>
+        {% endif %}
         <span>
           <a href="{{ page.parent_path | relative_url }}">{{ page.parent_title }}</a>
         </span>
         <span>{{ page.title }}</span>
+
+      {% elsif section_url != page.url and page.layout != 'category' and page.layout != 'tag' %}
+        <span>
+          <a href="{{ '/' | relative_url }}">
+            {{- site.data.locales[include.lang].tabs.home | capitalize -}}
+          </a>
+        </span>
+        <span>
+          {% if section_url == '/tags/research/' %}
+            <a href="{{ section_url | relative_url }}">{% if include.lang == 'en' %}Research{% else %}调研{% endif %}</a>
+          {% else %}
+            {% assign section_tab = site.tabs | where: 'url', section_url | first %}
+            {% assign section_name = section_url | remove: '/' %}
+            <a href="{{ section_url | relative_url }}">{{ site.data.locales[include.lang].tabs[section_name] | default: section_tab.title }}</a>
+          {% endif %}
+        </span>
+        {% if section_series %}
+          <span>
+            <a href="{{ section_series.path | relative_url }}">{{ section_series.locales[include.lang].title | default: section_series.locales['zh-CN'].title }}</a>
+          </span>
+        {% endif %}
+        {% unless page.layout == 'post' %}<span>{{ page.title }}</span>{% endunless %}
+
+      {% elsif page.url == '/tags/research/' %}
+        <span>
+          <a href="{{ '/' | relative_url }}">
+            {{- site.data.locales[include.lang].tabs.home | capitalize -}}
+          </a>
+        </span>
+        <span>{% if include.lang == 'en' %}Research{% else %}调研{% endif %}</span>
 
       {% else %}
         {% for item in paths %}
@@ -68,6 +106,8 @@
       {% elsif page.collection == 'tabs' or page.layout == 'page' or page.layout == 'product' %}
         {%- capture tab_key -%}{{ page.url | split: '/' }}{%- endcapture -%}
         {{- site.data.locales[include.lang].tabs[tab_key] | default: page.title -}}
+      {% elsif page.url == '/tags/research/' %}
+        {% if include.lang == 'en' %}Research{% else %}调研{% endif %}
       {% else %}
         {{- site.data.locales[include.lang].layout[page.layout] | default: page.layout | capitalize -}}
       {% endif %}

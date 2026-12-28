@@ -405,7 +405,7 @@ OpenClaw 本身免费，但围绕它的服务生态已经在赚真金白银：
 
 ### 5.3 大量实例「裸奔」
 
-安全研究人员扫描全网后发现：**超过 13.5 万个 OpenClaw 实例直接暴露在公网上**（据 [SecurityScorecard 报告](https://securityscorecard.com/research/mcp-security-exposure-report/)）。就像你家大门没锁，还把钥匙挂在门把手上。
+安全研究人员扫描全网后发现：**超过 13.5 万个 OpenClaw 实例直接暴露在公网上**（SecurityScorecard 2026 年 2 月的扫描数据，见[云安全联盟的报告](https://labs.cloudsecurityalliance.org/research/enterprise-openclaw-zero-trust-hardening-guide-v1/)）。就像你家大门没锁，还把钥匙挂在门把手上。
 
 更严重的案例：有人的**加密货币钱包密钥**通过 OpenClaw 被窃取，数字资产被转走，**不可逆、无法追回**。
 

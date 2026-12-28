@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { build } from 'esbuild';
 const output = await build({entryPoints:[new URL('./search-controller.ts',import.meta.url).pathname],bundle:true,write:false,format:'esm',platform:'node'});
-const { SearchController, pagefindModuleUrl } = await import(`data:text/javascript;base64,${Buffer.from(output.outputFiles[0].text).toString('base64')}`);
+const { SearchController, pagefindModuleUrl, isRelevant } = await import(`data:text/javascript;base64,${Buffer.from(output.outputFiles[0].text).toString('base64')}`);
 const deferred = () => {let resolve; const promise = new Promise(done => {resolve=done;}); return {promise,resolve};};
 const old = deferred();
 const result = url => ({data:async () => ({url,meta:{title:url},excerpt:''})});
@@ -46,4 +46,11 @@ await assert.rejects(brokenIndex.search('x'),/index unavailable/);
 assert.deepEqual(await brokenIndex.search('x'),[]);
 assert.equal(released,1,'a failed index/worker instance must be released');
 assert.deepEqual(attempts,[0,1],'search-stage failures must refresh the module as well');
-console.log('Search tests passed: stale responses, language filter, initialization retry, cancellation, cached import failure, index failure.');
+for (const [query, excerpt, expected] of [
+  ['zzqxqnonexistent','<mark>z</mark>od',false], ['阿斯顿飞过','<mark>斯</mark>',false],
+  ['提示词缓存','<mark>提示</mark><mark>词</mark>',true], ['crossing','<mark>Cross-</mark>',true],
+  ['ReAct','<mark>ReActPlan</mark>',true], ['ReAct','title only',true]
+]) assert.equal(isRelevant(query,excerpt),expected,`relevance of ${query}`);
+const indexUrl = new SearchController(async()=>({init:async()=>{},search:async()=>({results:[result('/en/x/index.html')]})}),'en','https://example.com');
+assert.equal((await indexUrl.search('x'))[0].url,'/en/x/','results link to the canonical directory URL');
+console.log('Search tests passed: relevance, canonical URLs,stale responses, language filter, initialization retry, cancellation, cached import failure, index failure.');

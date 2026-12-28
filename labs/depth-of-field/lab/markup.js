@@ -39,7 +39,5 @@ export const MARKUP = `
     <div class="kit-row" data-embed="hide"><h3><span>焦距 mm</span></h3><div id="seg-focal"></div></div>
     <div class="kit-row" data-embed="hide"><h3><span>对焦距离 m</span></h3><div id="seg-focus"></div></div>
     <div class="kit-row"><h3><span>机位</span></h3><div id="seg-view"></div></div>
-    <div class="kit-row note" data-embed="hide">导轨上的距离按比例；人偶、灯串和相机为了看清放大了，高度不按比例。照片由镜头处的副相机实拍台面，每样东西糊多少按同一个景深模型算。弥散圆容许值 c = 0.03mm（全画幅）：落在传感器上的光斑不超过它，就算清晰。</div>
-    <div id="perf" data-embed="hide"></div>
-  </div>
+    <div class="kit-row note" data-embed="hide">导轨上的距离按比例；人偶、灯串和相机为了看清放大了，高度不按比例。照片是从镜头位置实拍的台面，每样东西糊多少按同一个景深模型算。弥散圆容许值 c = 0.03mm（全画幅）：落在传感器上的光斑不超过它，就算清晰。</div>  </div>
 `;

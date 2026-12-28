@@ -22,4 +22,17 @@
   media.addEventListener('change', apply);
   addEventListener('storage', (e) => { if (e.key === 'theme') apply(); });
   if (parentRoot) new MutationObserver(apply).observe(parentRoot, { attributes: true, attributeFilter: ['data-bs-theme'] });
+
+  const params = new URLSearchParams(location.search);
+  if (params.get('embed') === '1') root.dataset.embed = 'true';
+  // 英文页的「返回实验室」要回英文列表
+  if (params.get('lang') === 'en' || location.pathname.startsWith('/en/')) {
+    addEventListener('DOMContentLoaded', () => {
+      for (const link of document.querySelectorAll('nav a[href$="/labs/"]')) {
+        link.href = '/en/labs/';
+        link.textContent = '← Back to Labs';
+        link.removeAttribute('aria-label');
+      }
+    });
+  }
 })();

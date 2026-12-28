@@ -77,5 +77,3 @@ Caller facts
 The caller supplies facts, rules make the selection, and the chosen prompt revision and ModelConfig define execution. Business code does not need its own copy of configuration logic.
 
 Next we examine failure: **how can a fallback remain a previously validated plan when the primary call fails?**
-
-Previous: [A Prompt Is More Than Text](/en/learn/promptweave/promptweave-prompt-lifecycle/) · Next: [A Trustworthy Fallback Path](/en/learn/promptweave/promptweave-fallback-observability/)

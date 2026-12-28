@@ -7,9 +7,6 @@
 html[data-reading-highlights='on'] .reading-highlight {
   background: linear-gradient(90deg, var(--reading-highlight-bg), transparent 88%);
   box-shadow: inset 0.18rem 0 var(--reading-highlight-mark);
-  border-radius: var(--radius-sm);
-  padding-inline: 0.85rem 0.35rem;
-  margin-inline: -0.85rem -0.35rem;
   text-decoration-line: underline;
   text-decoration-color: color-mix(in srgb, var(--reading-highlight-mark) 55%, transparent);
   text-decoration-thickness: 0.06em;
@@ -17,6 +14,18 @@ html[data-reading-highlights='on'] .reading-highlight {
   transition:
     background-color var(--motion-fast),
     box-shadow var(--motion-fast);
+}
+
+html[data-reading-highlights='on'] .reading-highlight:not(blockquote) {
+  border-radius: var(--radius-sm);
+  padding-inline: 0.85rem 0.35rem;
+  margin-inline: -0.85rem -0.35rem;
+}
+
+/* 引文自带竖线和内边距，高亮只换颜色，不改尺寸 */
+html[data-reading-highlights='on'] blockquote.reading-highlight {
+  border-left-color: var(--reading-highlight-mark);
+  box-shadow: none;
 }
 
 #reading-highlights-toggle[aria-pressed='true'] {

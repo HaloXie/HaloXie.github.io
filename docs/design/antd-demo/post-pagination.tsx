@@ -1,10 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Button } from 'antd';
 
-export function PostPagination({list,navigation,firstUrl}: {list:HTMLElement;navigation:HTMLElement;firstUrl:string}) {
+export type LoadState = 'idle'|'loading'|'error'|'end';
+
+export function LoadMore({state, onClick, status}: {state:LoadState; onClick:()=>void; status?:React.ReactNode}) {
   const chinese=document.documentElement.lang.startsWith('zh');
   const labels=chinese ? {more:'加载更多文章',loading:'正在加载…',retry:'加载失败，点击重试',end:'已显示全部文章'} : {more:'Load more posts',loading:'Loading…',retry:'Loading failed. Retry',end:'All posts loaded'};
-  const [state,setState]=useState<'idle'|'loading'|'error'|'end'>('idle');
+  return <>{state!=='end' && <Button onClick={onClick} loading={state==='loading'} disabled={state==='loading'}>{state==='error'?labels.retry:labels.more}</Button>}
+    <p role="status">{status ?? (state==='end'?labels.end:state==='loading'?labels.loading:state==='error'?labels.retry:'')}</p></>;
+}
+
+export function PostPagination({list,navigation,firstUrl}: {list:HTMLElement;navigation:HTMLElement;firstUrl:string}) {
+  const [state,setState]=useState<LoadState>('idle');
   const nextUrl=useRef<string|null>(firstUrl);
   const busy=useRef(false);
   const observer=useRef<IntersectionObserver>();
@@ -38,6 +45,5 @@ export function PostPagination({list,navigation,firstUrl}: {list:HTMLElement;nav
     }
     return()=>observer.current?.disconnect();
   },[]);
-  return <>{state!=='end' && <Button onClick={()=>void loadMore()} loading={state==='loading'} disabled={state==='loading'}>{state==='error'?labels.retry:labels.more}</Button>}
-    <p role="status">{state==='end'?labels.end:state==='loading'?labels.loading:state==='error'?labels.retry:''}</p></>;
+  return <LoadMore state={state} onClick={loadMore}/>;
 }

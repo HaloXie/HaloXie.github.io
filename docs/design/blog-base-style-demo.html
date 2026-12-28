@@ -27,14 +27,14 @@
 
         /* Typography */
         --font-display-zh: "PingFang SC", "Microsoft YaHei", sans-serif;
-        --font-heading-zh: "PingFang SC", "Microsoft YaHei", sans-serif;
-        --font-ui-zh: "PingFang SC", "Microsoft YaHei", sans-serif;
-        --font-display-en: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        --font-heading-en: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        --font-ui-en: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-heading-zh: var(--font-display-zh);
+        --font-ui-zh: var(--font-display-zh);
+        --font-display-en: "Source Sans 3", "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-heading-en: var(--font-display-en);
+        --font-ui-en: var(--font-display-en);
         --font-body-zh: var(--font-ui-zh);
         --font-body-en: "Source Serif 4", Georgia, serif;
-        --font-mono: "GitLab Mono", Consolas, monospace;
+        --font-mono: "GitLab Mono", SFMono-Regular, Consolas, "Liberation Mono", monospace;
 
         --font-display: var(--font-display-zh);
         --font-heading: var(--font-heading-zh);
@@ -94,6 +94,8 @@
         --space-2: 0.5rem;
         --space-3: 0.75rem;
         --space-4: 1rem;
+        --desktop-sidebar-width: 15rem;
+        --sidebar-hover-bg: color-mix(in srgb, var(--accent) 9%, transparent);
         --space-5: 1.5rem;
         --space-6: 2rem;
         --space-7: 3rem;
@@ -101,6 +103,7 @@
         --radius-sm: 0.25rem;
         --radius-md: 0.45rem;
         --radius-lg: 0.75rem;
+        --radius-pill: 999px;
         --shadow-raised: 0 0.85rem 2.2rem rgb(67 48 39 / 9%);
         --shadow-menu: 0 0.5rem 1.5rem rgb(67 48 39 / 10%);
         --focus-ring: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent);
@@ -119,6 +122,7 @@
         --surface: #211f1d;
         --surface-soft: #292623;
         --surface-accent: #3a2b27;
+        --sidebar-hover-bg: color-mix(in srgb, var(--accent) 12%, transparent);
         --ink: #d8d1ca;
         --ink-strong: #f2ece6;
         --ink-muted: #aaa19a;
@@ -240,11 +244,11 @@
       main { min-width: 0; }
       .layout-options { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-5); }
       .layout-options label { cursor: pointer; }
-      .layout-preview { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+      .layout-preview { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
       .layout-preview > * { min-width: 0; }
       .layout-preview__toc { display: none; border-left: 1px solid var(--border); padding-left: var(--space-4); }
       .layout-preview__bar { display: flex; justify-content: space-between; gap: var(--space-3); padding-block: var(--space-3); border-bottom: 1px solid var(--border); color: var(--ink-muted); font-size: var(--text-sm); }
-      .layout-preview__card { margin-top: var(--space-5); padding: clamp(1.25rem, 3vw, 3rem); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+      .layout-preview__card { margin-top: var(--space-4); padding: clamp(1.25rem, 2.2vw, 2rem); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
       .layout-preview__card h3 { font-size: var(--text-h3); color: var(--ink-strong); }
       .layout-preview__card p { max-width: 100%; }
       .layout-preview__toc a { display: block; padding-block: var(--space-2); }
@@ -397,7 +401,7 @@
       .language-type--en p { font-family: var(--font-body-en); font-optical-sizing: auto; line-height: 1.72; }
       .language-type-note { margin: var(--space-3) 0 0; color: var(--ink-muted); font-size: var(--text-sm); line-height: 1.6; }
 
-      .article-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+      .article-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
       .article-layout > * { min-width: 0; }
       @media (min-width: 1200px) {
         .article-layout { grid-template-columns: minmax(0, 1fr) 15rem; align-items: start; }
@@ -410,10 +414,12 @@
         border-radius: var(--radius-lg);
         background: var(--surface);
       }
-      .article-meta { color: var(--ink-muted); font-size: var(--text-sm); }
+      .article-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 1.5rem; color: var(--ink-muted); font-size: var(--text-sm); }
+      .article-meta__taxonomy { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
+      .article-meta__taxonomy b { padding: 0.1rem 0.42rem; border-radius: 0.2rem; background: var(--surface-accent); color: var(--accent-hover); font-weight: 600; }
       .article-demo :is(h2, h3, h4, h5, h6) { margin-bottom: 0.75em; color: var(--ink-strong); font-family: var(--font-heading); font-weight: 650; letter-spacing: -0.02em; line-height: var(--leading-heading); }
-      .article-demo h2 { margin-top: 2.75rem; font-size: var(--text-h2); }
-      .article-demo h3 { margin-top: 2rem; font-size: var(--text-h3); }
+      .article-demo h2 { margin-top: 2rem; font-size: var(--text-h2); }
+      .article-demo h3 { margin-top: 1.5rem; font-size: var(--text-h3); }
       .article-demo h4 { margin-top: 1.5rem; font-size: var(--text-h4); }
       .article-demo h5 { margin-top: 1.25rem; font-size: var(--text-h5); }
       .article-demo h6 { margin-top: 1rem; font-size: var(--text-h6); }
@@ -425,7 +431,7 @@
       }
       .article-demo:lang(en) p, .article-demo:lang(en) li { font-optical-sizing: auto; }
       .article-demo .article-meta, .article-demo figcaption { font-family: var(--font-ui); font-size: var(--text-sm); font-weight: 400; line-height: 1.45; }
-      .article-demo table { width: 100%; border-collapse: collapse; font-family: var(--font-ui); font-size: var(--text-base); line-height: 1.65; }
+      .article-demo table { width: 100%; margin-bottom: var(--space-5); border-collapse: collapse; font-family: var(--font-ui); font-size: var(--text-base); line-height: 1.65; }
       .article-demo :is(th, td) { padding: var(--space-3); border-bottom: 1px solid var(--border); text-align: left; overflow-wrap: anywhere; }
       .article-demo td { font-weight: 400; }
       .article-demo th { font-weight: 600; line-height: 1.5; }
@@ -433,40 +439,34 @@
       @media (min-width: 1200px) { .article-toc { display: block; } }
       .article-toc .article-toc-title { margin: 0 0 var(--space-3); font-size: 1.125rem; font-weight: 600; line-height: 1.5; }
       .article-toc a { display: block; padding-block: var(--space-2); color: var(--ink); font-size: var(--text-base); font-weight: 400; }
-      .series-context-demo {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: var(--space-5);
-        padding-bottom: 0.8rem;
-        border-bottom: 1px solid var(--border);
-        font-family: var(--font-ui);
-        font-size: var(--text-base);
-        line-height: var(--leading-ui);
-      }
-      .series-context-demo__title { color: var(--ink-strong); font-weight: 650; }
-      .series-context-demo__eyebrow { margin-right: 0.65rem; color: var(--accent); font-size: var(--text-base); font-weight: 700; letter-spacing: 0; }
-      .series-context-demo__progress { flex: 0 0 auto; color: var(--ink-muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+      .series-context-demo { margin-top: var(--space-4); font-family: var(--font-ui); line-height: var(--leading-ui); }
+      .series-context-demo__crumbs { padding-bottom: var(--space-2); border-bottom: 1px solid var(--border); color: var(--accent); font-size: var(--text-sm); }
+      .series-context-demo__progress { display: block; margin-top: var(--space-4); color: var(--accent); font-size: var(--text-sm); font-weight: 600; font-variant-numeric: tabular-nums; }
+      .series-context-demo__title { display: block; margin-top: 0.3rem; color: var(--ink-strong); font-size: var(--text-h3); font-weight: 650; }
       .article-demo strong { font-weight: 600; }
       .article-demo .content-note { color: var(--ink-muted); font-size: var(--text-sm); font-weight: 400; line-height: 1.65; }
       .article-demo p { max-width: 100%; }
       .article-demo img { display: block; max-width: min(100%, var(--measure-copy)); height: auto; margin-inline: auto; border-radius: var(--radius-md); }
       .article-demo li + li { margin-top: var(--space-2); }
       blockquote {
-        margin: var(--space-6) 0;
-        padding: var(--space-4) var(--space-5);
+        margin: 0 0 var(--space-4);
+        padding: var(--space-3) var(--space-4);
         border-left: 3px solid var(--accent);
         background: var(--surface-accent);
         color: var(--ink-label);
       }
       blockquote p { margin: 0; }
+      blockquote.is-tip { border-left-color: var(--success); background: var(--success-soft); }
+      blockquote.is-warning { border-left-color: var(--warning); background: var(--warning-soft); }
+      [data-theme="dark"] pre { background: var(--code-bg); color: var(--code-ink); }
       pre {
         overflow: auto;
-        margin: var(--space-6) 0;
-        padding: var(--space-5);
+        margin: 0 0 var(--space-5);
+        padding: var(--space-4);
+        border: 1px solid var(--border);
         border-radius: var(--radius-md);
-        background: var(--code-bg);
-        color: var(--code-ink);
+        background: var(--surface);
+        color: var(--ink);
         font-family: var(--font-mono);
         font-size: 0.9375rem;
         line-height: 1.65;
@@ -547,58 +547,14 @@
       .language-demo span { display: flex; justify-content: space-between; gap: var(--space-6); padding: 0.35rem 0.55rem; border-radius: var(--radius-sm); color: var(--ink); font-size: var(--text-sm); }
       .language-demo .active { background: var(--surface-soft); color: var(--accent); }
 
-      .identity-demo {
-        display: flex;
-        gap: 0.9rem;
-        margin-top: var(--space-4);
-        align-items: flex-start;
-      }
-      .identity-demo__badge {
-        display: inline-flex;
-        width: 2.65rem;
-        align-items: center;
-        flex-direction: column;
-        color: var(--ink-muted);
-        text-align: center;
-        text-decoration: none;
-      }
-      .identity-demo__badge:hover { color: var(--accent-hover); }
+      .identity-demo { display: grid; max-width: var(--desktop-sidebar-width); margin-top: var(--space-4); padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+      .identity-demo__badge { display: flex; min-height: 36px; align-items: center; gap: 0.75rem; padding: 0 var(--space-4); color: var(--ink); font-size: var(--text-base); text-decoration: none; }
+      .identity-demo__badge img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+      .identity-demo__badge:hover { background: var(--sidebar-hover-bg); }
       .identity-demo__badge:focus-visible {
         border-radius: var(--radius-sm);
         outline: var(--focus-width) solid var(--accent);
         outline-offset: var(--focus-offset);
-      }
-      .identity-demo__medal {
-        position: relative;
-        z-index: 0;
-        display: grid;
-        width: 2.65rem;
-        height: 2.65rem;
-        place-items: center;
-        border: 1px solid color-mix(in srgb, var(--warning) 52%, var(--border-strong));
-        border-radius: 50%;
-        background: color-mix(in srgb, var(--warning-soft) 72%, var(--surface));
-        box-shadow: inset 0 0 0 0.2rem var(--surface), var(--shadow-menu);
-        transition:
-          border-color var(--motion-standard),
-          box-shadow var(--motion-standard),
-          transform var(--motion-standard);
-      }
-      .identity-demo__medal::after {
-        position: absolute;
-        z-index: -1;
-        bottom: -0.38rem;
-        width: 0.85rem;
-        height: 0.85rem;
-        background: color-mix(in srgb, var(--warning) 58%, var(--accent));
-        clip-path: polygon(0 0, 100% 0, 78% 100%, 50% 72%, 22% 100%);
-        content: "";
-      }
-      .identity-demo__medal img { width: 2rem; height: 2rem; border-radius: 50%; object-fit: cover; }
-      .identity-demo__badge:hover .identity-demo__medal {
-        border-color: var(--warning);
-        box-shadow: inset 0 0 0 0.2rem var(--surface), var(--shadow-raised);
-        transform: translateY(-0.15rem) rotate(-2deg);
       }
 
       .reading-highlight-demo {
@@ -731,22 +687,22 @@
       }
 
       /* 产品页（生产 _layouts/product.html）：hub 复用开源项目页的 project-shelf / project-card，
-         新增的只有版本行 .product-release；英文手册落后提示在生产是 Chirpy blockquote.prompt-warning，这里用 .callout 示意。 */
+         新增的只有版本行 .product-release；英文手册落后提示用 blockquote 的 warning 样式。 */
       .product-demo { padding: var(--space-5); }
-      .product-demo__intro { padding: clamp(1.75rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3rem); border: 1px solid var(--border); border-left: 0.35rem solid var(--accent); background: linear-gradient(var(--border) 1px, transparent 1px) 0 0 / 100% 2.6rem, var(--surface); box-shadow: var(--shadow-raised); }
+      .product-demo__intro { padding: 1.1rem clamp(1.1rem, 2vw, 1.5rem); border: 1px solid var(--border); border-left: 0.35rem solid var(--accent); background: var(--surface); box-shadow: var(--shadow-raised); }
       .product-demo__intro h4 { margin: 0 0 var(--space-2); color: var(--ink-strong); font-family: var(--font-heading); font-size: var(--text-h1); }
-      .product-demo__lead { max-width: 42rem; margin: 0 0 var(--space-4); color: var(--ink-strong); font-family: var(--font-heading); font-size: clamp(1.25rem, 2.2vw, 1.7rem); font-weight: 600; line-height: 1.55; }
+      .product-demo__lead { max-width: 68rem; margin: 0 0 0.6rem; color: var(--ink-strong); font-family: var(--font-heading); font-size: clamp(1.1rem, 1.6vw, 1.35rem); font-weight: 600; line-height: 1.55; }
       .product-demo__intro pre { margin: 0; padding: var(--space-3) var(--space-4); }
       .product-release { margin: 0 0 var(--space-4); color: var(--ink-muted); font-family: var(--font-ui); font-size: var(--text-sm); }
-      .product-demo__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-6); }
-      .product-demo__card { display: flex; flex-direction: column; min-height: 10rem; padding: clamp(1.25rem, 2.4vw, 1.75rem); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--ink); text-decoration: none; }
+      .product-demo__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-5); }
+      .product-demo__card { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.1rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--ink); text-decoration: none; }
       .product-demo__card span:first-child { display: flex; justify-content: space-between; margin-bottom: var(--space-4); color: var(--ink-muted); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.035em; }
       .product-demo__card strong { color: var(--ink-strong); font-family: var(--font-mono); font-size: clamp(1.05rem, 1.8vw, 1.35rem); }
       .product-demo__card em { margin-top: auto; color: var(--accent-hover); font-size: var(--text-sm); font-style: normal; font-weight: 700; }
       .product-demo__doc { margin-top: var(--space-6); padding-top: var(--space-5); border-top: 1px dashed var(--border-strong); }
       /* 已采纳 A（生产 .product-manual / .product-toc）：手册页内容列 --measure-wide，目录横排在标题下、正文上方。 */
       .product-manual { max-width: var(--measure-wide); margin-inline: auto; }
-      .product-toc { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: var(--space-4) 0 var(--space-6); padding-bottom: var(--space-3); border-bottom: 1px solid var(--border); font-family: var(--font-ui); font-size: var(--text-sm); }
+      .product-toc { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: var(--space-3) 0 var(--space-5); padding-bottom: var(--space-3); border-bottom: 1px solid var(--border); font-family: var(--font-ui); font-size: var(--text-sm); }
       .product-toc__title { flex-basis: 100%; margin: 0 0 var(--space-2); font-size: var(--text-h5); }
       .product-toc a { color: var(--ink); }
       /* 已采纳 B：终端子树写 data-theme="dark"，浅色页面里也用深色一套 token。 */
@@ -934,11 +890,11 @@
           <section id="overview">
             <span class="eyebrow">HALO / COMPONENT LAB</span>
             <h1>让阅读自然走向理解</h1>
-            <p class="lead">一套阅读基线，两种使用情境：安静地读文章，主动地做实验。</p>
+            <p class="lead">阅读和排版看 Base，交互控件看 Ant Design。两份样例共用这里的字体、语义色和静态内容。</p>
             <nav class="catalog-nav" aria-label="组件索引">
               <a href="#colors">基础规范</a><a href="#media">博客配图</a><a href="#reader-specimen">阅读工具</a><a href="#loading-specimen">加载与反馈</a><a href="#teaching">教学实验</a><a href="#layout">页面组合</a>
             </nav>
-            <p class="evidence-note">本页为设计验收入口。基础样式沿用现有博客；交互样例在本地运行，教学实验尚未接入生产。文案、结构与实现独立设计，未使用参考产品的源码、素材、图标或字体资源。</p>
+            <p class="evidence-note">打开<a href="blog-antd-demo.html#navigation-specimen">导航组件样例</a>试用折叠和手机菜单。</p>
           </section>
           <section id="layout">
             <div class="section-head"><h2>00 · 动态布局对比</h2><p>在左侧导航之外的可用区域内居中。左右使用相同的动态留白，容器最大 100rem；无右侧目录时，内容占满容器，有目录时才分配目录列与间距。缩小窗口可查看窄屏效果。</p></div>
@@ -957,7 +913,7 @@
               <nav class="layout-preview__toc" aria-label="布局示例目录"><strong>本页目录</strong><a href="#layout">学习路线</a><a href="#article">文章正文</a><a href="#components">组件规范</a></nav>
             </div>
             <p class="layout-preview__metrics" aria-live="polite"></p>
-            <p class="evidence-note">侧栏和手机菜单上方依次为首页、Blog、学习路线、调研、小说、实验室、开源项目。首页只展示推荐文章。调研链接到 <code>research</code> 标签页，当前语言没有调研时隐藏。分类、标签、归档单独靠底排列。桌面端分隔线位于归档与设置图标之间，关于紧邻订阅右侧。</p>
+            <p class="evidence-note">桌面导航展开时显示图标与文字，收起后保留 80px 图标栏，悬停显示菜单名。小于 850px 的窗口用抽屉菜单。侧栏和手机菜单上方依次为首页、Blog、学习路线、调研、小说、实验室、开源项目。首页只展示推荐文章。调研链接到 <code>research</code> 标签页，当前语言没有调研时隐藏。分类、标签、归档单独靠底排列。桌面端分隔线位于归档与设置图标之间，关于紧邻订阅右侧。</p>
           </section>
           <header class="hero">
             <div>
@@ -967,7 +923,7 @@
             </div>
             <aside class="hero-note">
               <strong>这份 demo 验证什么？</strong>
-              <p>不是重新设计博客，而是验证一套 base tokens 能否同时覆盖文章、archive、学习路线、搜索、语言菜单和状态组件。</p>
+              <p>核对同一套设计变量在正文、列表、导航和实验中的表现。可交互样例使用演示数据，实际页面另行验收。</p>
             </aside>
           </header>
 
@@ -1046,10 +1002,10 @@
           </section>
 
           <section id="article">
-            <p class="evidence-note">基础排版参考：中文统一苹方。原版与 Ant Design 版均保留，后续控件采用 Ant Design 方向；生产迁移尚未完成。</p>
+            <p class="evidence-note">中文优先使用苹方。静态正文沿用 Base 排版，标准交互优先使用 Ant Design。下方展示标题、文章信息、摘要和封面的顺序。</p>
             <div class="section-head">
               <h2>03 · Article prose</h2>
-              <p>文章与学习路线共用最大 100rem 的外层容器；正文与右侧目录的总宽度保持一致，正文填满扣除目录及间距后的空间。标题、摘要、正文、表格和代码共用正文列；封面和正文图片最大 55rem、居中、保留完整比例，窄屏随容器缩小。摘要与正文统一字体、16px / 400，中文行高 1.8、英文 1.72；表格 16px / 400 / 1.65，表头 600 / 1.5；日期、作者和图片说明 14px / 400。</p>
+              <p>文章与学习路线共用最大 100rem 的外层容器；正文与右侧目录的总宽度保持一致，正文填满扣除目录及间距后的空间。标题、摘要、正文、表格和代码共用正文列；封面和正文图片最大 55rem、居中、保留完整比例，窄屏随容器缩小。摘要与正文统一字体、16px / 400，中文行高 1.8、英文 1.72；表格 16px / 400 / 1.65，表头 600 / 1.5；日期、作者和图片说明 14px / 400。文章信息分左右两组：左边是作者、日期、阅读时长，右边是分类和标签；一行放不下时，右组整体换到下一行靠左。</p>
             </div>
             <p class="evidence-note">文章与学习路线的外层左右边界对齐。窗口宽度达到 1200px 时，目录在正文右侧；更窄时，读者通过目录按钮打开弹窗。正文下方不重复显示目录。此处演示列宽，弹窗在实际文章页验收。</p>
             <div class="article-layout">
@@ -1057,7 +1013,8 @@
             <article class="article-demo" lang="zh-CN">
               <span class="eyebrow">学习路线 · 第 3 课</span>
               <h2>从一个最小循环开始</h2>
-              <p class="article-meta">分类：AI Engineering · 主题：Agent、Harness</p>
+              <div class="article-meta"><span>Halo Xie • 2026/08/14 • 12 分钟阅读</span><span class="article-meta__taxonomy"><b>AI</b><span>#agent</span><span>#harness</span></span></div>
+              <p class="post-desc">用一个简单任务观察 Agent 怎样选择动作，再根据结果调整下一步。</p>
               <img src="../../assets/img/agent-patterns-with-pi/cover-image2.webp" alt="指令、路由、工具和循环展示不同的决策权限" width="1200" height="675">
               <p>一个可运行的 Agent 最少需要三件事：接收目标、选择动作、读取反馈。复杂系统只是在这个闭环上增加状态、边界和验收。</p>
               <p class="content-note">补充说明：这里用最小闭环解释概念，具体工具和运行环境可以不同。灰色用于非关键的背景、声明和阅读提示，不承载必要步骤或风险条件。</p>
@@ -1081,7 +1038,8 @@
             <article class="article-demo" lang="en" style="margin-top: var(--space-5)">
               <span class="eyebrow">READING SAMPLE · ENGLISH</span>
               <h2>Start with the smallest verifiable loop</h2>
-              <p class="article-meta">Category: AI Engineering · Topics: Agent, Harness</p>
+              <div class="article-meta"><span>Halo Xie • Aug 14, 2026 • 12 min read</span><span class="article-meta__taxonomy"><b>AI</b><span>#agent</span><span>#harness</span></span></div>
+              <p class="post-desc">Follow a simple task to see how an agent picks an action and uses the result to decide what to do next.</p>
               <img src="../../assets/img/agent-patterns-with-pi/cover-image2.webp" alt="Instructions, routing, tools and a loop illustrate decision authority" width="1200" height="675">
               <p>An agent needs three things before it needs a framework: a goal it can interpret, a bounded set of actions, and evidence that tells it whether those actions worked. More elaborate systems add memory, recovery, and delegation, but they do not replace this loop.</p>
               <blockquote><p><strong>Design rule:</strong> increase autonomy only after the feedback path is observable and recoverable.</p></blockquote>
@@ -1118,6 +1076,7 @@
           <section id="components">
             <div class="section-head">
               <h2>05 · 阅读组件</h2>
+              <p>这里的原生样例用于核对排版。打开 <a href="blog-antd-demo.html#navigation-specimen">Ant Design Demo</a> 可操作站点共用的导航与主题菜单、重点高亮、语言选择、搜索弹窗和翻页按钮。搜索与加载使用示例数据。</p>
               <p>先看真实交互，再检查边界。窄屏与异常状态开关属于演示环境，不进入读者界面。<br><a href="#teaching">直接体验教学实验：预测 → 观察 → 讲回来 →</a></p>
             </div>
             <article class="specimen" id="reader-specimen">
@@ -1158,7 +1117,7 @@ gitgator install</code></pre>
                 </div>
                 <div class="product-demo__doc" lang="en">
                   <p class="product-release">Release <code>v0.2.1</code></p>
-                  <div class="callout" role="note"><strong>Behind</strong><p>This English manual is based on <code>v0.2.0</code>; the latest is <code>v0.2.1</code>. Read the <a href="#product-specimen" lang="zh-CN">Chinese manual</a> for the current version.</p></div>
+                  <blockquote class="is-warning"><p>This English manual is based on <code>v0.2.0</code>; the latest is <code>v0.2.1</code>. Read the <a href="#product-specimen" lang="zh-CN">Chinese manual</a> for the current version.</p></blockquote>
                 </div>
               </div>
               <footer class="component-source">生产对应：<code>_layouts/product.html</code> · <code>assets/css/jekyll-theme-chirpy.scss</code> 的 <code>.product-release</code>、<code>.project-shelf__intro h1</code>；卡片与 intro 即开源项目页的 <code>.project-shelf</code> / <code>.project-card</code>。</footer>
@@ -1208,9 +1167,11 @@ remote: <span class="hit">[gitgator] 拒绝：推往 github.com/halo/notes 的�
             <div class="component-grid">
               <article class="card"><div class="archive-preview" aria-hidden="true"></div><span class="eyebrow">ARCHIVE CARD</span><h3>Agent 架构地图</h3><p>首页卡片共用 surface、border、radius 与 16:9 media token。</p><a class="button" href="#extraction">阅读文章 →</a></article>
               <article class="card"><span class="status">已发布 6/8</span><h3>从 Skills 到 Abilities</h3><p>学习路线保留专属结构，颜色改为 core semantic token alias。</p><a class="button" href="#extraction">查看路线 →</a></article>
-              <article class="card"><span class="eyebrow">ORG IDENTITY</span><h3>开源组织徽章</h3><p>徽章复用 warning、surface、border 与 motion token，在侧栏中提供紧凑的第二身份层。</p><div class="identity-demo" aria-label="开源组织徽章"><a class="identity-demo__badge" href="https://github.com/Justin-Anamnesis" aria-label="Justin-Anamnesis"><span class="identity-demo__medal"><img src="../../assets/img/identity/justin-anamnesis-cats-avatar.webp" alt=""></span></a><a class="identity-demo__badge" href="https://github.com/cognirail" aria-label="Cognirail"><span class="identity-demo__medal"><img src="../../assets/img/identity/cognirail.png" alt=""></span></a></div></article>
-              <article class="card"><span class="eyebrow">ARTICLE CONTEXT</span><h3>学习路线入口与目录基准</h3><p>学习路线标签与路线标题统一为 16px；通过颜色和字重区分角色。目录标题移除左侧竖线，并与学习路线下横线共享同一首屏基准线。</p><div class="series-context-demo"><span class="series-context-demo__title"><span class="series-context-demo__eyebrow">学习路线</span>从 0 到 1 学习 Agent</span><span class="series-context-demo__progress">第 04 课 · 已发布 4/28</span></div></article>
-              <article class="card"><span class="eyebrow">TOC READING MODE</span><h3>目录滚动吸顶</h3><p>首屏目录标题从容器顶部开始，不保留渐变遮罩空白；文章头部滚出后，目录通过 sticky 固定在顶部安全距离，保持首次吸顶位置，不再垂直移动。</p><div class="toc-motion-demo"><div class="toc-motion-demo__track" aria-label="目录从首屏位置进入顶部吸顶"><span class="toc-motion-demo__label toc-motion-demo__label--top">首屏：顶边对齐</span><span class="toc-motion-demo__label toc-motion-demo__label--sticky">滚动后：顶部吸顶</span></div><p class="toc-motion-demo__caption">桌面端启用；目录标题前无额外占位，移动端不显示固定目录。</p></div></article>
+              <article class="card"><span class="eyebrow">ORG IDENTITY</span><h3>开源组织徽章</h3><p>侧栏最下方两行，24px 图标加名字，紧贴底部分隔线，不加小标题。侧栏收起后只留图标。</p><div class="identity-demo" aria-label="开源组织徽章"><a class="identity-demo__badge" href="https://github.com/cognirail"><img src="../../assets/img/identity/cognirail.png" alt="">Cognirail</a><a class="identity-demo__badge" href="https://github.com/Justin-Anamnesis"><img src="../../assets/img/identity/justin-anamnesis-cats-avatar.webp" alt="">Justin-Anamnesis</a></div></article>
+              <article class="card"><span class="eyebrow">ARTICLE CONTEXT</span><h3>文章顶部</h3><p>每样信息只出现一次：面包屑写到系列为止，标题上方一行写第几课并链回系列，文章标题只在大标题里出现。手机没有面包屑，系列名写在第几课上面。</p><div class="series-context-demo"><span class="series-context-demo__crumbs">首页 › 学习路线 › 从 0 到 1 学习 Agent</span><span class="series-context-demo__progress">第 04 课 · 已发布 28/28</span><span class="series-context-demo__title">文章标题</span></div></article>
+              <article class="card"><span class="eyebrow">SPACING</span><h3>页面留白</h3><p>页标题上方 1rem；引言到内容约 1rem；分组之间 1.75rem；卡片间距 1–1.1rem，卡内边距 1–1.1rem；学习路线大卡内边距最多 2rem。正文 h2 上方 2rem，h3 上方 1.5rem；文章结尾到下一课 2.5rem，页底各块之间 2rem。</p></article>
+              <article class="card"><span class="eyebrow">QUOTE / CALLOUT</span><h3>引文与提示框</h3><p>两者同一种样子：3px 竖线加浅底，不带图标。类型只用颜色区分。</p><blockquote style="margin-top: var(--space-4)"><p>引文、prompt-info</p></blockquote><blockquote class="is-tip"><p>prompt-tip</p></blockquote><blockquote class="is-warning"><p>prompt-warning、prompt-danger</p></blockquote></article>
+              <article class="card"><span class="eyebrow">TOC READING MODE</span><h3>目录滚动吸顶</h3><p>目录标题在顶栏下方 1rem，与标题区上边距一致；首屏和吸顶是同一个位置，滚动时不移动，不保留渐变遮罩。</p><div class="toc-motion-demo"><div class="toc-motion-demo__track" aria-label="目录从首屏位置进入顶部吸顶"><span class="toc-motion-demo__label toc-motion-demo__label--top">首屏：顶边对齐</span><span class="toc-motion-demo__label toc-motion-demo__label--sticky">滚动后：顶部吸顶</span></div><p class="toc-motion-demo__caption">桌面端启用；目录标题前无额外占位，移动端不显示固定目录。</p></div></article>
               <article class="card"><span class="eyebrow">LAB · GITGATOR</span><h3>gitGator 实验台</h3><p>/labs/gitgator/ 的组件：任务卡左侧 accent 竖线，先猜按钮按下用 accent 实底，命令按钮用 mono；终端用 code-bg / code-ink；「这台机器」标签下划线用 accent，有 / 没有用 success / warning。720 宽嵌入时终端并入标签。</p><div class="gg-lab-demo" aria-label="gitGator 实验台组件缩样"><div class="gg-lab-demo__task"><span class="btn" aria-pressed="true">2 带 AWS 密钥</span><span class="btn">放行</span><span class="btn" aria-pressed="true">拒绝</span><span class="btn btn--accent">重置</span><span class="btn chip">git push</span><p class="gg-lab-demo__verdict">你猜「拒绝」，实际「拒绝」。猜对了。</p></div><p class="gg-lab-demo__error">CDN 加载失败时：终端组件没能从 cdn.jsdelivr.net 加载，实验台无法启动。<span class="btn">重新加载 / Reload</span></p><pre class="gg-lab-demo__term">you@mac ~/demo % git push
 [gitgator] 拒绝：拦截：…命中 1 处敏感规则</pre><div class="gg-lab-demo__tabs"><span>终端</span><span aria-selected="true">账号</span><span>仓库</span><span>网关日志</span></div><div class="gg-lab-demo__pane"><span>有</span> GitHub 只读令牌 · <span class="no">没有</span> 写令牌</div></div></article>
             </div>

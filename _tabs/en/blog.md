@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Blog
+description: "Engineering practice, system decisions, and reusable methods: every Blog article in one place."
 lang: en
 page_id: blog
 permalink: /blog/

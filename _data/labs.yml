@@ -1,7 +1,7 @@
 labs:
   - id: prompt-cache-prefix
     path: /labs/prompt-cache-prefix/
-    format: prefix machine
+    format: { zh-CN: 缓存模型, en: Cache model }
     locales:
       zh-CN:
         title: 改动一个 token，缓存停在哪里？
@@ -14,7 +14,7 @@ labs:
         action: Open experiment
   - id: sprint-git-flow
     path: /labs/sprint-git-flow/
-    format: scenario lab
+    format: { zh-CN: 场景推演, en: Scenarios }
     locales:
       zh-CN:
         title: 一起测试，分别上线
@@ -27,15 +27,23 @@ labs:
         action: Open experiment
   - id: release-snapshots
     path: /labs/release-snapshots/
-    format: decision lab
+    format: { zh-CN: 决策推演, en: Decisions }
     locales:
       zh-CN:
         title: 推演发布与恢复
         description: 先做判断，再看一个实例怎样按快照发布、按权重分流和恢复。教学模拟，不操作真实环境。
         action: 开始实验
+  - id: power-cut
+    path: /labs/power-cut/
+    format: { zh-CN: 文件恢复, en: File recovery }
+    locales:
+      zh-CN:
+        title: 写到一半断电，还剩多少？
+        description: 先猜，再拖动断电时刻，看覆盖写和追加写两份记录在磁盘上各剩什么、重启后能从第几步接着跑。
+        action: 开始实验
   - id: gitgator
     path: /labs/gitgator/
-    format: terminal lab
+    format: { zh-CN: 终端操作, en: Terminal }
     locales:
       zh-CN:
         title: gitGator 实验台：这次推送会被放行吗？
@@ -47,7 +55,7 @@ labs:
         action: Open experiment
   - id: gradient-descent
     path: /labs/gradient-descent/
-    format: 3D terrain lab
+    format: { zh-CN: 3D 地形, en: 3D terrain }
     locales:
       zh-CN:
         title: 梯度下降为什么会卡住？
@@ -55,11 +63,13 @@ labs:
         action: 开始实验
       en:
         title: Why Does Gradient Descent Get Stuck?
+        path: /labs/gradient-descent/?lang=en
+        note: The lab itself is in Chinese for now.
         description: Predict first, then turn the learning-rate knob and watch the ball on a loss terrain converge, settle, stall, or diverge.
         action: Open experiment
   - id: depth-of-field
     path: /labs/depth-of-field/
-    format: 3D rail lab
+    format: { zh-CN: 3D 导轨, en: 3D rail }
     locales:
       zh-CN:
         title: 光圈开大，背景为什么会糊？
@@ -67,11 +77,13 @@ labs:
         action: 开始实验
       en:
         title: Why Does a Wide Aperture Blur the Background?
+        path: /labs/depth-of-field/?lang=en
+        note: The lab itself is in Chinese for now.
         description: Predict the depth of field, then turn one knob on a 3D rail and watch the sharp zone change.
         action: Open experiment
   - id: guess-exif
     path: /labs/guess-exif/
-    format: local image quiz
+    format: { zh-CN: 照片竞猜, en: Photo quiz }
     locales:
       zh-CN:
         title: 猜一张照片的拍摄参数
@@ -79,11 +91,13 @@ labs:
         action: 开始实验
       en:
         title: Guess the Camera Settings
+        path: /labs/guess-exif/?lang=en
+        note: The lab itself is in Chinese for now.
         description: Read JPEG EXIF locally, predict aperture, shutter, ISO, and focal length, then inspect the error.
         action: Open experiment
   - id: camera-exploded
     path: /labs/camera-exploded/
-    format: 3D camera lab
+    format: { zh-CN: 3D 相机, en: 3D camera }
     locales:
       zh-CN:
         title: 相机实验室：按下快门后发生了什么？
@@ -91,5 +105,7 @@ labs:
         action: 开始实验
       en:
         title: "Camera Lab: What Happens After You Press the Shutter?"
+        path: /labs/camera-exploded/?lang=en
+        note: The lab itself is in Chinese for now.
         description: Adjust aperture, shutter speed, and ISO in a 3D scene and inspect the linked result.
         action: Open experiment

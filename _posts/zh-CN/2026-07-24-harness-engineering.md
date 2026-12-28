@@ -2,7 +2,6 @@
 title: "Harness Engineering：AI Agent 时代的新工程范式"
 description: "系统拆解 Harness Engineering 的核心理念、六大组件、OpenAI 百万行代码案例及战略启示"
 date: 2026-07-24 15:14:59 +0800
-pin: true
 lang: zh-CN
 page_id: harness-engineering
 permalink: /posts/general/harness-engineering/
@@ -12,6 +11,7 @@ categories: [AI]
 tags: [harness-engineering, ai-agent, openai, codex, context-engineering]
 image:
   path: /assets/img/harness-engineering/cover-bright.webp
+  alt: "车夫握着缰绳驾驭一匹白马：马代表模型，挽具上挂着工具袋和记忆袋，车身装着验证仪表"
 toc: true
 ---
 

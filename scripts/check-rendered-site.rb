@@ -88,6 +88,10 @@ SERIES_POSTS = LANGUAGES.each_with_object({}) do |(language, prefix), posts|
     end
   end
 end.freeze
+SERIES_NEIGHBORS = SERIES_POSTS.group_by { |_path, post| post.values_at("language", "series_path") }.values.each_with_object({}) do |lessons, neighbors|
+  paths = lessons.sort_by { |_path, post| post.fetch("lesson_number").to_i }.map(&:first)
+  paths.each_with_index { |path, index| neighbors[path] = [index.zero? ? nil : paths[index - 1], paths[index + 1]] }
+end.freeze
 PAGE_DESCRIPTIONS = {
   "/learn/" => {
     "zh-CN" => "按阶段学习完整主题，从基础概念走到可运行、可验证的项目。",
@@ -101,6 +105,42 @@ PAGE_DESCRIPTIONS = {
     "zh-CN" => "用可操作的实验理解一个正在发生的现象。",
     "en" => "Understand one changing phenomenon through an interactive experiment."
   },
+  "/about/" => {
+    "zh-CN" => "明昊（Halo Xie）是谁、在做什么，以及第一次来该从哪几篇读起。",
+    "en" => "Who Halo Xie is, what they work on, and which articles to read first."
+  },
+  "/blog/" => {
+    "zh-CN" => "工程实践、对系统的判断和可复用的方法，全部 Blog 文章都在这里。",
+    "en" => "Engineering practice, system decisions, and reusable methods: every Blog article in one place."
+  },
+  "/fiction/" => {
+    "zh-CN" => "结合实验、技术和未来设想创作的小说，虚构部分会在正文中标明。",
+    "en" => "Stories built on experiments, technology, and imagined futures, with the fictional parts marked in the text."
+  },
+  "/archives/" => {
+    "zh-CN" => "按时间排列的全部文章。",
+    "en" => "Every article, ordered by date."
+  },
+  "/categories/" => {
+    "zh-CN" => "按主题浏览文章：AI、区块链、OpenClaw 和开发工具。",
+    "en" => "Browse articles by topic: AI, blockchain, OpenClaw, and developer tools."
+  },
+  "/tags/" => {
+    "zh-CN" => "按标签查找文章。",
+    "en" => "Find articles by tag."
+  },
+  "/projects/gitgator/" => {
+    "zh-CN" => "不让密钥和内部名字流到 GitHub，哪怕推送来自以你身份运行的 AI agent。macOS 上你自己的账号绕不过去的推送网关。",
+    "en" => "Keep secrets and internal names out of GitHub, even when the push comes from an AI agent running as you. A push gateway for macOS that your own account cannot bypass."
+  },
+  "/projects/gitgator/docs/" => {
+    "zh-CN" => "gitGator 的安装、配置与日常使用说明。",
+    "en" => "How to install, configure, and use gitGator."
+  },
+  "/projects/gitgator/changelog/" => {
+    "zh-CN" => "gitGator 每个版本改了什么。",
+    "en" => "What changed in each release of gitGator."
+  },
   "/learn/agent-zero-to-one/" => {
     "zh-CN" => "用 28 篇短课建立 Agent 的正确心智模型，并用 Pi 完成一个证据优先的技术研究 Agent。",
     "en" => "Build the right agent engineering mental model in 28 short lessons, then ship an evidence-first research agent with Pi."
@@ -108,6 +148,10 @@ PAGE_DESCRIPTIONS = {
   "/learn/promptweave/" => {
     "zh-CN" => "从 Prompt、模型和实验逐渐耦合的场景出发，理解版本、路由、fallback 与发布快照各自负责什么，以及为什么要一起验证。",
     "en" => "Start with design scenarios where prompts, models, and experiments become coupled, then derive versioning, routing, fallback, and release snapshots."
+  },
+  "/learn/build-pi-agent/" => {
+    "zh-CN" => "从空目录写出一个能改代码的小 Agent，每一步都和 Pi 1.12.0 的源码对照。",
+    "en" => "Write a small coding agent from an empty directory, comparing each step with the Pi 1.12.0 source."
   }
 }.freeze
 errors = []
@@ -144,6 +188,19 @@ end
 # Page geometry must remain tied to the approved demo, rather than growing
 # independent widths for each menu. Browser QA also checks computed bounds.
 demo_style = ROOT.join("docs/design/blog-base-style-demo.html").read
+shared_ui = ROOT.join("docs/design/antd-demo/site-ui.tsx").read
+tokens = shared_ui.scan(/(?:value\('|var\()(--[\w-]+)/).flatten.uniq
+errors << "Shared theme must consume Base tokens" if tokens.empty?
+(tokens + %w[--font-ui-zh --font-ui-en --font-display-zh --font-display-en]).each do |token|
+  demo, production = [demo_style, base_style].map do |source|
+    source.scan(/^\s*#{Regexp.escape(token)}:\s*([^;]+);/).flatten.map { |s| s.strip.gsub(/\s+/, " ").tr('"', "'") }
+  end
+  errors << "Shared UI #{token} differs between Base demo and production" if demo.empty? || demo != production
+end
+demo_icons, site_icons = [ROOT.join("docs/design/blog-antd-demo.html"), SITE.join("index.html")].map do |file|
+  Nokogiri::HTML(file.read).at_css('link[rel="stylesheet"][href*="fontawesome-free"]')&.[]("href")
+end
+errors << "Ant Design demo must use site icon stylesheet" unless site_icons && demo_icons == site_icons
 %w[--measure-copy --measure-wide --measure-prose --text-h1].each do |token|
   declaration = /#{Regexp.escape(token)}:\s*([^;]+);/
   expected = demo_style.match(declaration)&.[](1)&.strip
@@ -390,7 +447,8 @@ LANGUAGES.each do |lang, prefix|
     series_links = learn_doc.css(".series-card__link").map { |node| internal_path(node["href"]) }
     errors << "#{learn_url}: wrong series links #{series_links.inspect}" unless series_links == expected_series_paths
     errors << "#{learn_url}: planned series must not expose a link" unless learn_doc.css(".series-card--planned a").empty?
-    errors << "#{learn_url}: expected one planned-series note" unless learn_doc.css(".series-card--planned .series-card__planned-note").length == 1
+    planned_series_count = SERIES.count { |series| series["status"] == "planned" }
+    errors << "#{learn_url}: expected #{planned_series_count} planned-series note(s)" unless learn_doc.css(".series-card--planned .series-card__planned-note").length == planned_series_count
   end
 
   SERIES.reject { |series| series["status"] == "planned" }.each do |series|
@@ -460,7 +518,10 @@ SITE.glob("**/*.html").each do |path|
     return_link = series_returns.first
 
     errors << "#{relative}: wrong series header target" unless internal_path(header_link&.[]("href")) == expected_series_path
-    errors << "#{relative}: wrong series return target" unless internal_path(return_link&.[]("href")) == expected_series_path
+    neighbors = SERIES_NEIGHBORS.fetch(post_url)
+    errors << "#{relative}: wrong next-lesson target" unless internal_path(return_link&.[]("href")) == (neighbors.last || expected_series_path)
+    nav_targets = doc.css(".post-navigation > *").map { |node| node["href"] && internal_path(node["href"]) }
+    errors << "#{relative}: previous/next must follow the series order" unless nav_targets == neighbors
     errors << "#{relative}: missing series title" unless header_link&.text&.include?(expected_series_title)
     errors << "#{relative}: missing lesson label" unless header_link&.text&.include?(expected_lesson_label)
     errors << "#{relative}: missing series progress" unless header_link&.text&.include?(expected_progress)
@@ -470,6 +531,11 @@ SITE.glob("**/*.html").each do |path|
   end
 
   errors << "#{relative}: expected header taxonomy navigation" unless doc.css("article > header .post-taxonomy").length == 1
+  metadata = doc.at_css("article > header > h1 + .post-meta")
+  unless metadata && doc.css("article > header .post-meta").one? && metadata.at_css(".post-taxonomy") &&
+         metadata.css(".readtime").one? && metadata.at_css("time")
+    errors << "#{relative}: group reading time, taxonomy and date immediately below title"
+  end
   errors << "#{relative}: category links remain in the post tail" unless doc.css('.post-tail-wrapper a[href*="/categories/"]').empty?
   errors << "#{relative}: tag links remain in the post tail" unless doc.css('.post-tail-wrapper a[href*="/tags/"]').empty?
 
@@ -829,7 +895,7 @@ SITE.glob("**/*.html").each do |path|
 
   prefix = relative.to_s.start_with?("en/") ? "/en" : ""
   expected_message_path = "#{prefix}/message/"
-  rendered_message_paths = doc.css('#sidebar a[aria-label="message"]').map { |node| internal_path(node["href"]) }
+  rendered_message_paths = doc.css('#sidebar a[data-contact="message"]').map { |node| internal_path(node["href"]) }
   errors << "#{relative}: wrong message contact link #{rendered_message_paths.inspect}" unless rendered_message_paths == [expected_message_path]
 
   nav_paths = doc.css("#sidebar .nav-item > a").map { |node| internal_path(node["href"]) }
@@ -852,12 +918,12 @@ SITE.glob("**/*.html").each do |path|
   errors << "#{relative}: wrong primary navigation order #{nav_paths.inspect}" unless nav_paths == expected_nav_paths
   index_paths = doc.css("#sidebar .sidebar-index .nav-item > a").map { |node| internal_path(node["href"]) }
   errors << "#{relative}: wrong bottom index group" unless index_paths == expected_nav_paths.last(3)
-  about = doc.at_css('#sidebar .sidebar-bottom a[aria-label="rss"] + a[aria-label="about"]')
+  about = doc.at_css('#sidebar .sidebar-bottom a[data-contact="rss"] + a[data-contact="about"]')
   errors << "#{relative}: About must follow RSS" unless about && internal_path(about["href"]) == "#{prefix}/about/"
   hidden_series_path = "#{prefix}/learn/agent-zero-to-one/"
   errors << "#{relative}: hidden series detail appears in primary tabs" if nav_paths.include?(hidden_series_path)
 
-  github_targets = doc.css('#sidebar a[aria-label="github"]').map { |node| node["href"] }
+  github_targets = doc.css('#sidebar a[data-contact="github"]').map { |node| node["href"] }
   errors << "#{relative}: wrong GitHub contact link #{github_targets.inspect}" unless github_targets == ["https://github.com/HaloXie"]
   errors << "#{relative}: public mailto link found" if source.match?(/mailto:/i)
   emails = source.scan(/[\w.%+-]+@[a-z0-9-]+\.[a-z.]{2,}/i).uniq.reject { |email| email == "git@github.com" || email.end_with?("@users.noreply.github.com") }
@@ -909,7 +975,7 @@ SITE.glob("labs/*/index.html").each do |page|
   icons = document.css("link[rel~='icon'][href]").map { |node| node["href"] }
   errors << "#{page.relative_path_from(SITE)}: no rel=icon link" if icons.empty?
   icons.each do |ref|
-    errors << "#{page.relative_path_from(SITE)}: missing icon #{ref}" unless ref.start_with?("/") && SITE.join(ref.delete_prefix("/")).file?
+    errors << "#{page.relative_path_from(SITE)}: missing icon #{ref}" unless ref.start_with?("/") && SITE.join(ref.delete_prefix("/").split("?").first).file?
   end
 end
 

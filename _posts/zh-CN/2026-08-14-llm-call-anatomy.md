@@ -103,17 +103,18 @@ Agent 最重要的工程边界是 ____
 
 ## 用 Pi 运行一次最小模型调用
 
-本文示例核对的是 [`earendil-works/pi`](https://github.com/earendil-works/pi) 的 `@earendil-works/pi-ai` **v0.84.2**，要求 Node.js `>= 22.19.0`。接口会继续变化，实际项目应固定版本并核对当前 README。
+本文示例用 [`earendil-works/pi`](https://github.com/earendil-works/pi) 的 `@earendil-works/pi-ai` **v1.12.0** 和 Node.js 26 核对过。接口会继续变化，实际项目应固定版本并核对当前 README。
+
+> **跟着课程走的话，这一课可以只读不装。** 下一课起，动手部分统一放在一个示例目录里，需要 Node.js 26 或更高版本，不需要模型凭据就能跑。
 
 先安装：
 
 ```bash
+pnpm add --ignore-scripts @earendil-works/pi-ai@1.12.0
 npm pkg set type=module
-pnpm add @earendil-works/pi-ai@0.84.2
-pnpm add -D tsx
 ```
 
-Pi 当前发布包使用 ESM，因此示例先把项目声明为 `type: module`。如果你的项目已经是 ESM，不需要重复执行第一条命令。
+Pi 当前发布包使用 ESM，因此示例把项目声明为 `type: module`。如果你的项目已经是 ESM，不需要执行第二条命令。`--ignore-scripts` 会跳过依赖自带的安装脚本，这个例子用不到它们；不加的话，pnpm 11 会提示有脚本未获批准，并以错误状态退出。
 
 创建 `llm-call.ts`：
 
@@ -159,12 +160,12 @@ console.log({
 });
 ```
 
-配置对应 Provider 的凭据后运行。以 OpenAI API Key 为例：
+配置对应 Provider 的凭据后，用 Node.js 直接运行这个 TypeScript 文件。以 OpenAI API Key 为例：
 
 ```bash
 OPENAI_API_KEY="..." \
 PI_MODEL="gpt-4o-mini" \
-pnpm exec tsx llm-call.ts
+node llm-call.ts
 ```
 
 不要把真实 Key 写进代码或提交进 Git。换 Provider 时，改用对应的 Provider factory、凭据环境变量和模型 ID；不要只修改一个字符串，就假设所有厂商协议完全相同。
@@ -235,10 +236,10 @@ Agent Loop：State → LLM Call → Action → Observation
 
 ## 参考资料
 
-- [`@earendil-works/pi-ai` README](https://github.com/earendil-works/pi/blob/main/packages/ai/README.md)：Pi 的 Provider、Context、stream、complete、usage 与 stop reason 接口。
-- [Pi `AssistantMessage` 与事件类型](https://github.com/earendil-works/pi/blob/main/packages/ai/src/types.ts)：本文响应结构和停止原因的代码来源。
+- [`@earendil-works/pi-ai` README](https://github.com/earendil-works/pi/blob/v1.12.0/packages/ai/README.md)：Pi 的 Provider、Context、stream、complete、usage 与 stop reason 接口。
+- [Pi `AssistantMessage` 与事件类型](https://github.com/earendil-works/pi/blob/v1.12.0/packages/ai/src/types.ts)：本文响应结构和停止原因的代码来源。
 - [Hugging Face Transformers：Generation strategies](https://github.com/huggingface/transformers/blob/main/docs/source/en/generation_strategies.md)：greedy、sampling、beam search 等生成策略。
 - Holtzman et al., [The Curious Case of Neural Text Degeneration](https://arxiv.org/abs/1904.09751)：概率采样与 nucleus sampling 的经典论文。
-- [OpenAI Cookbook：Reproducible outputs with `seed`](https://github.com/openai/openai-cookbook/blob/main/examples/Reproducible_outputs_with_the_seed_parameter.ipynb)：为什么可复现性通常是“更稳定”，而不是绝对保证。
+- [OpenAI Cookbook：Reproducible outputs with `seed`](https://developers.openai.com/cookbook/examples/reproducible_outputs_with_the_seed_parameter)：为什么可复现性通常是“更稳定”，而不是绝对保证。
 
 本文的流程、例子和类比均为教学整理，不是对上述资料的翻译或图表复刻。

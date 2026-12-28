@@ -78,7 +78,7 @@
   --media-aspect: 16 / 9;
 
   /* Global shell role */
-  --desktop-sidebar-width: 18rem;
+  --desktop-sidebar-width: 15rem;
   --page-width: 100rem;
   --page-gutter: clamp(1.25rem, 2.2vw, 2.75rem);
 }
@@ -135,6 +135,7 @@ html:lang(en) {
   --text-muted-color: var(--ink-muted);
   --heading-color: var(--ink-strong);
   --label-color: var(--ink-label);
+  --blockquote-text-color: var(--ink-label);
   --link-color: var(--accent);
   --link-underline-color: var(--accent-soft);
   --button-bg: var(--surface-soft);
@@ -190,6 +191,7 @@ html:lang(en) {
   --text-muted-color: var(--ink-muted);
   --heading-color: var(--ink-strong);
   --label-color: var(--ink-label);
+  --blockquote-text-color: var(--ink-label);
   --link-color: var(--accent);
   --link-underline-color: var(--accent-soft);
   --button-bg: var(--surface-soft);
@@ -206,6 +208,85 @@ html:lang(en) {
   --card-hover-bg: transparent;
   --card-shadow: none;
   --toc-highlight: var(--accent);
+}
+
+/* Chirpy 其余的颜色变量。明暗共用同一组映射，颜色由上面两块 token 决定；
+   升级主题后跑一遍颜色扫描，新增变量补在这里，不在组件里逐个覆盖。 */
+:root[data-bs-theme],
+[data-bs-theme] {
+  --avatar-border-color: var(--border);
+  --blockquote-border-color: var(--accent);
+  --btn-backtotop-border-color: var(--border);
+  --btn-backtotop-color: var(--ink-muted);
+  --btn-paginator-hover-color: var(--surface-soft);
+  --btn-patinator-text-color: var(--ink);
+  --btn-share-color: var(--ink-muted);
+  --btn-share-hover-color: var(--accent);
+  --card-header-bg: var(--surface-soft);
+  --categories-border: var(--border);
+  --categories-hover-bg: var(--surface-soft);
+  --categories-icon-hover-color: var(--accent);
+  --checkbox-checked-color: var(--accent);
+  --checkbox-color: var(--border-strong);
+  --clipboard-checked-color: var(--success);
+  --code-color: var(--ink);
+  --code-header-icon-color: var(--ink-muted);
+  --code-header-muted-color: var(--border-strong);
+  --code-header-text-color: var(--ink-muted);
+  --dash-color: var(--border);
+  --filepath-text-color: var(--ink-label);
+  --footnote-target-bg: var(--highlight-soft);
+  --highlight-lineno-color: var(--ink-muted);
+  --highlighter-rouge-color: var(--accent);
+  --img-bg: var(--surface-soft);
+  --inline-code-bg: var(--surface-soft);
+  --input-focus-border-color: var(--accent);
+  --kbd-bg-color: var(--surface);
+  --kbd-text-color: var(--ink);
+  --kbd-wrap-color: var(--border-strong);
+  --language-border-color: var(--border);
+  --menu-active-color: var(--accent-hover);
+  --menu-bg: var(--surface);
+  --menu-border-color: var(--border);
+  --menu-highlight-bg: var(--surface-soft);
+  --post-list-text-color: var(--ink-muted);
+  --prompt-text-color: var(--ink-label);
+  --prompt-info-bg: var(--surface-accent);
+  --prompt-info-icon-color: var(--accent);
+  --prompt-tip-bg: var(--success-soft);
+  --prompt-tip-icon-color: var(--success);
+  --prompt-warning-bg: var(--warning-soft);
+  --prompt-warning-icon-color: var(--warning);
+  --prompt-danger-bg: var(--warning-soft);
+  --prompt-danger-icon-color: var(--warning);
+  --search-icon-color: var(--ink-muted);
+  --search-tag-bg: var(--surface-soft);
+  --sidebar-btn-color: var(--ink-muted);
+  --sidebar-muted-color: var(--ink-label);
+  --site-subtitle-color: var(--ink-muted);
+  --site-title-color: var(--ink-strong);
+  --tag-border: var(--border);
+  --tag-hover: var(--surface-soft);
+  --tag-shadow: transparent;
+  --tb-border-color: var(--border);
+  --tb-even-bg: transparent;
+  --tb-odd-bg: transparent;
+  --text-muted-highlight-color: var(--ink-label);
+  --timeline-color: var(--border);
+  --timeline-node-bg: var(--border-strong);
+  --timeline-year-dot-color: var(--canvas);
+  --toc-popup-border-color: var(--border);
+}
+
+/* 代码块底色要配合各自的语法高亮色，明暗分开定。 */
+:root[data-bs-theme='light'],
+[data-bs-theme='light'] {
+  --highlight-bg-color: var(--surface);
+}
+
+:root[data-bs-theme='dark'],
+[data-bs-theme='dark'] {
+  --highlight-bg-color: var(--code-bg);
 }
 
 body {
@@ -238,7 +319,9 @@ h1 {
   outline-offset: var(--focus-offset);
 }
 
-:where(code, kbd, pre) {
+code,
+kbd,
+pre {
   font-family: var(--font-mono);
   font-variant-ligatures: none;
   font-feature-settings: 'liga' 0, 'calt' 0;

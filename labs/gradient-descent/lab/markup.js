@@ -32,7 +32,7 @@ export const MARKUP = `
   </div>
 
   <div class="kit-panel right" data-dock="right">
-    <div class="kit-row"><h3><span>学习率</span><span class="rv" id="lr-read"></span></h3><div id="seg-lr" data-embed="hide"></div></div>
+    <div class="kit-row"><h3><span>学习率</span><span class="rv" id="lr-read"></span></h3><div id="seg-lr"></div></div>
     <div class="kit-row"><h3><span>动量</span></h3><div id="seg-m"></div></div>
     <div class="kit-row btns">
       <button type="button" id="btn-step" class="kit-btn">单步</button>
@@ -44,7 +44,5 @@ export const MARKUP = `
     </div>
     <div class="kit-row"><h3><span>机位</span></h3><div id="seg-view"></div>
       <div class="note" data-embed="hide">台面上的旋钮调学习率，三个按钮依次是单步、播放、重置；拖动画面旋转，滚轮缩放。</div>
-    </div>
-    <div id="perf" data-embed="hide"></div>
-  </div>
+    </div>  </div>
 `;

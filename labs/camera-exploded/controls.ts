@@ -5,7 +5,7 @@ import { mountButton } from '../shared/antd-controls.mjs';
 // each visible Ant button owns one click that dispatches exactly one original click.
 const wired = new WeakSet<HTMLButtonElement>();
 function connect() {
-  for (const original of document.querySelectorAll<HTMLButtonElement>('#app button:not(.ant-btn), .kit-modal button:not(.ant-btn)')) {
+  for (const original of document.querySelectorAll<HTMLButtonElement>('#app button:not(.ant-btn):not(.ph-card), .kit-modal button:not(.ant-btn)')) {
     if (wired.has(original) || original.closest('.lab-control')) continue;
     wired.add(original);
     const visible = original.cloneNode(true) as HTMLButtonElement;

@@ -14,7 +14,7 @@ def fixture
     root = Pathname.new(directory)
     %w[_posts assets].each { |entry| FileUtils.cp_r(ROOT.join(entry), root.join(entry)) }
     root.join("scripts").mkpath
-    %w[check-content-images.rb content-image-exceptions.yml].each do |file|
+    %w[check-content-images.rb webp-dimensions.rb content-image-exceptions.yml].each do |file|
       FileUtils.cp(ROOT.join("scripts", file), root.join("scripts", file))
     end
     yield root

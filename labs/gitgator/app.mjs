@@ -251,8 +251,8 @@ async function showVersion() {
 
 function setupStatic() {
   $('title').textContent = t.demo;
-  $('back').textContent = t.back;
-  if (lang === 'en') ($('back')                     ).href = '/en/projects/gitgator/';
+  $('product').textContent = t.product;
+  if (lang === 'en') ($('product')                     ).href = '/en/projects/gitgator/';
   $('scene-label').textContent = t.scenes;
   $('reset').textContent = t.reset;
   $('from-install').textContent = t.fromInstall;
