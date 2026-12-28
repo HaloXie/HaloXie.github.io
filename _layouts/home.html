@@ -1,0 +1,21 @@
+---
+# Site-owned static layout; derived from Chirpy 7.6.0 (MIT), preserving content and URL contracts.
+layout: default
+---
+
+{% include lang.html %}
+
+{% assign featured_posts = '' | split: '' %}
+{% for post in site.posts %}
+  {% if post.pin == true and post.hidden != true %}
+    {% assign featured_posts = featured_posts | push: post %}
+  {% endif %}
+{% endfor %}
+
+<div class="home-intro">
+  <p class="home-intro__eyebrow">HALO XIE / RECOMMENDED</p>
+  <h1>推荐阅读</h1>
+  <p>从这里开始，查看我最希望读者先读的文章。完整文章流已经移到 Blog。</p>
+</div>
+
+{% include post-card-grid.html posts=featured_posts id='post-list' lang=lang %}

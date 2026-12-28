@@ -1,0 +1,17 @@
+---
+# Site-owned static layout; derived from Chirpy 7.6.0 (MIT), preserving content and URL contracts.
+layout: page
+# The Category layout
+---
+
+{% include lang.html %}
+
+<div id="page-category">
+  <h1 class="ps-lg-2">
+    <i class="far fa-folder-open fa-fw text-muted"></i>
+    {{ page.title }}
+    <span class="lead text-muted ps-2">{{ page.posts | size }}</span>
+  </h1>
+
+  {% include post-card-grid.html posts=page.posts id='category-post-list' lang=lang %}
+</div>

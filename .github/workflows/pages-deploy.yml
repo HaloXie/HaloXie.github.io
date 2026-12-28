@@ -1,0 +1,109 @@
+name: "Build and Deploy"
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths-ignore:
+      - .gitignore
+      - README.md
+      - LICENSE
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow one concurrent deployment
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          # submodules: true
+          # If using the 'assets' git submodule from Chirpy Starter, uncomment above
+          # (See: https://github.com/cotes2020/chirpy-starter/tree/main/assets)
+
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 3.4
+          bundler-cache: true
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install search indexer
+        run: npm ci
+
+      - name: Test JavaScript
+        run: npm test
+
+      - name: Verify translation pairs
+        run: ruby scripts/check-translations.rb
+
+      - name: Verify learning paths and category catalog
+        run: ruby scripts/check-series.rb
+
+      - name: Verify reference links
+        run: ruby scripts/check-reference-links.rb
+
+      - name: Verify source content and images
+        run: ruby scripts/check-content-images.rb
+
+      - name: Check out pinned product versions and build their labs
+        run: ruby scripts/fetch-products.rb
+
+      - name: Build site
+        run: bundle exec jekyll b -d "_site${{ steps.pages.outputs.base_path }}"
+        env:
+          JEKYLL_ENV: "production"
+
+      - name: Build Pagefind index
+        run: npm run index:search -- --site "_site${{ steps.pages.outputs.base_path }}" --output-path "_site${{ steps.pages.outputs.base_path }}/pagefind"
+
+      - name: Verify rendered localization
+        run: bundle exec ruby scripts/check-rendered-site.rb
+
+      - name: Verify product pages and labs match pinned versions
+        run: bundle exec ruby scripts/check-product-versions.rb
+
+      - name: Test site
+        run: |
+          bundle exec htmlproofer _site \
+            \-\-disable-external \
+            \-\-ignore-urls "/^http:\/\/127.0.0.1/,/^http:\/\/0.0.0.0/,/^http:\/\/localhost/"
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: "_site${{ steps.pages.outputs.base_path }}"
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

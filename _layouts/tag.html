@@ -1,0 +1,16 @@
+---
+# Site-owned static layout; derived from Chirpy 7.6.0 (MIT), preserving content and URL contracts.
+layout: page
+# The layout for Tag page
+---
+
+{% include lang.html %}
+
+<div id="page-tag">
+  <h1 class="ps-lg-2">
+    <i class="fa fa-tag fa-fw text-muted"></i>
+    {{ page.title }}
+    <span class="lead text-muted ps-2">{{ page.posts | size }}</span>
+  </h1>
+  {% include post-card-grid.html posts=page.posts id='tag-post-list' lang=lang %}
+</div>

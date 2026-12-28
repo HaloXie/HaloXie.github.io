@@ -1,0 +1,82 @@
+{% assign card_posts = include.posts %}
+{% assign card_list_id = include.id | default: 'post-card-grid' %}
+
+<div id="{{ card_list_id }}" class="post-card-grid{% if card_list_id == 'post-list' %} flex-grow-1 px-xl-1{% endif %}">
+  {% for post in card_posts %}
+    {% assign card_src = nil %}
+    {% assign card_alt = 'Preview Image' %}
+    {% assign card_lqip_attr = '' %}
+
+    {% if post.image %}
+      {% assign card_src = post.image.path | default: post.image %}
+
+      {% if post.media_subpath %}
+        {% unless card_src contains '://' %}
+          {% assign card_src = post.media_subpath
+            | append: '/'
+            | append: card_src
+            | replace: '///', '/'
+            | replace: '//', '/'
+          %}
+        {% endunless %}
+      {% endif %}
+
+      {% if post.image.lqip %}
+        {% assign card_lqip = post.image.lqip %}
+
+        {% if post.media_subpath %}
+          {% unless card_lqip contains 'data:' %}
+            {% assign card_lqip = post.media_subpath
+              | append: '/'
+              | append: card_lqip
+              | replace: '///', '/'
+              | replace: '//', '/'
+            %}
+          {% endunless %}
+        {% endif %}
+
+        {% assign card_lqip_attr = 'lqip="' | append: card_lqip | append: '"' %}
+      {% endif %}
+
+      {% assign card_alt = post.image.alt | xml_escape | default: 'Preview Image' %}
+    {% endif %}
+
+    {% assign card_summary = post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 180 %}
+
+    <article class="card-wrapper">
+      <a href="{{ post.url | relative_url }}" class="card post-preview">
+        {% if card_src %}
+          <div
+            class="post-card__media"
+            role="img"
+            aria-label="{{ card_alt }}"
+            style="--post-card-image: url('{{ card_src }}');"
+          ></div>
+        {% endif %}
+
+        <div class="card-body d-flex flex-column">
+          <h2 class="card-title">{{ post.title }}</h2>
+
+          {% if card_summary != empty %}
+            <p class="card-text">{{ card_summary }}</p>
+          {% endif %}
+
+          <div class="post-meta mt-auto">
+            <span class="post-meta__date">
+              <i class="far fa-calendar fa-fw me-1"></i>
+              {% include datetime.html date=post.date lang=include.lang %}
+            </span>
+
+            {% if post.categories.size > 0 %}
+              <span class="post-meta__category">
+                {% for category in post.categories %}
+                  {{ category }}{% unless forloop.last %}, {% endunless %}
+                {% endfor %}
+              </span>
+            {% endif %}
+          </div>
+        </div>
+      </a>
+    </article>
+  {% endfor %}
+</div>

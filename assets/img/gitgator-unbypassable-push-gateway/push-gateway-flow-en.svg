@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Pulls go direct, pushes are routed</title>
+  <desc id="description">The read path uses per-owner read-only tokens from Keychain and skips the gateway. The write path leaves origin alone: a global pushInsteadOf rewrites push URLs, and git-remote-gitgator routes them by host. A GitHub repo's owner must be allowed; the gateway refreshes its cache and checks the push, forwarding it only if the check passes. Pass hosts push unchanged; other hosts are refused. Local paths are not rewritten.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L12 6 0 12z" fill="#303b35"/>
+    </marker>
+  </defs>
+  <path fill="#fff9e9" d="M0 0h1200v675H0z"/>
+  <rect x="22" y="22" width="1156" height="631" rx="26" fill="none" stroke="#303b35" stroke-width="2"/>
+  <path d="M52 112H1148M52 300H1148" stroke="#b7ad92" stroke-width="2"/>
+
+  <g stroke="#303b35" stroke-width="4" stroke-linecap="round" fill="none" marker-end="url(#arrow)">
+    <path d="M360 221H435"/>
+    <path d="M765 221H840"/>
+    <path d="M361 423H435"/>
+    <path d="M766 423H840"/>
+    <path d="M598 485V513H204V536"/>
+    <path d="M598 485V536"/>
+  </g>
+
+  <g stroke="#303b35" stroke-width="2.5">
+    <rect x="52" y="164" width="308" height="112" rx="17" fill="#dbedfa"/>
+    <rect x="436" y="164" width="329" height="112" rx="17" fill="#dbedfa"/>
+    <rect x="841" y="164" width="307" height="112" rx="17" fill="#dbedfa"/>
+    <rect x="52" y="363" width="309" height="122" rx="17" fill="#ffedb1"/>
+    <rect x="436" y="363" width="330" height="122" rx="17" fill="#ffedb1"/>
+    <rect x="841" y="363" width="307" height="122" rx="17" fill="#d9efdf"/>
+    <rect x="52" y="537" width="309" height="91" rx="17" fill="#dbedfa"/>
+    <rect x="436" y="537" width="330" height="91" rx="17" fill="#fce2c1"/>
+    <rect x="841" y="537" width="307" height="91" rx="17" fill="#fff9e9" stroke="#a39473"/>
+  </g>
+
+  <g font-family="Helvetica Neue, Arial, sans-serif" fill="#252d29">
+    <text x="52" y="81" font-size="46" font-weight="700">Pulls go direct, pushes are routed</text>
+    <text x="52" y="149" font-size="29" font-weight="700">Read | skips the gateway</text>
+    <text x="52" y="347" font-size="29" font-weight="700">Write | origin unchanged</text>
+    <g text-anchor="middle" font-size="30" font-weight="700">
+      <text x="206" y="214" font-size="27">fetch / pull / clone</text>
+      <text x="600" y="212">Read-only token</text>
+      <text x="995" y="212">Straight to GitHub</text>
+      <text x="206" y="415">git push</text>
+      <text x="601" y="415">Route by host</text>
+      <text x="995" y="401" font-size="27">GitHub | via gateway</text>
+      <text x="206" y="574">Pass hosts</text>
+      <text x="601" y="574">Other hosts</text>
+      <text x="995" y="574">Local paths</text>
+    </g>
+    <g text-anchor="middle" font-size="22">
+      <text x="600" y="249">per owner, from Keychain</text>
+      <text x="995" y="249">SSH URLs go over HTTPS</text>
+      <text x="206" y="454">global pushInsteadOf</text>
+      <text x="601" y="454">git-remote-gitgator</text>
+      <text x="995" y="436">check owner, refresh, scan</text>
+      <text x="995" y="467">forward only if it passes</text>
+      <text x="206" y="608">pushed as is, no scan</text>
+      <text x="601" y="608">refused</text>
+      <text x="995" y="608">not rewritten or blocked</text>
+    </g>
+  </g>
+</svg>

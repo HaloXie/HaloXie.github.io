@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Halo Xie site mark</title>
+  <desc id="desc">A geometric H and X mark for the Halo Xie technical blog.</desc>
+  <rect width="512" height="512" rx="112" fill="#111827"/>
+  <path fill="#F8FAFC" d="M128 132h64v248h-64zM320 132h64v248h-64zM176 224h160v64H176z"/>
+  <path fill="#2DD4BF" d="m228 132 52 0-52 248h-52z"/>
+  <path fill="#F59E0B" d="m284 132h52l-52 248h-52z" opacity=".95"/>
+  <circle cx="256" cy="256" r="13" fill="#F8FAFC"/>
+</svg>

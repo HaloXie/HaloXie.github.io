@@ -1,0 +1,23 @@
+<div class="learning-hub">
+  <header class="learning-hub__intro">
+    <p>{% if active_lang == 'en' %}Predict what will happen, change one thing, and see the result. These interactive lessons are in Beta and run in your browser.{% else %}先预测，再动手改变一个条件，看看结果如何变化。这些互动实验课仍处于 Beta 阶段，可直接在浏览器中体验。{% endif %}</p>
+  </header>
+
+  <div class="category-grid">
+    {% for lab in site.data.labs.labs %}
+      {% assign locale = lab.locales[active_lang] %}
+      {% unless locale %}{% continue %}{% endunless %}
+      {% assign lab_path = locale.path | default: lab.path %}
+      <article class="category-tile">
+        <div class="category-tile__title">
+          <div>
+            <h3><a href="{{ lab_path | relative_url }}">{{ locale.title }}</a></h3>
+            <span>{{ lab.format }}</span>
+          </div>
+        </div>
+        <p>{{ locale.description }}</p>
+        <a class="category-tile__link" href="{{ lab_path | relative_url }}">{{ locale.action }} <span aria-hidden="true">→</span></a>
+      </article>
+    {% endfor %}
+  </div>
+</div>
