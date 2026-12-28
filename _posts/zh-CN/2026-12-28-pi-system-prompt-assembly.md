@@ -70,6 +70,43 @@ Pi 也在这上面多花过钱。它的默认提示词里原来有当天日期�
 
 Pi 也不会自己发现文件变了，要你输入 `/reload` 才重新读。它多做的一步在重新读之后：提示词分成有名字的块，哪一块变了，[只把那一块找出来](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/src/core/system-prompt.ts#L237)，当成一条新的系统消息追加在历史末尾，开头一个字不动。有些模型不接受中途出现系统消息，那就只好[合并回开头](https://github.com/earendil-works/pi/blob/v1.12.0/packages/ai/src/utils/transcript.ts#L108)，付一次全部重算的钱。
 
+## 命中以后，还会怎么丢
+
+前缀一个字没动，缓存照样会丢。常见的有两种：中途换了模型，或者停得太久。
+
+先看换模型。简单的活交给便宜的模型，听起来一定省钱，可缓存是每个模型各存各的。我写好一段固定的历史：3 个问题，每个问题读 3 个文件再回答，一共 12 次请求。各组发出去的内容一样，只有接请求的模型不同。甲是 Gemini 4 Neon，乙是 Gemini 4 Hydrogen，单价是甲的一半。每组 8 个会话，取中位数：
+
+| 12 次请求分别给谁 | 没命中的输入 token | 输入费（按 2026-12-28 的价格） |
+| --- | ---: | ---: |
+| 一直用甲 | 40915 | $0.133 |
+| 新提问时换：甲甲甲甲 乙乙乙乙 甲甲甲甲 | 48226 | $0.127 |
+| 每个问题中途都换：甲甲乙乙 甲甲乙乙 甲甲乙乙 | 49470 | $0.112 |
+| 中途只换一次：甲甲乙乙 乙乙乙乙 乙乙乙乙 | 44552 | $0.084 |
+
+每组的输入总量都是 11 万左右。没命中的部分包括每次新加的内容，所以一直用甲也不是 0。甲偶尔会漏掉一次命中，原因我没查到。前两行里，同一组的会话之间能差出将近一万 token，这两行的高低不能太当真。
+
+乙第一次接手时，命中是 0。我以为来回换 5 次，就要从头算 5 次，结果没有：换回甲，它之前存的那一段还在，只补算中间没见过的部分。**换模型要重算的，是新接手的模型没见过的那一段。** 会话越长，第一次换过去就越贵。
+
+表里换了反而便宜，是因为历史只有几千到一万多 token，乙又便宜一半。按同样的单价，历史有 10 万 token 时，留在甲，这段历史按命中价算是 0.015 美元；换给乙，第一次要按原价付 0.15 美元，是 10 倍。之后乙每次只省 0.0075 美元，光看这段历史，要再请求 18 次才追平。这是现在的价格。2027-01-12 起，Gemini 4 系列[写缓存要按输入价的 1.25 倍收费](https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes)，换给乙的第一次就变成 0.1875 美元，要 23 次才追平。
+
+Pi 可以注册一个“虚拟模型”，每次请求前由一个路由函数决定交给哪个真实模型。它会告诉路由函数[这次请求是怎么来的](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/src/core/virtual-models.ts#L43-L50)：用户刚说了话、工具跑完接着问，还是失败重试。[文档的建议](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/docs/virtual-models.md#L84)是，后两种留在原来的模型上。上面 12 次请求里有 9 次是工具跑完接着问，要是每次都重新挑模型，换的次数很容易失控。还有[第 05 课](/learn/build-pi-agent/pi-provider-adapters/)讲过的思考内容：换了模型就整块丢掉，活干到一半时丢，新模型看不到刚才为什么这么做。这一项我没有测。
+
+Pi 自带的[路由示例](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/examples/extensions/jev-router.ts#L9-L12)偏偏在工具跑完时换：贵的模型负责看代码、定方案、改第一处，改成功后就交给便宜的，以后不再换回来。算一下就明白它为什么敢。不太难的任务，它从 GPT-5.6 Terra 换到 Luna：Terra 命中缓存的价格是每百万 token 0.20 美元，Luna 从头算并写进缓存是 0.25 美元，几乎一样。**该不该换，先拿新模型没命中的价格，去比旧模型命中的价格。**
+
+再看停得太久。Claude 的缓存[默认只留 5 分钟](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)，每用一次重新计时。跑一次长测试，或者你去吃个饭，就过期了。Pi 会在第 4 分半钟把上一次请求原样再发一遍，[只要 1 个输出 token](https://github.com/earendil-works/pi/blob/v1.12.0/packages/ai/src/cache-warming.ts#L78-L80)，花一点读缓存的钱，把时间续上。
+
+续也要花钱，所以它先算账：缓存丢了要多花多少，乘上你会接着聊的概率，再减去续这一次的钱，[不到 0.05 美元就不续](https://github.com/earendil-works/pi/blob/v1.12.0/packages/ai/src/cache-warming.ts#L83-L107)。任务还在跑，概率算 100%；停下来等你时只算 15%，[注释](https://github.com/earendil-works/pi/blob/v1.12.0/packages/ai/src/cache-warming.ts#L39-L43)说这是他们从自己的使用里量出来的。我用 Pi 的这个函数，算出输入至少要多长才值得续：
+
+| | 任务还在跑 | 停下来等你 |
+| --- | ---: | ---: |
+| Claude Opus 5.6 | 1.1 万 token | 9.7 万 token |
+| Claude Sonnet 5.6 | 2.2 万 token | 19.3 万 token |
+| Claude Haiku 5.5 | 10.1 万 token | 100 万的窗口装满也不续 |
+
+人走开以后，多数会话不值得续。就算值得，离上一次真正的请求满 30 分钟也会停。
+
+这张表是按公式和单价算的，续缓存的效果我没有实测。Pi 也只给标了有效期的模型续，它的模型表里，OpenAI 和 Google 官方接口的模型都没有标。按 Google 现在的规则，定期发请求保温，[也不保证缓存还在](https://aistudio.google.com/docs/caching)；2027-01-12 起，Gemini 4 系列的缓存才会[至少保留 5 分钟](https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes)。
+
 ## 说明文件从哪里找
 
 项目说明就是仓库里的 `AGENTS.md`，写着用什么包管理器、测试怎么跑。它要在每个会话里都出现，所以进系统提示词。
@@ -141,9 +178,12 @@ Pi 会不会先问信不信任这个目录：不会
 ```bash
 node lessons/16-system-prompt.ts 10   # 第一节不要模型，后两节要接真实模型
 node --test src/context/context.test.ts
+
+# 换模型和续缓存。不设环境变量时只算续缓存的门槛；8 是每组会话数，跑了 8 分钟
+LLM_BASE_URL=... LLM_API_KEY=... LLM_MODELS=甲,乙 LLM_PRICES=3/0.15,1.5/0.075 node lessons/16-switch-model.ts 8
 ```
 
-环境变量同第 14 课。
+环境变量同第 14 课。`LLM_PRICES` 是两个模型每百万 token 的输入价和命中价，不写就只报 token。文中的单价来自 [Google](https://aistudio.google.com/docs/pricing)、[OpenAI](https://developers.openai.com/api/docs/pricing) 和 [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) 的公开价目，2026-12-28 查的；费用是用 token 数乘单价算的，不是账单。
 
 数字来自 2026-12-28。`gpt-5.4-mini` 的缓存是自动的。Claude Haiku 5.5 在我这里 32 个会话全部是 0，它需要在请求里[标出缓存到哪里](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)，我用的 OpenAI 兼容格式没有带这个标记，所以缓存这一节没有 Claude 的结果。说明文件外层在前、里层在后，是照着 Pi 做的，换个顺序模型会不会更听话，我没有测。
 
@@ -152,4 +192,5 @@ node --test src/context/context.test.ts
 - Pi 1.12.0，[`system-prompt.ts`](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/src/core/system-prompt.ts)：分块、排序、找出变了的那一块。
 - Pi 1.12.0，[`resource-loader.ts`](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/src/core/resource-loader.ts#L262-L310)：逐级查找说明文件。
 - Pi 1.12.0，[Security](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/docs/security.md)：信任项目之后会加载什么。
+- Pi 1.12.0，[Virtual Models](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/docs/virtual-models.md) 与 [`cache-warming.ts`](https://github.com/earendil-works/pi/blob/v1.12.0/packages/ai/src/cache-warming.ts)：什么时候换模型，什么时候续缓存。
 - OpenAI，[Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)：前缀要多长才会缓存，`cached_tokens` 在哪里看。

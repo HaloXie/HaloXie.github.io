@@ -41,11 +41,13 @@ node src/cli.ts --help
 | `src/model/` | 流式拼装、两家接口、重试 | 04–06 |
 | `src/execute.ts`、`validate.ts` | 校验、钩子、并行、取消 | 07–09 |
 | `src/tools/` | read、edit、write、bash | 10–12 |
-| `src/session/` | 存档、分支、压缩 | 13–15 |
+| `src/session/`、`context/edit.ts` | 存档、分支、压缩；让模型看不到某一条 | 13–15 |
 | `src/context/`、`extensions.ts` | 系统提示词、Skill、扩展 | 16–18 |
 | `src/ui/`、`agent.ts`、`modes/`、`cli.ts` | 界面、队列、三种模式、入口 | 19–21 |
 | `src/recover.ts`、`codemode.ts` | 崩溃恢复、让模型写脚本调工具；命令行还没接上，用法看对应的课程脚本 | 22–23 |
 | `src/evals/` | 和真 Pi 对比的任务与评测程序 | 24 |
+| `src/approval.ts` | 等人批准时退出进程，批准后接着跑；命令行还没接上 | 25 |
+| `src/tool-search.ts` | 工具太多时，搜到再加载；命令行还没接上 | 26 |
 | `lessons/` | 每课的实验脚本，编号就是课号 | |
 
 课程脚本多数不需要模型。需要的会在开头写明，读的环境变量是 `LLM_BASE_URL`、`LLM_API_KEY`，以及 `LLM_MODEL` 或 `LLM_MODELS`。

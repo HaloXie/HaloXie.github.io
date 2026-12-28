@@ -36,9 +36,9 @@ toc: true
 所以回到过去，要紧的只有挪叶子那一行（在 `src/session/store.ts`）：
 
 ```ts
-branch(id: string | null) {
-  if (id !== null && !this.#byId.has(id)) throw new Error(`没有 ${id} 这一条`);
-  this.#leaf = id;
+branch(entryId: string | null): void {
+  if (entryId !== null && !this.#byId.has(entryId)) throw new Error(`没有 ${entryId} 这一条`);
+  this.#leaf = entryId;
 }
 ```
 
@@ -82,7 +82,7 @@ Pi 1.12.0  退出前看到 1 条，重新打开看到 3 条
 
 回到开头的问题。退回去以后，模型看到的历史里还留着它读过的旧文件内容，它想不到文件已经变了。
 
-把开头的场景每组跑 10 次。为了好判对错，我要求模型最后一行只写数字，写 800 算对：
+把开头的场景分成下面三组，每组跑 10 次。为了好判对错，我要求模型最后一行只写数字，写 800 算对：
 
 | 退回去的时候 | gpt-5.4-mini 重新读了文件 | gpt-5.4-mini 答对 | Claude Haiku 5.5 重新读了文件 | Claude Haiku 5.5 答对 |
 | --- | ---: | ---: | ---: | ---: |
@@ -120,7 +120,7 @@ export function leftBehind(session: Session, targetId: string | null): Entry[] {
 可是选了不写，就又回到了表里“只动指针”那一行。于是我把它拆成两半：讲经过的那段由模型写，可以不要；**文件被改过这件事由程序说，不能省。** 哪些文件改过，从 `edit` 和 `write` 的调用记录里就能数出来，不用请模型回忆。`switchBranch` 的后半段在 `src/session/branch.ts`：
 
 ```ts
-const files = modifiedFiles(messages);
+const files = modifiedFiles(messagesIn(left)); // 数原始记录：藏掉一次写入，磁盘照样改过
 const parts = options.model && messages.length > 0 ? [await summarize(options.model, serialize(messages), INSTRUCTIONS, options.signal)] : [];
 // 文件不会跟着对话回退，这句话不管要不要摘要都得说
 if (files.length > 0) parts.push(`磁盘上的文件没有跟着对话回退，仍是那条路改过的样子。动它们之前先重新读：\n${files.join("\n")}`);
@@ -129,7 +129,7 @@ else session.branch(goto);
 return { draft: asked, files };
 ```
 
-`goto` 是叶子要停的位置，`asked` 是选中的那句用户原话。`branchWithSummary` 先把叶子挪到 `goto`，再在后面接一条记录，内容就是 `parts` 拼起来的文字。发给模型时，这条记录会变成一条用户消息，开头注明“刚才试过另一条路，又回到了这里”。
+`left` 是离开的那一支，`messages` 是其中模型看得到的消息（下一课会讲怎样藏掉一条）。`goto` 是叶子要停的位置，`asked` 是选中的那句用户原话。`branchWithSummary` 先把叶子挪到 `goto`，再在后面接一条记录，内容就是 `parts` 拼起来的文字。发给模型时，这条记录会变成一条用户消息，开头注明“刚才试过另一条路，又回到了这里”。
 
 提醒不是万能的，`gpt-5.4-mini` 读了它，10 次里仍有 4 次没去重读。不过它不用多调一次模型，就能把答对的从 1 次提到 6 次，值得一直带着。返回值里的 `files` 留给界面，好让用户也知道哪些文件没有退回去。
 

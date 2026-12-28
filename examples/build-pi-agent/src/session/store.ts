@@ -2,6 +2,7 @@
 import { randomUUID } from "node:crypto";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, statSync, truncateSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
+import { project } from "../context/edit.ts";
 import type { Message } from "../types.ts";
 
 type Base = { id: string; parentId: string | null; timestamp: string };
@@ -10,7 +11,10 @@ export type MessageEntry = Base & { type: "message"; message: Message };
 export type CompactionEntry = Base & { type: "compaction"; summary: string; firstKeptId: string };
 /** 离开 fromId 那一支时留下的摘要 */
 export type BranchSummaryEntry = Base & { type: "branch_summary"; summary: string; fromId: string };
-export type Entry = MessageEntry | CompactionEntry | BranchSummaryEntry;
+/** 改前面某一条给模型看的样子：第一个 id 换成 text（null 表示隐藏），其余的都隐藏 */
+export type ContextEditEntry = Base & { type: "context_edit"; ids: string[]; text: string | null };
+export type VisibleEntry = MessageEntry | CompactionEntry | BranchSummaryEntry;
+export type Entry = VisibleEntry | ContextEditEntry;
 type NewEntry = Entry extends infer E ? (E extends Entry ? Omit<E, keyof Base> : never) : never;
 type Header = { type: "session"; version: 1; id: string; timestamp: string; cwd: string };
 
@@ -59,6 +63,10 @@ export class Session {
   async appendCompaction(summary: string, firstKeptId: string): Promise<string> {
     return this.#write({ type: "compaction", summary, firstKeptId });
   }
+  /** 只管写。校验和配对在 context/edit.ts 的 editContext */
+  async appendContextEdit(ids: string[], text: string | null): Promise<string> {
+    return this.#write({ type: "context_edit", ids, text });
+  }
 
   /** 回到某一条。只动指针，不写文件，也不删任何东西 */
   branch(entryId: string | null): void {
@@ -90,9 +98,14 @@ export class Session {
     return path.reverse();
   }
 
+  /** 当前这条路径在模型眼里的样子：隐藏的拿掉，替换的换好 */
+  visiblePath(): VisibleEntry[] {
+    return project(this.path());
+  }
+
   /** 发给模型的消息：当前这条路径，压缩过的部分换成摘要 */
   messages(): Message[] {
-    const path = this.path();
+    const path = this.visiblePath();
     const last = path.findLastIndex((entry) => entry.type === "compaction");
     const compaction = path[last];
     if (compaction?.type !== "compaction") return path.flatMap(toMessage);
@@ -147,7 +160,7 @@ function parseLine(line: string): any[] {
 
 const note = (title: string, summary: string): Message => ({ role: "user", content: `${title}：\n<summary>\n${summary}\n</summary>` });
 
-function toMessage(entry: Entry): Message[] {
+function toMessage(entry: VisibleEntry): Message[] {
   if (entry.type === "message") return [entry.message];
   if (entry.type === "branch_summary") return [note("刚才试过另一条路，又回到了这里。那条路的摘要", entry.summary)];
   return []; // 更早的压缩记录：内容已经并进最新一次的摘要

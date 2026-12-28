@@ -149,7 +149,11 @@ Pi 在 [0.84.4](https://github.com/earendil-works/pi/blob/v1.12.0/packages/codin
 
 最麻烦的是最后一行：当时内存里 25 条都在，用起来毫无异样，要到下次打开才会发现。
 
-这种情况很少见，得恰好写满，又没有重启。真遇上了，内容也没有丢：打开那个 `.jsonl`，在半行后面敲一个回车，两条就分开了，历史会重新接上。
+这种情况很少见，得恰好写满，又没有重启。但真有人碰上过：[有个用户](https://github.com/earendil-works/pi/issues/13408)的磁盘满了一次，两个会话都坏了。恢复以后，连 `read`、`bash` 这些自带工具都不见了，因为记着“有哪些工具”的那条消息，也在断掉的历史里。
+
+更早的[一份报告](https://github.com/earendil-works/pi/issues/12386)附了复现脚本，Pi 的维护者看过，标成了“不处理”。所以到 1.12.0，这个口子还在。
+
+好在内容没有丢：打开那个 `.jsonl`，在半行后面敲一个回车，两条就分开了，历史会重新接上。
 
 ## 第一句话要不要马上存
 
@@ -185,3 +189,4 @@ node --test "src/session/*.test.ts"
 - Pi 1.12.0，[`session-manager.ts`](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/src/core/session-manager.ts)：打开、追加、顺着上级找路径。
 - Pi 1.12.0，[Session File Format](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/docs/session-format.md)：每种条目的字段。
 - Pi，[`CHANGELOG.md`](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/CHANGELOG.md)：0.84.4 补换行，0.99.0 改为第一句话就建文件。
+- Pi 的问题记录 [#12386](https://github.com/earendil-works/pi/issues/12386)、[#13408](https://github.com/earendil-works/pi/issues/13408)：写满后同一进程接着写，历史会断开。

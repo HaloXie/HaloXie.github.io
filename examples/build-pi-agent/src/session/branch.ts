@@ -1,4 +1,5 @@
 // 回到过去的某一条。对照 Pi 1.12.0 的 core/compaction/branch-summarization.ts。
+import { project } from "../context/edit.ts";
 import type { ModelStream } from "../types.ts";
 import type { Entry, Session } from "./store.ts";
 import { modifiedFiles, serialize, summarize } from "./summarize.ts";
@@ -25,8 +26,9 @@ export async function switchBranch(session: Session, targetId: string, options: 
   const asked = target.type === "message" && target.message.role === "user" ? target.message.content : undefined;
   const goto = asked === undefined ? targetId : target.parentId;
 
-  const messages = leftBehind(session, goto).flatMap((entry) => (entry.type === "message" ? [entry.message] : []));
-  const files = modifiedFiles(messages);
+  const left = leftBehind(session, goto);
+  const messages = messagesIn(project(left));
+  const files = modifiedFiles(messagesIn(left)); // 数原始记录：藏掉一次写入，磁盘照样改过
   const parts = options.model && messages.length > 0 ? [await summarize(options.model, serialize(messages), INSTRUCTIONS, options.signal)] : [];
   // 文件不会跟着对话回退，这句话不管要不要摘要都得说
   if (files.length > 0) parts.push(`磁盘上的文件没有跟着对话回退，仍是那条路改过的样子。动它们之前先重新读：\n${files.join("\n")}`);
@@ -34,3 +36,5 @@ export async function switchBranch(session: Session, targetId: string, options: 
   else session.branch(goto);
   return { draft: asked, files };
 }
+
+const messagesIn = (entries: Entry[]) => entries.flatMap((entry) => (entry.type === "message" ? [entry.message] : []));

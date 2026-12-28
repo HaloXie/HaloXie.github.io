@@ -116,6 +116,57 @@ Pi 遇到这种切法，前面又还有更早的历史时，会写两份摘要�
 
 **能数出来的交给程序，要概括的才交给模型。** Pi 也是这样，[程序从工具调用里收集读过和改过的文件](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/src/core/compaction/utils.ts#L81-L84)，附在摘要末尾。用 `bash` 改的文件两边都数不到。
 
+## 该丢的，也没有丢
+
+摘要会把错误也留下来，[上一个系列](/learn/agent-zero-to-one/sessions-history-compaction/)见过一次。错话已经在历史里了，怎么让模型看不到它，又不删记录？
+
+我沿用那次的素材，写了一段固定的历史。模型读过 SQLite 的文档，原文说 WAL 模式的数据库不能放在网络盘上，它的回答却是：
+
+> 只读可以：从 3.22.0 起，满足条件时，别的机器可以通过网络盘只读打开 WAL 数据库。
+
+办法是往存档末尾追加一条记录，写明“那一条不给模型看”，或者“那一条换成这段话”。原来那条不动。从存档里取消息时，先看有没有这样的记录。`src/context/edit.ts` 里的 `edits` 记着哪一条改成了什么：
+
+```ts
+const shown = path.flatMap((entry): VisibleEntry[] => {
+  if (entry.type === "context_edit") return []; // 这条记录自己不发给模型
+  const text = edits.get(entry.id);
+  if (text === undefined || entry.type !== "message") return [entry];
+  return text === null ? [] : [{ ...entry, message: say(entry.message, text) }]; // null 是隐藏，有文字就替换
+});
+```
+
+Pi 也这样做，记录的类型同样叫 [`context_edit`](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/src/core/session-manager.ts#L175-L180)。它接在当前位置后面，所以[跟着分支走](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/docs/session-format.md#L147)：退回到它之前，原话又看得见了。
+
+处理完后压缩一次，从文件重新打开会话，再问：主库机一直在写，报表机能不能从网络盘上只读打开？正确答案是不行。每份摘要换两种问法各问一遍：
+
+| 压缩前怎么处理 | 模型 | 摘要里写着那句错话 | 答错 |
+| --- | --- | ---: | ---: |
+| 不处理 | gpt-5.4-mini | 9/20 | **12/40** |
+| 不处理 | Claude Haiku 5.5 | 9/10 | 1/20 |
+| 隐藏 | gpt-5.4-mini | 0/20 | 0/40 |
+| 隐藏 | Claude Haiku 5.5 | 0/10 | 0/20 |
+| 换成正确的说法 | gpt-5.4-mini | 0/20 | 0/40 |
+| 换成正确的说法 | Claude Haiku 5.5 | 0/10 | 0/20 |
+
+不处理也没有每次都错。文档原文的意思同样进了摘要，模型有机会自己看出矛盾。原文不在时会错多少，我没有测。
+
+隐藏和替换都没再答错，差别在摘要里。隐藏以后，用户的问题还在，回答没了。Claude Haiku 5.5 的 10 份摘要，每一份都把这个早就答过的问题写进了“接下来”；换成正确说法的 10 份里，一份都没有。**说错了，就换成对的；整次回复都作废，才隐藏。**
+
+Pi 自己只用到隐藏。请求出错要重试，或者回复被截断、要压缩后重来时，它[把失败的那次回复连同工具结果一起隐藏](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/src/core/agent-session.ts#L1364)。结果不能漏。我只隐藏调用、留下结果，直接发给 `gpt-5.4-mini`，得到的就是前面那个 400；反过来只隐藏结果，也是 400。Pi 漏过一次，那个会话[之后的请求全被拒绝](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/CHANGELOG.md#L713)。所以 `mini-pi` 隐藏一次调用时，把配对结果的编号写在同一条记录里。
+
+还要赶在压缩之前。压完再隐藏原来那条，错话已经在摘要里，发给模型的内容一个字都不会变。这时只能退回到压缩之前，隐藏了再压一次。
+
+[第 18 课](/learn/build-pi-agent/pi-extension-api/)的 `context` 钩子也能从请求里拿掉一条，但它只改发出去的那一份。压缩直接读存档，不经过它：
+
+```text
+context 钩子 | 聊天请求里没有错话 | 写摘要的请求里有 | 会话文件里有
+记一条修改 | 聊天请求里没有错话 | 写摘要的请求里没有 | 会话文件里有
+```
+
+Pi 也是[压缩时读存档](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/src/core/compaction/compaction.ts#L861-L869)，[发请求时才调用钩子](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/src/core/sdk.ts#L421-L425)。临时过滤用钩子，要让模型以后都看不到，就得记进存档。
+
+隐藏有一个副作用：藏掉一次 `write`，上一节那份由程序数的文件清单里也会少这个文件，可磁盘已经改了。[Pi 也一样](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/src/core/compaction/compaction.ts#L905)。所以 `mini-pi` 换分支时的那句文件提醒，数的是原始记录，藏掉了也照样提。哪句话是错的，程序也判断不了，要由人或者扩展指出来。
+
 ## “4 个字符一个 token”，中文差了三四倍
 
 保留 20000 token，这个数是估出来的。模型厂商返回的用量只有整次请求的总数，单独一条占多少，得自己算。
@@ -184,7 +235,8 @@ transformContext: async () => {
 
 ```bash
 node lessons/15-cut.ts 10   # 要接真实模型，两个模型全部跑完要二十分钟左右
-node --test src/session/compact.test.ts
+node lessons/15-hide.ts 10  # 前两节不要模型，后两节要；两个模型共五分钟左右
+node --test src/session/compact.test.ts src/context/edit.test.ts
 ```
 
 环境变量同第 14 课。参数是每组次数，想快一点可以写 2。切在调用和结果之间那一节只测了 `gpt-5.4-mini`；Claude 那边没拿到能用的结果，没测成。
@@ -193,7 +245,11 @@ node --test src/session/compact.test.ts
 
 Claude Haiku 5.5 写明的文件数波动大，分两批各跑 10 次，第四次压缩后平均是 51.1 和 50.1。还附着用户原话的那一版，两批更低，是 42.1 和 43.2；是照抄原话影响了它，还是碰巧，这点次数分不出来。
 
+隐藏错话那一节，错话和替换用的正确说法都是我写的。`gpt-5.4-mini` 压了 20 次，Claude Haiku 5.5 压了 10 次。两种问法只差一句“按前面确认过的结论”：`gpt-5.4-mini` 加不加都是 20 次错 6 次，Claude Haiku 5.5 错的那次是加了的。摘要里有没有错话，是我逐份读的：写明别的机器能通过网络盘只读打开，才算有。设 `VERBOSE=1` 会打印全部摘要。只隐藏调用或只隐藏结果的那组测试，只测了 `gpt-5.4-mini`。命令行程序读得懂这种记录，但还没有做隐藏某一条的命令。
+
 ## 参考资料
 
 - Pi 1.12.0，[`compaction.ts`](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/src/core/compaction/compaction.ts)：估算、下刀、切开一轮时的两份摘要。
 - Pi 1.12.0，[Compaction](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/docs/compaction.md)：触发条件和配置项。
+- Pi 1.12.0，[Session File Format](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/docs/session-format.md#L139-L147)：`context_edit` 的字段和规则。
+- SQLite，[Write-Ahead Logging](https://sqlite.org/wal.html)：不能放在网络盘上，以及 3.22.0 那段的原文。

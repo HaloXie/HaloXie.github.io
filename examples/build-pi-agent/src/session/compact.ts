@@ -1,6 +1,6 @@
 // 压缩：旧的写成摘要，最近的留原文。对照 Pi 1.12.0 的 core/compaction/compaction.ts。
 import type { Message, ModelStream } from "../types.ts";
-import type { Entry, Session } from "./store.ts";
+import type { Session, VisibleEntry } from "./store.ts";
 import { modifiedFiles, serialize, summarize } from "./summarize.ts";
 
 const INSTRUCTIONS = `写一份交接摘要，让另一个模型能接着做：
@@ -42,7 +42,7 @@ export type CompactOptions = { model: ModelStream; keepTokens?: number; signal?:
 
 /** 压缩一次。没有可压的返回 false；摘要没写成就抛错，会话保持原样 */
 export async function compact(session: Session, { model, keepTokens = 20_000, signal }: CompactOptions): Promise<boolean> {
-  const path = session.path();
+  const path = session.visiblePath();
   const last = path.findLastIndex((entry) => entry.type === "compaction");
   const previous = path[last]?.type === "compaction" ? path[last] : undefined;
   const from = previous ? path.findIndex((entry) => entry.id === previous.firstKeptId) : 0;
@@ -61,4 +61,4 @@ export async function compact(session: Session, { model, keepTokens = 20_000, si
   return true;
 }
 
-const asMessage = (entry: Entry): Message => (entry.type === "message" ? entry.message : { role: "user", content: entry.summary });
+const asMessage = (entry: VisibleEntry): Message => (entry.type === "message" ? entry.message : { role: "user", content: entry.summary });
