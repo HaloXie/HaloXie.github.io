@@ -28,6 +28,14 @@ labs:
         title: 按你的规则给分，最后会练出什么？
         description: 你来定评分规则，看反复训练以后，修函数的四种做法里哪一种占上风。
         action: 开始实验
+  - id: template-braces
+    path: /labs/template-braces/
+    format: { zh-CN: 模板检查, en: Template check }
+    locales:
+      zh-CN:
+        title: 花括号写错了，检查拦得住吗？
+        description: 改一个花括号，看宽松替换发出去什么，严格检查又报了什么错。
+        action: 开始实验
   - id: sprint-git-flow
     path: /labs/sprint-git-flow/
     format: { zh-CN: 场景推演, en: Scenarios }
