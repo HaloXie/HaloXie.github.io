@@ -946,6 +946,44 @@ series:
               en:
                 title: "Behavior Evals Against the Real Pi"
                 description: "Judge by the resulting files, then list what is still missing."
+      - id: scale
+        number: "09"
+        locales:
+          zh-CN:
+            title: "用到更大的场面里"
+            description: "批准要等几个小时，工具一下多出上百个，原来的做法会撑不住。"
+          en:
+            title: "Take it to a larger setting"
+            description: "Approvals take hours and tools arrive by the hundred, so earlier choices stop working."
+        lessons:
+          - number: "25"
+            page_id: pi-wait-for-approval
+            status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/build-pi-agent/pi-wait-for-approval/
+            locales:
+              zh-CN:
+                title: "等人批准时，程序不用一直开着"
+                description: "把等待存成一条记录，程序先退出，批准来了再接着跑。"
+              en:
+                title: "Waiting for Approval Without Staying Up"
+                description: "Store the wait as a record, exit, and resume when the decision arrives."
+          - number: "26"
+            page_id: pi-tools-on-demand
+            status: planned
+            statuses:
+              zh-CN: published
+            paths:
+              zh-CN: /learn/build-pi-agent/pi-tools-on-demand/
+            locales:
+              zh-CN:
+                title: "工具太多时，用到再加载"
+                description: "先搜索，再加载，还不能让前面的提示词缓存作废。"
+              en:
+                title: "Loading Tools on Demand"
+                description: "Search first, then load, without invalidating the prompt cache."
     resources:
       - title: Pi 1.12.0
         url: https://github.com/earendil-works/pi/tree/v1.12.0
