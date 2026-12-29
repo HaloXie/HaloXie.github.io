@@ -1,4 +1,5 @@
 import { INPUTS, loose, position, PRESETS, strict, textOf, VALUES } from './model.mjs';
+import { BLADE, BOARD, sceneOf, WAITING } from './scene.mjs';
 
 const $ = (selector) => document.querySelector(selector);
 
@@ -41,6 +42,49 @@ function explain({ ok, diagnostics }, sameText) {
   return sameText ? '检查没有发现问题，两边发出去的文字一样。在上面改一个字符试试。' : '两边都发出去了，文字却不一样：严格检查认得“\\{{”是普通的两个括号，宽松做法不认得。';
 }
 
+const stage = $('#stage');
+const { along, up, pitch } = JSON.parse(stage.dataset.vectors);
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const slots = [...stage.querySelectorAll('.slot')];
+const spares = [...stage.querySelectorAll('.spare')];
+const blades = stage.querySelectorAll('.blade');
+const belt = { x: BOARD.start, z: BLADE.wait, scene: undefined, frame: 0, last: 0 };
+
+function pose() {
+  const shift = (x) => `translate(${along.map((value) => (value * x).toFixed(1)).join(' ')})`;
+  $('#board').setAttribute('transform', shift(belt.x));
+  $('#cleats').setAttribute('transform', shift((belt.x - BOARD.start) % pitch));
+  for (const blade of blades) blade.setAttribute('transform', `translate(0 ${(up * belt.z).toFixed(1)})`);
+  const arrived = belt.x === belt.scene.board && belt.z === BLADE[belt.scene.gate];
+  $('#sent-state').textContent = belt.scene.gate === 'shut' ? '没有发出' : arrived && belt.scene.gate === 'open' ? '已送到' : '还没到';
+  return arrived;
+}
+const toward = (from, to, step) => from + Math.max(-step, Math.min(step, to - from));
+function move(now) {
+  const passed = Math.min((now - (belt.last || now)) / 1000, 0.05);
+  belt.last = now;
+  belt.z = toward(belt.z, BLADE[belt.scene.gate], passed * (belt.scene.gate === 'shut' ? 90 : 45));
+  // 闸板没升到顶，托板只能走到闸门前
+  const limit = belt.z === BLADE.open ? belt.scene.board : Math.min(belt.scene.board, BOARD.stopped);
+  belt.x = toward(belt.x, limit, passed * Math.min(190, 24 + Math.abs(limit - belt.x) * 5));
+  const arrived = pose();
+  if (arrived) belt.last = 0;
+  belt.frame = arrived ? 0 : requestAnimationFrame(move);
+}
+function run(scene) {
+  if (JSON.stringify(scene) === JSON.stringify(belt.scene)) return;
+  belt.scene = scene;
+  scene.slots.forEach((state, index) => { slots[index].dataset.state = state; });
+  spares.forEach((spare, index) => { spare.classList.toggle('on', index < scene.spares); });
+  stage.dataset.gate = scene.gate;
+  $('#board-state').textContent = `插好 ${scene.slots.filter((state) => state === 'filled').length} / ${scene.slots.length}`;
+  $('#gate-state').textContent = { wait: '等检查', open: '放行', shut: '拦下' }[scene.gate];
+  // 换了一块模板，从头走一遍
+  Object.assign(belt, still.matches ? { x: scene.board, z: BLADE[scene.gate] } : { x: BOARD.start });
+  if (still.matches) pose(); else belt.frame ||= requestAnimationFrame(move);
+}
+run(WAITING);
+
 let guessed = [];
 function render() {
   const template = field.value;
@@ -53,6 +97,7 @@ function render() {
   showText($('#loose pre'), sent);
 
   const checked = strict(template);
+  run(sceneOf(checked));
   const errors = checked.diagnostics.filter(({ severity }) => severity === 'error').length;
   const warnings = checked.diagnostics.length - errors;
   verdict($('#strict .verdict'), checked.ok ? (warnings ? 'warn' : 'ok') : 'stop',

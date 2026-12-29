@@ -1,14 +1,17 @@
 #choice label{display:block;margin:var(--space-2) 0}
 #choice fieldset fieldset{margin:var(--space-3) 0}
 #choice input{width:18px;height:18px;margin-right:var(--space-2);vertical-align:middle}
-fieldset:disabled{opacity:.65}
-svg{display:block;width:100%;height:auto}
-.diagram rect{fill:var(--surface);stroke:var(--ink-muted);stroke-width:2}
-.diagram text{fill:var(--ink);font-size:13px;text-anchor:middle}
-.diagram path{fill:none;stroke:var(--ink-muted);stroke-width:3}
-.diagram .version{font-size:24px;font-weight:bold}
-.diagram .a{fill:var(--accent);stroke:none}
-.diagram .b{fill:var(--ink-muted);stroke:none}
-#load-path.pending{stroke-dasharray:8 6}
-@media(max-width:900px){.diagram text{font-size:20px}}
-@media(max-width:600px){.diagram text{font-size:36px}.diagram .version{font-size:42px}}
+
+/* 分流阀：机身用 anatomy 的纸面配色，拨杆和插销用强调色，水用它的浅色 */
+.lit .face{fill:var(--accent);stroke:color-mix(in srgb,var(--accent) 70%,black)}
+.water .face,.pool{fill:color-mix(in srgb,var(--accent) 38%,var(--surface));stroke:none}
+.water .face[data-shade=top],.pool{fill:color-mix(in srgb,var(--accent) 26%,var(--surface))}
+.glass{fill:var(--surface);fill-opacity:.18;stroke:var(--anatomy-mid);stroke-width:.8px}
+.streak{fill:none;stroke:var(--accent);stroke-width:1.2px;stroke-dasharray:9 13;opacity:.6;animation:pour .7s linear infinite}
+@keyframes pour{from{stroke-dashoffset:22px}}
+@media(prefers-reduced-motion:reduce){.streak{animation:none}}
+.mark{fill:var(--anatomy-strong);font:600 26px/1 var(--font-ui);text-anchor:middle;dominant-baseline:central}
+#experiment{margin-top:var(--space-4)}
+#reveal{margin-right:var(--space-2)}
+#stage{scroll-margin-top:var(--lab-nav-height)}
+@media(max-width:600px){.mark{font-size:34px}}

@@ -99,7 +99,7 @@ export function strict(template, values = VALUES) {
     ...parts.filter(({ kind }) => kind === 'snippet')
       .map(({ code, offset }) => ({ severity: 'error', code: 'snippet_missing', offset, message: `Snippet ${code} 还没有选版本` })),
     ...INPUTS.filter((name) => !used.has(name))
-      .map((name) => ({ severity: 'warning', code: 'unused_input', message: `输入 ${name} 没有在正文或引用的 Snippet 里用到` })),
+      .map((name) => ({ severity: 'warning', code: 'unused_input', name, message: `输入 ${name} 没有在正文或引用的 Snippet 里用到` })),
   ];
   if (diagnostics.some(({ severity }) => severity === 'error')) return { ok: false, diagnostics };
   return {

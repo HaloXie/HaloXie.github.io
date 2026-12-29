@@ -1,5 +1,7 @@
 // 天平上会动的部分：横梁、指针、纸叠。build.mjs 用它画初始画面，页面用它逐帧重画，几何只有这一份。
-// 世界坐标：x 沿横梁向右，y 朝读者，z 向上。投影公式和 anatomy 的 iso() 相同。
+// 世界坐标：x 沿横梁向右，y 朝读者，z 向上。
+import { pen } from '../shared/prism.mjs';
+
 export const ARM = 96;          // 支点到托盘中心
 export const PIVOT = 44;        // 上横梁的支点高度，下拉杆在 LINK
 export const LINK = 24;
@@ -11,33 +13,8 @@ const PAPER = { w: 50, d: 38 };
 /** 倾角（弧度，右边沉为正）：两边差占重的那边的比例。 */
 export const tiltOf = (left, right) => MAX_TILT * (right - left) / Math.max(left, right);
 
-export function painter({ origin, scale, azimuth, elevation }) {
-  const [a, e] = [azimuth, elevation].map((degrees) => degrees * Math.PI / 180);
-  const k = scale * Math.sqrt(1.6);
-  const view = [Math.cos(a) * Math.cos(e), Math.sin(a) * Math.cos(e), Math.sin(e)];
-  const at = (x, y, z) => [origin[0] + (x * Math.sin(a) - y * Math.cos(a)) * k, origin[1] + ((x * Math.cos(a) + y * Math.sin(a)) * Math.sin(e) - z * Math.cos(e)) * k];
-  const path = (points) => `M${points.map((point) => at(...point).map((value) => value.toFixed(1)).join(' ')).join('L')}Z`;
-  const face = (shade, points) => `<path class="face" data-shade="${shade}" d="${path(points)}"/>`;
-
-  /** xz 平面上的一圈点（从正面看顺时针），从 y0 拉到 y1。只画朝向读者的面，正面最后画。 */
-  function prism(ring, y0, y1) {
-    const sides = ring.map(([x, z], index) => {
-      const [nextX, nextZ] = ring[(index + 1) % ring.length];
-      const normal = [z - nextZ, nextX - x];
-      const length = Math.hypot(...normal);
-      if (length < 1e-6 || normal[0] * view[0] + normal[1] * view[2] <= 1e-6) return '';
-      const shade = normal[1] / length > 0.6 ? 'top' : normal[0] / length > 0.6 ? 'side' : 'edge';
-      return face(shade, [[x, y0, z], [nextX, y0, nextZ], [nextX, y1, nextZ], [x, y1, z]]);
-    });
-    return sides.join('') + face('front', ring.map(([x, z]) => [x, y1, z]));
-  }
-  const box = (x0, x1, y0, y1, z0, z1) => prism([[x0, z0], [x0, z1], [x1, z1], [x1, z0]], y0, y1);
-  const line = (points, tone = 'lo') => `<path class="iso-line" data-tone="${tone}" d="${path(points).slice(0, -1)}"/>`;
-  const circle = (x, z, radius, count = 28) => Array.from({ length: count }, (_, index) => {
-    const angle = -index / count * Math.PI * 2;
-    return [x + radius * Math.cos(angle), z + radius * Math.sin(angle)];
-  });
-  const disc = (x, z, radius, y0, y1) => prism(circle(x, z, radius), y0, y1);
+export function painter(camera) {
+  const { at, path, prism, box, line, circle, disc } = pen(camera);
 
   /** 从支点出发的一段，转过 tilt 之后在哪。 */
   const turn = (tilt, pivot) => ([x, z]) => [x * Math.cos(tilt) + z * Math.sin(tilt), pivot - x * Math.sin(tilt) + z * Math.cos(tilt)];

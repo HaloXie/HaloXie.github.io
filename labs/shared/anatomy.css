@@ -25,3 +25,18 @@
 .iso .iso-plate-corner[data-corner="title"]{flex:1 0 calc(100% - 6rem);text-align:right;font-size:14px;font-weight:650;color:var(--anatomy-strong)}
 .iso .iso-stage{position:static;touch-action:pan-y}.iso-stage svg{width:100%;height:100%;display:block}
 .iso-legend{font-size:14px;line-height:1.7;margin-top:15px}.iso-caption{max-width:none}.iso .iso-key{min-width:0}
+
+/* prism.mjs 画出来的零件：按朝向上色 */
+.face{fill:var(--anatomy-shade-3);stroke:var(--anatomy-mid);stroke-width:.6px;stroke-linejoin:round}
+.face[data-shade=top]{fill:var(--anatomy-top)}
+.face[data-shade=side]{fill:var(--anatomy-shade-1)}
+.face[data-shade=edge]{fill:var(--anatomy-shade-2)}
+.hole{fill:var(--anatomy-shade-0);stroke:var(--anatomy-mid);stroke-width:.6px}
+
+/* 机器下面的读数：一列对着机器的一个部位，小字是名字，大字是现在的状态 */
+.iso-readout{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--space-2);margin-bottom:var(--space-4);text-align:center}
+.iso-readout p{margin:0}
+.iso-readout :is(span,strong){display:block;white-space:nowrap}
+.iso-readout span{color:var(--ink-muted);font-size:var(--text-sm)}
+.iso-readout strong{font-size:1.3rem;line-height:1.5;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.iso-readout strong{font-size:1.1rem}.iso-readout span{font-size:.8rem}}

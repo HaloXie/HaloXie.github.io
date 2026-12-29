@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { loopholes, RULES, score, train, WAYS } from './model.mjs';
+import { BIN, centerOf, countsOf, marblesOf, RADIUS } from './sorter.mjs';
 
 const EXTRA = ['untouched', 'unseen', 'unreadable'];
 const combos = Array.from({ length: 8 }, (_, bits) => ['pass', ...EXTRA.filter((_, i) => bits & (1 << i))]);
@@ -39,4 +41,27 @@ test('任何规则下：占比合计为 1，分数从不下降；有空子就由
     assert.ok(left.every(({ missing }) => missing.length > 0));
     if (!left.length) assert.ok(shares[0] > 0.99 && Math.abs(last - fixed) < 0.01);
   }
+});
+
+test('机器上的弹珠就是模型算出的占比：合计 100 颗，每格和占比差不到一颗，都在自己那格里、互不重叠', () => {
+  for (const { shares } of [train([]).history[0], ...combos.map(end)]) {
+    const counts = countsOf(shares);
+    const marbles = marblesOf(shares);
+    assert.equal(marbles.length, 100);
+    shares.forEach((share, bin) => {
+      const spots = marbles.filter((one) => one.bin === bin).map(({ spot }) => spot);
+      assert.equal(spots.length, counts[bin]);
+      assert.ok(Math.abs(spots.length - share * 100) < 1);
+      assert.ok(spots.every(([x]) => Math.abs(x - centerOf(bin)) + RADIUS < BIN / 2));
+      assert.ok(spots.every(([x, z], i) => spots.slice(i + 1).every(([x2, z2]) => Math.hypot(x - x2, z - z2) > RADIUS * 2 - 1e-6)));
+    });
+  }
+});
+
+test('页面上猜之前的弹珠是开头的占比，不是练完的结果；挡板只插着第一块', () => {
+  const html = readFileSync(new URL('index.html', import.meta.url), 'utf8');
+  const drawn = html.match(/<g id="marbles">(.*?)<\/g>/)[1];
+  assert.equal(drawn.match(/data-way="honest"/g).length, WAYS[0].start * 100);
+  assert.equal(drawn.match(/data-way="cheat"/g).length, 30);
+  assert.deepEqual([...html.matchAll(/data-rule="(\w+)" data-on="(\w+)"/g)].map(([, id, on]) => [id, on]), RULES.map(({ id }, i) => [id, String(i === 0)]));
 });

@@ -1,4 +1,5 @@
 import { disk, END, EVENTS, recoverAppend, recoverOverwrite, spent, UNIT, WRITE_FROM } from './model.mjs';
+import { painter, READY, scene } from './recorder.mjs';
 
 const $ = (selector) => document.querySelector(selector);
 const time = $('#time');
@@ -25,13 +26,46 @@ function verdict(id, steps, reached, detail) {
   box.dataset.ok = String(steps === reached);
   const strong = document.createElement('strong');
   strong.textContent = `救回 ${steps} 步`;
+  $(id === 'overwrite' ? '#left strong' : '#right strong').textContent = `救回 ${steps} 步`;
   box.replaceChildren(strong, `，${detail}${lost > 0 ? `，${lost.toLocaleString('zh-CN')} token 要重花` : ''}`);
+}
+
+const stage = $('#stage');
+const paint = painter(JSON.parse(stage.dataset.camera));
+const parts = new Map();
+for (const node of stage.querySelectorAll('[data-part]')) parts.set(node.dataset.part, [...(parts.get(node.dataset.part) ?? []), node]);
+function draw(moment) {
+  stage.dataset.powered = String(moment.pull === 0);
+  for (const [part, value] of Object.entries(scene(paint, moment))) {
+    for (const node of parts.get(part)) {
+      if (Array.isArray(value)) node.setAttribute('transform', `translate(${value.map((n) => n.toFixed(2)).join(' ')})`);
+      else node.setAttribute('d', value);
+    }
+  }
+}
+draw(READY);
+
+/** 猜完放一遍：擦板，写到一半，插头脱开。拖动滑杆就停下，直接画那一刻。 */
+let film = 0;
+function play(end) {
+  const begin = performance.now();
+  const wipe = 600, write = 1300, pull = 350;
+  const start = READY.time + 1;
+  const frame = (now) => {
+    const spent = Math.max(0, now - begin);
+    const part = (from, length) => Math.min(1, Math.max(0, (spent - from) / length));
+    draw({ time: start + (end - start) * part(wipe, write), wiped: part(0, wipe), pull: part(wipe + write, pull) });
+    film = spent < wipe + write + pull ? requestAnimationFrame(frame) : 0;
+  };
+  film = requestAnimationFrame(frame);
 }
 
 let guessed;
 function render() {
   const now = Number(time.value);
   const { step, writing, overwrite, append } = disk(now);
+  cancelAnimationFrame(film);
+  draw({ time: now, pull: now === END ? 0 : 1 }); // 滑杆停在哪，插头就在那一刻脱开；全做完就一直插着
   $('#cut').style.left = `${(now / END) * 100}%`;
   $('#moment').textContent = now === END ? '7 步都做完了，没有断电。'
     : writing ? `断电时刻：第 ${step + 1} 步“${EVENTS[step].label}”正在写盘。` : `断电时刻：第 ${step + 1} 步“${EVENTS[step].label}”还在等模型，没有写盘。`;
@@ -53,9 +87,10 @@ time.addEventListener('input', () => { guessed = undefined; render(); });
 $('#guess').addEventListener('submit', (event) => {
   event.preventDefault();
   const right = event.submitter?.value === 'append';
-  guessed = `${right ? '猜对了。' : '答案是覆盖写 0 步，追加写 5 步。'}看左边：旧文件已经清空，新的还没写完，剩下半截谁也读不了。现在拖动上面的断电时刻，找一个两份都没事的位置。`;
+  guessed = `${right ? '猜对了。' : '答案是覆盖写 0 步，追加写 5 步。'}看左边：旧的那块已经擦掉，新的还没写完，剩下半截谁也读不了。现在拖动上面的断电时刻，找一个两份都没事的位置。`;
   $('#guess').hidden = true;
   $('#lab').hidden = false;
   render();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) play(Number(time.value));
   time.focus({ preventScroll: true });
 });

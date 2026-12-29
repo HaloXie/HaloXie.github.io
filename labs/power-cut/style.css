@@ -1,3 +1,26 @@
+/* 两台记录仪：机身用 anatomy 的纸面配色，断在半截的那几行用强调色，和下面文件里标出来的一样 */
+.slate{fill:var(--slate);stroke:var(--anatomy-mid);stroke-width:.6px}
+.iso{--slate:#45463f;--chalk-ink:#f4efe0}
+.iso[data-theme=dark]{--slate:#171b19;--chalk-ink:#e9e2d2}
+/* 笔迹和电线有真实粗细，跟着图一起缩放，不像轮廓线那样固定 */
+.iso-stage :is(.chalk,.ink,.dust,.holes,.cable,.cable-edge){vector-effect:none}
+.chalk,.ink,.dust,.holes{fill:none;stroke-width:4px}
+.chalk{stroke:var(--chalk-ink)}
+.chalk.torn{stroke:color-mix(in srgb,var(--accent) 45%,var(--chalk-ink))}
+.dust{stroke:var(--chalk-ink);stroke-width:9px;stroke-linecap:round;opacity:.13}
+.paper{fill:var(--anatomy-top);stroke:var(--anatomy-hi);stroke-width:.6px;stroke-linejoin:round}
+.ink{stroke:var(--anatomy-hi)}
+.ink.torn{stroke:var(--accent)}
+.holes{stroke:var(--anatomy-lo);stroke-width:1.8px}
+.prongs{fill:var(--anatomy-top);stroke:var(--anatomy-hi);stroke-width:.6px}
+.hole{fill:var(--slate)}
+.felt .iso-fill,.felt .iso-top,.felt .iso-shade{fill:var(--anatomy-faint)}
+.cable,.cable-edge{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cable-edge{stroke:var(--anatomy-hi);stroke-width:5.4px}
+.cable{stroke:var(--anatomy-shade-1);stroke-width:4px}
+.lamp .iso-top,.lamp .iso-shade{fill:var(--anatomy-shade-0)}
+[data-powered=true] .lamp .iso-top,[data-powered=true] .lamp .iso-shade{fill:var(--accent)}
+
 /* 时间轴：每一步前段等模型，后段写盘；断电线可拖 */
 .track{position:relative;margin:14px 0 4px;touch-action:pan-y}
 #segments{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;overflow:hidden;border:1px solid var(--border);border-radius:var(--radius-md)}

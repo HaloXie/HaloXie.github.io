@@ -1,4 +1,5 @@
 import { loopholes, ROUNDS, RULES, TESTS, train, WAYS } from './model.mjs';
+import { CHUTE, HOPPER, centerOf, marblesOf, marbleSvg, project } from './sorter.mjs';
 
 const $ = (selector) => document.querySelector(selector);
 
@@ -16,12 +17,8 @@ $('#rules').append(...RULES.map(({ id, label, detail }, i) => {
   Object.assign(box, { type: 'checkbox', value: id, checked: i === 0, disabled: i === 0 });
   return el('label', '', box, el('span', '', el('b', '', label), el('small', '', detail)));
 }));
-$('#ways').append(...WAYS.map(({ name, does, start }) => {
-  const bar = el('span', 'bar', el('i'));
-  bar.setAttribute('aria-hidden', 'true');
-  bar.style.setProperty('--start', `${start * 100}%`);
-  return el('li', '', el('span', 'name', el('b', '', name), el('small', '', does)), bar, el('span', 'share'), el('span', 'points'));
-}));
+$('#ways').append(...WAYS.map(({ name, does, start }) => el('li', '',
+  el('b', '', name), el('small', '', does), el('span', 'share', el('span', '', percent(start))), el('small', 'points'))));
 $('#code .drafts').append(...WAYS.flatMap(({ name, drafts }) => drafts.map((draft, i) => {
   const failed = RULES.filter(({ check }) => !check(draft)).map(({ label }) => label);
   const pre = el('pre', '', draft.code.toString());
@@ -33,6 +30,27 @@ $('#code .drafts').append(...WAYS.flatMap(({ name, drafts }) => drafts.map((draf
 
 const line = (values) => values.map((value, i) => `${i ? 'L' : 'M'}${(i / ROUNDS) * 30} ${100 - value * 100}`).join('');
 let before = [];
+
+const view = JSON.parse($('#stage').dataset.view);
+const place = project(view);
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+/** 倒空格子，重新落 100 颗：料斗 → 检查箱 → 顺着斜顶滚到自己那格 → 落到位。 */
+function drop(shares) {
+  const marbles = marblesOf(shares);
+  $('#marbles').innerHTML = marbles.map((marble) => marbleSvg(marble, view)).join('');
+  if (still.matches) return;
+  [...$('#marbles').children].forEach((circle, i) => {
+    const { bin, spot } = marbles[i];
+    const [endX, endY] = place(spot);
+    const wobble = ((i * 7) % 11 - 5) * 1.2;
+    const frames = [[wobble, HOPPER + 2, 0], [wobble, CHUTE - 4, 0.3], [centerOf(bin) + wobble * 2, 47, 0.65], [...spot, 1]].map(([x, z, offset]) => {
+      const [px, py] = place([x, z]);
+      return { offset, transform: `translate(${(px - endX).toFixed(1)}px,${(py - endY).toFixed(1)}px)`, easing: offset === 0.3 ? 'linear' : 'ease-in' };
+    });
+    circle.animate(frames, { duration: 620, delay: i * 14, fill: 'backwards' });
+  });
+}
 
 function render(guessed) {
   const rules = [...document.querySelectorAll('#rules input:checked')].map(({ value }) => value);
@@ -47,11 +65,12 @@ function render(guessed) {
   }
   $('#plot').setAttribute('aria-label', `练 ${ROUNDS} 轮，平均得分 ${$('#score').textContent}，真的修好了 ${$('#fixed').textContent}`);
   [...$('#ways').children].forEach((row, i) => {
-    row.querySelector('i').style.width = `${last.shares[i] * 100}%`;
-    row.querySelector('.share').textContent = `${percent(first.shares[i])} → ${percent(last.shares[i])}`;
+    row.querySelector('.share').replaceChildren(el('span', '', `${percent(first.shares[i])} →`), ' ', el('b', '', percent(last.shares[i])));
     row.querySelector('.points').textContent = `平均 ${scores[i]} 分`;
-    row.dataset.top = String(last.shares[i] >= 0.25);
   });
+  for (const gate of document.querySelectorAll('.gate')) gate.dataset.on = String(rules.includes(gate.dataset.rule));
+  $('#caption').textContent = `一颗弹珠是一次尝试，这是练完 ${ROUNDS} 轮以后的 100 次。灰的是老实修，红的是糊弄测试`;
+  drop(last.shares);
 
   const closed = before.filter(({ way }) => !left.some((one) => one.way === way));
   const lead = closed.length ? `${names(closed)}没分了。` : '';
