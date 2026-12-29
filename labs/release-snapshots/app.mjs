@@ -14,9 +14,9 @@ function draw(loaded, pending) {
   const b = snapshots[loaded];
   $('pointer').textContent = answer.desired;
   $('runtime').textContent = loaded;
-  $('flow-a').setAttribute('width',560*(100-b)/100);
-  $('flow-b').setAttribute('x',20+560*(100-b)/100);
-  $('flow-b').setAttribute('width',560*b/100);
+  $('flow-a').setAttribute('width',956*(100-b)/100);
+  $('flow-b').setAttribute('x',2+956*(100-b)/100);
+  $('flow-b').setAttribute('width',956*b/100);
   $('traffic').textContent = distribution(b);
   $('load-path').classList.toggle('pending',pending || !answer.success);
   $('load-label').textContent = pending ? '待加载' : answer.success ? '已加载' : '未接管';

@@ -201,7 +201,7 @@ demo_icons, site_icons = [ROOT.join("docs/design/blog-antd-demo.html"), SITE.joi
   Nokogiri::HTML(file.read).at_css('link[rel="stylesheet"][href*="fontawesome-free"]')&.[]("href")
 end
 errors << "Ant Design demo must use site icon stylesheet" unless site_icons && demo_icons == site_icons
-%w[--measure-copy --measure-wide --measure-prose --text-h1].each do |token|
+%w[--text-h1].each do |token|
   declaration = /#{Regexp.escape(token)}:\s*([^;]+);/
   expected = demo_style.match(declaration)&.[](1)&.strip
   actual = base_style.match(declaration)&.[](1)&.strip
@@ -227,9 +227,9 @@ errors << "demo article must fill the remaining canvas beside its TOC" unless de
 errors << "demo prose must fill its content column" unless demo_style.include?(".article-demo p { max-width: 100%; }")
 %w[a.img-link img].each do |selector|
   rules = style_entry[/article\[data-toc\] #{Regexp.escape(selector)}\s*\{([^}]+)\}/m, 1].to_s
-  errors << "article #{selector} must cap image width, preserve ratio and center" unless rules.include?("max-width: min(100%, var(--measure-copy));") && rules.include?("height: auto;") && rules.include?("aspect-ratio: auto;") && rules.include?("margin-inline: auto;")
+  errors << "article #{selector} must fill its column and preserve ratio" unless rules.include?("width: 100%;") && rules.include?("max-width: 100%;") && rules.include?("height: auto;") && rules.include?("aspect-ratio: auto;")
 end
-errors << "demo images must use the shared image width cap" unless demo_style.match?(/\.article-demo img\s*\{[^}]*max-width: min\(100%, var\(--measure-copy\)\);/m)
+errors << "demo images must fill their column" unless demo_style.match?(/\.article-demo img\s*\{[^}]*width: 100%;/m)
 errors << "page titles must consume Base type scale" unless style_entry.match?(/main \.dynamic-title\s*\{[^}]*font-size:\s*var\(--text-h1\)/m)
 override_styles = {
   "page override Sass" => style_entry,

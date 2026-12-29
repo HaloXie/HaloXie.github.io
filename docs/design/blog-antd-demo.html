@@ -41,7 +41,6 @@
         --font-ui: var(--font-ui-zh);
         --font-prose: var(--font-body-zh);
         --leading-prose: 1.8;
-        --measure-prose: 48em;
         --tracking-display: 0;
 
         --text-xs: 0.75rem;
@@ -87,9 +86,6 @@
         --code-ink: #f7efe5;
 
         /* Geometry */
-        --measure-copy: 55rem;
-        --measure-wide: clamp(55rem, calc(100vw - 42rem), 72rem);
-        --measure-readable: 44rem;
         --space-1: 0.25rem;
         --space-2: 0.5rem;
         --space-3: 0.75rem;
@@ -153,7 +149,6 @@
         --font-ui: var(--font-ui-en);
         --font-prose: var(--font-body-en);
         --leading-prose: 1.72;
-        --measure-prose: 68ch;
         --tracking-display: -0.035em;
       }
 
@@ -446,7 +441,7 @@
       .article-demo strong { font-weight: 600; }
       .article-demo .content-note { color: var(--ink-muted); font-size: var(--text-sm); font-weight: 400; line-height: 1.65; }
       .article-demo p { max-width: 100%; }
-      .article-demo img { display: block; max-width: min(100%, var(--measure-copy)); height: auto; margin-inline: auto; border-radius: var(--radius-md); }
+      .article-demo img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: var(--radius-md); }
       .article-demo li + li { margin-top: var(--space-2); }
       blockquote {
         margin: 0 0 var(--space-4);
@@ -691,7 +686,7 @@
       .product-demo { padding: var(--space-5); }
       .product-demo__intro { padding: 1.1rem clamp(1.1rem, 2vw, 1.5rem); border: 1px solid var(--border); border-left: 0.35rem solid var(--accent); background: var(--surface); box-shadow: var(--shadow-raised); }
       .product-demo__intro h4 { margin: 0 0 var(--space-2); color: var(--ink-strong); font-family: var(--font-heading); font-size: var(--text-h1); }
-      .product-demo__lead { max-width: 68rem; margin: 0 0 0.6rem; color: var(--ink-strong); font-family: var(--font-heading); font-size: clamp(1.1rem, 1.6vw, 1.35rem); font-weight: 600; line-height: 1.55; }
+      .product-demo__lead { margin: 0 0 0.6rem; color: var(--ink-strong); font-family: var(--font-heading); font-size: clamp(1.1rem, 1.6vw, 1.35rem); font-weight: 600; line-height: 1.55; }
       .product-demo__intro pre { margin: 0; padding: var(--space-3) var(--space-4); }
       .product-release { margin: 0 0 var(--space-4); color: var(--ink-muted); font-family: var(--font-ui); font-size: var(--text-sm); }
       .product-demo__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-5); }
@@ -700,8 +695,7 @@
       .product-demo__card strong { color: var(--ink-strong); font-family: var(--font-mono); font-size: clamp(1.05rem, 1.8vw, 1.35rem); }
       .product-demo__card em { margin-top: auto; color: var(--accent-hover); font-size: var(--text-sm); font-style: normal; font-weight: 700; }
       .product-demo__doc { margin-top: var(--space-6); padding-top: var(--space-5); border-top: 1px dashed var(--border-strong); }
-      /* 已采纳 A（生产 .product-manual / .product-toc）：手册页内容列 --measure-wide，目录横排在标题下、正文上方。 */
-      .product-manual { max-width: var(--measure-wide); margin-inline: auto; }
+      /* 已采纳 A（生产 .product-toc）：手册页和其他页一样铺满内容栏，目录横排在标题下、正文上方。 */
       .product-toc { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: var(--space-3) 0 var(--space-5); padding-bottom: var(--space-3); border-bottom: 1px solid var(--border); font-family: var(--font-ui); font-size: var(--text-sm); }
       .product-toc__title { flex-basis: 100%; margin: 0 0 var(--space-2); font-size: var(--text-h5); }
       .product-toc a { color: var(--ink); }
@@ -862,7 +856,7 @@
  * 首屏先画 Jekyll 输出的 #sidebar，antd 接管后换成 #site-sidebar，脚本加载失败时停在前者。
  * 两者共用下面的尺寸，切换时不能有位移。
  * 菜单图标、组织图标、底部第一个按钮的中心都在距左 32px 处，收起后（宽 64px）正好居中。
- * 展开时头像独占一行，站名和标语在它下面，左边和菜单图标对齐；收起时头像缩回 36px。 */
+ * 展开时头像独占一行，站名和标语在它下面，三样都在侧栏里居中；收起时头像缩回 36px。 */
 :is(#sidebar, #site-sidebar) {
   background: var(--surface-soft);
   border-inline-end: 1px solid var(--border);
@@ -871,10 +865,10 @@
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
-    align-items: flex-start;
+    align-items: center;
     width: 100%;
     margin: 0;
-    padding: 20px 16px 12px 22px;
+    padding: 20px 16px 12px;
   }
 
   #avatar {
@@ -1109,7 +1103,6 @@
 :root[data-sidebar='collapsed'] #sidebar,
 #site-sidebar.ant-layout-sider-collapsed {
   .profile-wrapper {
-    align-items: center;
     padding: 16px 0 12px;
   }
 

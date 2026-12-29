@@ -5,7 +5,7 @@
 [hidden] { display: none !important; }
 :focus-visible { outline: var(--focus-width) solid var(--accent); outline-offset: var(--focus-offset); }
 body { margin: 0; background: var(--canvas); color: var(--ink); font: var(--text-base)/1.65 var(--font-ui); }
-main { max-width: 75rem; margin: auto; padding: 0 var(--space-5) var(--space-6); }
+main { max-width: var(--page-width); margin: auto; padding: 0 var(--page-gutter) var(--space-6); }
 
 h1, h2, h3, b, strong { color: var(--ink-strong); }
 h1 { margin: var(--space-5) 0 var(--space-2); font-size: var(--text-h1); line-height: 1.25; }
@@ -53,7 +53,6 @@ th, td { padding: .3rem var(--space-3) .3rem 0; border-bottom: 1px solid var(--b
 [data-embed] main { max-width: none; padding: var(--space-1) var(--space-1) var(--space-3); }
 [data-embed] h1 { display: none; }
 @media (max-width: 600px) {
-  main { padding-inline: var(--space-3); }
   .lab-plate, .iso .iso-plate { padding: var(--space-3); }
   .lab-cols, .options { grid-template-columns: 1fr; }
 }

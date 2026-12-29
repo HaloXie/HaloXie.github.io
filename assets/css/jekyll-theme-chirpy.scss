@@ -71,6 +71,11 @@ main .dynamic-title {
   line-height: var(--leading-heading);
 }
 
+/* 主题给面包屑留了 .5rem 左内边距，会和下面的标题错开。 */
+#topbar #breadcrumb {
+  padding-left: 0;
+}
+
 /* 列表页的标题区。主题给正文标题留的大上边距（h1 3rem、h2 2.5rem）只适合长文，
    这里统一收紧；数值只在这一处定义。 */
 main > article > .dynamic-title,
@@ -277,7 +282,6 @@ body:has(main article[data-toc]) {
 }
 
 .home-intro {
-  max-width: 52rem;
   margin: 1rem 0 0;
 }
 
@@ -849,6 +853,7 @@ article > header > .post-meta span + span::before {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(17rem, 0.85fr);
+  grid-template-rows: repeat(4, auto) 1fr; /* 右边阶段多时，多出的高度留给最后一行，不撑开标题和按钮 */
   column-gap: clamp(1.5rem, 4vw, 4rem);
   padding: clamp(1.25rem, 2.2vw, 2rem);
   overflow: hidden;
@@ -889,6 +894,10 @@ article > header > .post-meta span + span::before {
   grid-column: 1;
 }
 
+.series-card__link {
+  align-self: start;
+}
+
 .series-card__topline {
   display: flex;
   align-items: center;
@@ -923,7 +932,6 @@ article > header > .post-meta span + span::before {
 }
 
 .series-card h2 {
-  max-width: 42rem;
   margin: 0 0 0.6rem;
   color: var(--learning-ink);
   font-family: var(--font-display);
@@ -944,7 +952,6 @@ article > header > .post-meta span + span::before {
 }
 
 .series-card > p {
-  max-width: 43rem;
   margin-bottom: 1.1rem;
   color: var(--learning-muted);
   line-height: 1.75;
@@ -962,7 +969,6 @@ article > header > .post-meta span + span::before {
 
 .series-card__stats {
   display: grid;
-  max-width: 22rem;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
   margin: 0 0 1.25rem;
@@ -1082,7 +1088,6 @@ article > header > .post-meta span + span::before {
 }
 
 .series-hero__description {
-  max-width: 48rem;
   margin: 0.65rem 0;
   color: var(--learning-ink);
   font-family: var(--font-display);
@@ -1091,7 +1096,6 @@ article > header > .post-meta span + span::before {
 }
 
 .series-hero__audience {
-  max-width: 45rem;
   margin: 0 0 1.1rem;
   color: var(--learning-muted);
   line-height: 1.7;
@@ -1236,7 +1240,6 @@ article > header > .post-meta span + span::before {
 }
 
 .series-stage__header p {
-  max-width: 45rem;
   margin: 0;
   color: var(--learning-muted);
   line-height: 1.65;
@@ -2257,11 +2260,11 @@ body:has(main article[data-toc])
   margin-left: 0 !important;
 }
 
-/* Keep the previous reading measure for images while the article canvas expands. */
+/* 图片和表格、代码块一样铺满正文栏（配图统一 1200px 宽）。 */
 article[data-toc] a.img-link {
   display: block;
-  width: fit-content;
-  max-width: min(100%, var(--measure-copy));
+  width: 100%;
+  max-width: 100%;
   height: auto;
   aspect-ratio: auto;
   margin-inline: auto;
@@ -2272,7 +2275,8 @@ article[data-toc] a.img-link {
 
 article[data-toc] img {
   display: block;
-  max-width: min(100%, var(--measure-copy));
+  width: 100%;
+  max-width: 100%;
   height: auto;
   aspect-ratio: auto; /* 图片真实比例由 _plugins/image-dimensions.rb 写在标签上，加载前就占好位置 */
   object-fit: contain;
@@ -2422,9 +2426,9 @@ body:has(main article[data-toc])
   }
 
   body:has(main article[data-toc]) #tail-wrapper {
-    flex: 0 1 70rem;
+    flex: 1 1 100%;
     width: 100%;
-    max-width: 70rem;
+    max-width: 100%;
     margin-right: auto;
     margin-left: auto;
     padding-right: 0 !important;
@@ -2547,7 +2551,6 @@ body:has(main article[data-toc])
 }
 
 .project-shelf__lead {
-  max-width: 68rem;
   margin: 0 0 0.6rem;
   color: var(--heading-color);
   font-family: var(--font-heading);
@@ -2585,12 +2588,7 @@ body:has(main article[data-toc])
   font-size: var(--text-sm);
 }
 
-/* Manuals: tables and long commands get the wide measure; the contents run inline
- * under the title instead of taking a side column. */
-.product-manual {
-  max-width: var(--measure-wide);
-  margin-inline: auto;
-}
+/* Manuals: the contents run inline under the title instead of taking a side column. */
 
 .product-toc {
   display: flex;

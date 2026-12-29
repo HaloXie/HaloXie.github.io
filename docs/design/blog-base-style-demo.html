@@ -41,7 +41,6 @@
         --font-ui: var(--font-ui-zh);
         --font-prose: var(--font-body-zh);
         --leading-prose: 1.8;
-        --measure-prose: 48em;
         --tracking-display: 0;
 
         --text-xs: 0.75rem;
@@ -87,9 +86,6 @@
         --code-ink: #f7efe5;
 
         /* Geometry */
-        --measure-copy: 55rem;
-        --measure-wide: clamp(55rem, calc(100vw - 42rem), 72rem);
-        --measure-readable: 44rem;
         --space-1: 0.25rem;
         --space-2: 0.5rem;
         --space-3: 0.75rem;
@@ -153,7 +149,6 @@
         --font-ui: var(--font-ui-en);
         --font-prose: var(--font-body-en);
         --leading-prose: 1.72;
-        --measure-prose: 68ch;
         --tracking-display: -0.035em;
       }
 
@@ -446,7 +441,7 @@
       .article-demo strong { font-weight: 600; }
       .article-demo .content-note { color: var(--ink-muted); font-size: var(--text-sm); font-weight: 400; line-height: 1.65; }
       .article-demo p { max-width: 100%; }
-      .article-demo img { display: block; max-width: min(100%, var(--measure-copy)); height: auto; margin-inline: auto; border-radius: var(--radius-md); }
+      .article-demo img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: var(--radius-md); }
       .article-demo li + li { margin-top: var(--space-2); }
       blockquote {
         margin: 0 0 var(--space-4);
@@ -691,7 +686,7 @@
       .product-demo { padding: var(--space-5); }
       .product-demo__intro { padding: 1.1rem clamp(1.1rem, 2vw, 1.5rem); border: 1px solid var(--border); border-left: 0.35rem solid var(--accent); background: var(--surface); box-shadow: var(--shadow-raised); }
       .product-demo__intro h4 { margin: 0 0 var(--space-2); color: var(--ink-strong); font-family: var(--font-heading); font-size: var(--text-h1); }
-      .product-demo__lead { max-width: 68rem; margin: 0 0 0.6rem; color: var(--ink-strong); font-family: var(--font-heading); font-size: clamp(1.1rem, 1.6vw, 1.35rem); font-weight: 600; line-height: 1.55; }
+      .product-demo__lead { margin: 0 0 0.6rem; color: var(--ink-strong); font-family: var(--font-heading); font-size: clamp(1.1rem, 1.6vw, 1.35rem); font-weight: 600; line-height: 1.55; }
       .product-demo__intro pre { margin: 0; padding: var(--space-3) var(--space-4); }
       .product-release { margin: 0 0 var(--space-4); color: var(--ink-muted); font-family: var(--font-ui); font-size: var(--text-sm); }
       .product-demo__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-5); }
@@ -700,8 +695,7 @@
       .product-demo__card strong { color: var(--ink-strong); font-family: var(--font-mono); font-size: clamp(1.05rem, 1.8vw, 1.35rem); }
       .product-demo__card em { margin-top: auto; color: var(--accent-hover); font-size: var(--text-sm); font-style: normal; font-weight: 700; }
       .product-demo__doc { margin-top: var(--space-6); padding-top: var(--space-5); border-top: 1px dashed var(--border-strong); }
-      /* 已采纳 A（生产 .product-manual / .product-toc）：手册页内容列 --measure-wide，目录横排在标题下、正文上方。 */
-      .product-manual { max-width: var(--measure-wide); margin-inline: auto; }
+      /* 已采纳 A（生产 .product-toc）：手册页和其他页一样铺满内容栏，目录横排在标题下、正文上方。 */
       .product-toc { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: var(--space-3) 0 var(--space-5); padding-bottom: var(--space-3); border-bottom: 1px solid var(--border); font-family: var(--font-ui); font-size: var(--text-sm); }
       .product-toc__title { flex-basis: 100%; margin: 0 0 var(--space-2); font-size: var(--text-h5); }
       .product-toc a { color: var(--ink); }
@@ -1147,11 +1141,11 @@ gitgator install</code></pre>
               <footer class="component-source">生产对应：<code>_layouts/product.html</code> 的 <code>.product-downloads</code>，<code>assets/js/ui/product-downloads.js</code> 画图，样式在 <code>assets/css/jekyll-theme-chirpy.scss</code>。样例数据为虚构，十字线与提示固定在一周上展示悬停状态。</footer>
             </article>
             <article class="specimen" id="product-proposals">
-              <header><span class="eyebrow">产品页 / 已采纳 2026-12-16</span><h3>手册放宽与终端局部深色</h3><p>手册页（中英）用宽内容列，目录横排在标题下、正文上方；深色 token 可挂在任意子树上。</p></header>
+              <header><span class="eyebrow">产品页 / 已采纳 2026-12-16</span><h3>手册满栏与终端局部深色</h3><p>手册页（中英）和其他页一样铺满内容栏，目录横排在标题下、正文上方；深色 token 可挂在任意子树上。</p></header>
               <div class="demo-controls"><label><input type="checkbox" data-narrow-toggle>窄屏预览</label></div>
               <div class="demo-stage">
                 <div class="product-manual">
-                  <span class="eyebrow">A · 手册页 --measure-wide，目录在正文上方</span>
+                  <span class="eyebrow">A · 手册页铺满内容栏，目录在正文上方</span>
                   <nav class="product-toc" aria-label="目录"><h2 class="product-toc__title">目录</h2><a href="#product-proposals">1. 安装</a><a href="#product-proposals">2. 日常</a><a href="#product-proposals">3. 推送被拒时</a><a href="#product-proposals">4. 推送日志</a><a href="#product-proposals">6. 配置与规则</a></nav>
                   <p>表格多、命令长的手册在文章列宽下要横向滚动；放宽后表格和命令能完整展开，目录不再占右侧一列。</p>
                 </div>

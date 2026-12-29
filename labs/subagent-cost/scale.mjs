@@ -5,7 +5,7 @@ export const PIVOT = 44;        // 上横梁的支点高度，下拉杆在 LINK
 export const LINK = 24;
 export const PAN = 60;          // 托盘面高度
 const MAX_TILT = 15 * Math.PI / 180;
-const STACK = 74;               // 重的那一叠有多高
+const STACK = 60;               // 重的那一叠有多高
 const PAPER = { w: 50, d: 38 };
 
 /** 倾角（弧度，右边沉为正）：两边差占重的那边的比例。 */

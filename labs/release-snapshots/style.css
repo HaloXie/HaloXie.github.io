@@ -2,12 +2,13 @@
 #choice fieldset fieldset{margin:var(--space-3) 0}
 #choice input{width:18px;height:18px;margin-right:var(--space-2);vertical-align:middle}
 fieldset:disabled{opacity:.65}
-svg{display:block;width:100%;max-width:48rem;height:auto;margin:auto}
+svg{display:block;width:100%;height:auto}
 .diagram rect{fill:var(--surface);stroke:var(--ink-muted);stroke-width:2}
-.diagram text{fill:var(--ink);font-size:16px;text-anchor:middle}
+.diagram text{fill:var(--ink);font-size:13px;text-anchor:middle}
 .diagram path{fill:none;stroke:var(--ink-muted);stroke-width:3}
-.diagram .version{font-size:28px;font-weight:bold}
+.diagram .version{font-size:24px;font-weight:bold}
 .diagram .a{fill:var(--accent);stroke:none}
 .diagram .b{fill:var(--ink-muted);stroke:none}
 #load-path.pending{stroke-dasharray:8 6}
-@media(max-width:600px){.diagram text{font-size:28px}}
+@media(max-width:900px){.diagram text{font-size:20px}}
+@media(max-width:600px){.diagram text{font-size:36px}.diagram .version{font-size:42px}}

@@ -36,7 +36,11 @@
 }
 
 // 所有实验页共用的顶栏：左边回实验室，右边去相关文章。嵌入文章时不显示。
-:root { --lab-nav-height: 3rem; }
+:root {
+  --lab-nav-height: 3rem;
+  // 顶栏和占满整屏的实验台共用的左右边距：宽屏时与居中的页宽对齐
+  --lab-gutter: max(var(--page-gutter), calc((100% - var(--page-width)) / 2 + var(--page-gutter)));
+}
 .lab-nav {
   position: sticky;
   z-index: 1000;
@@ -46,7 +50,7 @@
   align-items: center;
   gap: var(--space-4);
   height: var(--lab-nav-height);
-  padding: 0 var(--space-5);
+  padding: 0 var(--lab-gutter);
   border-bottom: 1px solid var(--border);
   background: color-mix(in srgb, var(--canvas) 88%, transparent);
   backdrop-filter: blur(12px);

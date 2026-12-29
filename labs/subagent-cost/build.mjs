@@ -4,9 +4,10 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import * as k from '../../.agents/skills/anatomy/kit/iso-kit.mjs';
 import { ARM, painter, PAN } from './scale.mjs';
 
-const width = 960, height = 440;
+const width = 960, height = 372;
 const BASE = { x: -78, y: -40, w: 156, d: 80, r: 10 };
-const P = k.fitProjection([...k.boxCorners({ x: -ARM - 42, y: -25, w: ARM * 2 + 84, d: 50 }, 22, 134), ...k.boxCorners(BASE, -9, 8)], width, height, { pad: 8, azimuth: 87, elevation: 25 });
+// 左右各留到 2 倍臂长：两个托盘正好在画面的 1/4 和 3/4，对齐下面两张卡片。
+const P = k.fitProjection([...k.boxCorners({ x: -ARM * 2, y: -10, w: ARM * 4, d: 20 }, 22, 120), ...k.boxCorners(BASE, -9, 8)], width, height, { pad: 0, azimuth: 87, elevation: 25 });
 // 斜着看，水平的横梁在图上也是斜的，空盘就像已经歪了。整张图竖着错切，让 x 轴画成水平。
 const [slideX, slideY] = k.axisVector(P, [1, 0, 0]);
 const shear = slideY / slideX;

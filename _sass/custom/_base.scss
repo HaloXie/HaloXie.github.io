@@ -50,12 +50,8 @@
   --leading-body: 1.75;
   --leading-prose: 1.8;
   --leading-ui: 1.45;
-  --measure-prose: 48em;
 
   /* Geometry and interaction */
-  --measure-copy: 55rem;
-  --measure-wide: clamp(55rem, calc(100vw - 42rem), 72rem);
-  --measure-readable: 44rem;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -79,6 +75,7 @@
 
   /* Global shell role */
   --desktop-sidebar-width: 15rem;
+  /* 全站页宽只在这里定；块一律铺满所在的栏，单页和组件不写自己的 max-width（labs/shared/widths.test.mjs 会查） */
   --page-width: 100rem;
   --page-gutter: clamp(1.25rem, 2.2vw, 2.75rem);
 }
@@ -90,7 +87,6 @@ html:lang(en) {
   --font-prose: var(--font-body-en);
   --font-number: var(--font-display-en);
   --leading-prose: 1.72;
-  --measure-prose: 68ch;
   --tracking-display: -0.035em;
 }
 

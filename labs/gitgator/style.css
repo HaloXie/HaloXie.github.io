@@ -13,8 +13,7 @@ code { font-family: var(--font-mono); }
 .btn--accent:hover { color: var(--accent-hover); }
 .btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-contrast); }
 
-.lab { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; height: 100%; padding: 0 var(--space-5) var(--space-3); font-size: var(--text-sm); line-height: 1.5; }
-.lab-nav { margin: 0 calc(-1 * var(--space-5)); }
+.lab { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: calc(100% - var(--lab-nav-height)); padding: 0 var(--lab-gutter) var(--space-3); font-size: var(--text-sm); line-height: 1.5; }
 .lab-nav strong { color: var(--ink-strong); }
 
 .task { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3) var(--space-5); margin: var(--space-4) 0; padding: var(--space-4) var(--space-5); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius-md); background: var(--surface); }
@@ -79,13 +78,12 @@ code { font-family: var(--font-mono); }
 .lab-foot b { color: var(--ink-label); font-family: var(--font-mono); }
 .lab-foot a { color: var(--accent); }
 
-/* 嵌入文章时 theme-bridge 会藏掉返回导航，少一行 */
-:root[data-embed] .lab { grid-template-rows: auto minmax(0, 1fr) auto; }
+/* 嵌入文章时 theme-bridge 会藏掉返回导航；左右边距与其他实验（lab-page.css）相同 */
+:root[data-embed] .lab { height: 100%; padding-inline: var(--space-1); }
 
 /* 窄屏或嵌入正文（720 宽）：终端与面板合成一组标签，终端不被挤窄 */
 @container lab (max-width: 800px) {
-  .lab { padding: 0 var(--space-3) var(--space-2); }
-  .lab-nav { margin: 0 calc(-1 * var(--space-3)); }
+  .lab { padding-bottom: var(--space-2); }
   .lab-nav strong { display: none; }
   .task { gap: var(--space-2) var(--space-3); margin: var(--space-3) 0 var(--space-2); padding: var(--space-2) var(--space-3); }
   .scenes .btn { min-height: 1.75rem; padding: 0 var(--space-2); font-size: var(--text-xs); }
