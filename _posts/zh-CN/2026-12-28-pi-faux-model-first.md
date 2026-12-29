@@ -151,12 +151,11 @@ Pi 的 `Agent` 在循环外面又包了一层：万一真的抛了错，就[补�
 
 ## 自己跑一遍
 
-需要 Node.js 26。代码在仓库的 [`examples/build-pi-agent`](https://github.com/HaloXie/HaloXie.github.io/tree/master/examples/build-pi-agent) 目录：
+需要 Node.js 26 和 pnpm（没装过看 [pnpm 的安装说明](https://pnpm.io/installation)）。代码在仓库的 [`examples/build-pi-agent`](https://github.com/HaloXie/HaloXie.github.io/tree/master/examples/build-pi-agent) 目录：
 
 ```bash
 git clone --depth 1 https://github.com/HaloXie/HaloXie.github.io.git
 cd HaloXie.github.io/examples/build-pi-agent
-npm install -g pnpm   # 装过就跳过
 pnpm install
 node lessons/01-faux.ts
 ```
