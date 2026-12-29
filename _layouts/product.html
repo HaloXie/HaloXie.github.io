@@ -23,6 +23,10 @@ layout: default
       <h1>{{ product.name }}</h1>
       <p class="product-release">
         {% if active_lang == 'en' %}Latest release{% else %}最新版本{% endif %} {{ release_tag }}
+        <a class="project-shelf__profile" href="{{ repo_url }}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        {%- if product.npm %}
+        <a class="project-shelf__profile" href="https://www.npmjs.com/package/{{ product.npm }}" target="_blank" rel="noopener noreferrer">npm <span aria-hidden="true">↗</span></a>
+        {%- endif %}
       </p>
       <p class="project-shelf__lead">{{ locale.summary }}</p>
       {% capture install_block %}```shell

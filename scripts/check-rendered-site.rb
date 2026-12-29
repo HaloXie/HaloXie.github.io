@@ -98,8 +98,8 @@ PAGE_DESCRIPTIONS = {
     "en" => "Follow staged learning paths from first principles to runnable, verifiable projects."
   },
   "/projects/" => {
-    "zh-CN" => "正在建设的开源基础设施，以及值得保留的成长坐标。",
-    "en" => "Open-source infrastructure in progress, plus a few meaningful waypoints."
+    "zh-CN" => "正在建设的开源基础设施。",
+    "en" => "Open-source infrastructure in progress."
   },
   "/labs/" => {
     "zh-CN" => "用可操作的实验理解一个正在发生的现象。",

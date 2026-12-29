@@ -2855,6 +2855,33 @@ body:has(main article[data-toc])
   gap: 0.65rem;
 }
 
+/* 项目页的卡片可以带多个链接：第一个盖住整张卡片，其余浮在它上面。 */
+.project-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin-top: auto;
+}
+
+article.project-card {
+  position: relative;
+}
+
+.project-card__cover::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+}
+
+.project-card__cover ~ a {
+  z-index: 1;
+}
+
+.product-release .project-shelf__profile {
+  margin-left: var(--space-4);
+}
+
 .project-grid--thirds {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }

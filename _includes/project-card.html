@@ -1,0 +1,19 @@
+{%- comment -%}
+  项目页的一张卡片。整张卡片点到 url；有 npm 包的多一个去 npm 的链接，所以外层不能是 <a>。
+  参数：name label status status_label summary note url cta external npm
+{%- endcomment -%}
+<article class="project-card">
+  <div class="project-card__topline">
+    <span>{{ include.label }}</span>
+    <span class="project-card__status project-card__status--{{ include.status }}">{{ include.status_label | default: include.status }}</span>
+  </div>
+  <h3>{{ include.name }}</h3>
+  <p class="project-card__summary">{{ include.summary }}</p>
+  <p class="project-card__note">{{ include.note }}</p>
+  <div class="project-card__links">
+    <a class="project-card__cta project-card__cover" href="{{ include.url }}"{% if include.external %} target="_blank" rel="noopener noreferrer"{% endif %} aria-label="{{ include.name }}{% if site.active_lang == 'en' %}: {% else %}：{% endif %}{{ include.cta }}">{{ include.cta }} <span aria-hidden="true">{% if include.external %}↗{% else %}→{% endif %}</span></a>
+    {%- if include.npm %}
+    <a class="project-card__cta" href="https://www.npmjs.com/package/{{ include.npm }}" target="_blank" rel="noopener noreferrer" aria-label="npm: {{ include.npm }}">npm <span aria-hidden="true">↗</span></a>
+    {%- endif %}
+  </div>
+</article>

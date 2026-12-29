@@ -1,6 +1,17 @@
+- repo: cognirail/readgator
+  url: https://github.com/cognirail/readgator
+  language: TypeScript
+  status: active
+  locales:
+    zh-CN:
+      summary: 让 AI 编程工具看得到有哪些密钥，看不到密钥的值。
+      note: 文件和命令输出交给模型之前，先把值换成占位符，磁盘上的文件不动。支持 Claude Code、Codex、Antigravity CLI 和 Pi。
+    en:
+      summary: Lets AI coding agents see which secrets exist, never their values.
+      note: Masks values in files and command output before they reach the model; files on disk stay unchanged. Works with Claude Code, Codex, Antigravity CLI, and Pi.
+
 - repo: cognirail/swift-lint-config
   url: https://github.com/cognirail/swift-lint-config
-  group: building
   language: Shell · Swift
   status: active
   locales:
@@ -13,7 +24,7 @@
 
 - repo: cognirail/eslint-config
   url: https://github.com/cognirail/eslint-config
-  group: building
+  npm: '@cognirail/eslint-config'
   language: TypeScript
   status: active
   locales:
@@ -26,7 +37,6 @@
 
 - repo: cognirail/from-skills-to-abilities
   url: https://github.com/cognirail/from-skills-to-abilities
-  group: building
   language: Research · Reference
   status: evolving
   locales:
@@ -36,16 +46,3 @@
     en:
       summary: A working cognitive-architecture model from Skills to Abilities.
       note: Not a standard, but an evolving engineering note on packaging stable judgment for agents.
-
-- repo: HaloXie/HaloXie.github.io
-  url: https://github.com/HaloXie/HaloXie.github.io
-  group: meaningful
-  language: Jekyll · Ruby
-  status: active
-  locales:
-    zh-CN:
-      summary: 这个个人博客的源代码与内容系统。
-      note: 双语发布、系列学习路线、内容图片门禁和阅读体验都在这里持续迭代。
-    en:
-      summary: The source and publishing system behind this personal blog.
-      note: The bilingual pipeline, learning paths, content-image gates, and reading experience all evolve here.
