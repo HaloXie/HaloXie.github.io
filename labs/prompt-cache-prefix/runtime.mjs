@@ -1,5 +1,6 @@
 // Inlined by build.mjs after the shared model; React owns the controls.
 import { mountButton } from '../shared/antd-controls.mjs';
+const embedded = document.documentElement.dataset.embed === 'true';
 const english = new URLSearchParams(window.location.search).get('lang') === 'en';
 const t = text => translate(text, english);
 if (english) {

@@ -1,9 +1,10 @@
 import { crossover, delegated, MEASURED, predict, solo } from './model.mjs';
+import { painter, tiltOf } from './scale.mjs';
 
 const $ = (selector) => document.querySelector(selector);
 const number = (value) => Math.round(value).toLocaleString('zh-CN');
 
-function draw(id, { requests, last, total }, tallest, cheaper) {
+function draw(id, { requests, last }, tallest) {
   const chart = $(`#${id} .chart`);
   chart.replaceChildren(...requests.map(({ who, input, resent }) => {
     const bar = document.createElement('span');
@@ -14,9 +15,45 @@ function draw(id, { requests, last, total }, tallest, cheaper) {
   }));
   chart.setAttribute('aria-label', `共 ${requests.length} 次请求，最长一次 ${number(Math.max(...requests.map(({ input }) => input)))} token`);
   $(`#${id} .last`).textContent = number(last);
-  $(`#${id} .total`).textContent = number(total);
-  $(`#${id} .total`).dataset.cheaper = String(cheaper);
 }
+
+const paint = painter(JSON.parse($('#stage').dataset.camera));
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const SIDES = [-1, 1];
+const pans = Object.fromEntries(SIDES.map((side) => [side, $(`.pan[data-side="${side}"]`)]));
+const balance = { tilt: 0, speed: 0, target: 0, frame: 0, last: 0, landAt: 0 };
+
+function pose() {
+  $('#mechanism').innerHTML = paint.mechanism(balance.tilt);
+  for (const side of SIDES) pans[side].setAttribute('transform', `translate(${paint.panShift(side, balance.tilt).map((value) => value.toFixed(2)).join(' ')})`);
+}
+/** 欠阻尼的弹簧：像真天平那样晃两下再停。 */
+function swing(now) {
+  let left = Math.min((now - (balance.last || now)) / 1000, 0.1);
+  balance.last = now;
+  if (now < balance.landAt) { balance.frame = requestAnimationFrame(swing); return; }
+  for (; left > 0; left -= 1 / 120) {
+    balance.speed += ((balance.target - balance.tilt) * 42 - balance.speed * 5) / 120;
+    balance.tilt += balance.speed / 120;
+  }
+  const settled = Math.abs(balance.target - balance.tilt) < 0.0004 && Math.abs(balance.speed) < 0.002;
+  if (settled) Object.assign(balance, { tilt: balance.target, speed: 0, last: 0 });
+  pose();
+  balance.frame = settled ? 0 : requestAnimationFrame(swing);
+}
+function weigh(alone, team) {
+  const heaviest = Math.max(alone.total, team.total);
+  pans[-1].querySelector('.stack').innerHTML = paint.stack(-1, alone.requests, heaviest);
+  pans[1].querySelector('.stack').innerHTML = paint.stack(1, team.requests, heaviest);
+  balance.target = tiltOf(alone.total, team.total);
+  if (still.matches) { balance.tilt = balance.target; pose(); } else balance.frame ||= requestAnimationFrame(swing);
+  $('#left strong').textContent = `${number(alone.total)} token`;
+  $('#right strong').textContent = `${number(team.total)} token`;
+  $('#left').dataset.cheaper = String(alone.total < team.total);
+  $('#right').dataset.cheaper = String(team.total < alone.total);
+}
+
+$('#right span').textContent = '派 12 个子 Agent';
 
 let guessed;
 function render() {
@@ -30,9 +67,10 @@ function render() {
   $('#size-out').textContent = `${number(size)} token`;
   $('#count').setAttribute('aria-valuetext', $('#count-out').textContent);
   $('#size').setAttribute('aria-valuetext', $('#size-out').textContent);
-  $('#delegated h2').textContent = `派 ${count} 个子 Agent`;
-  draw('solo', alone, tallest, alone.total < team.total);
-  draw('delegated', team, tallest, team.total < alone.total);
+  $('#right span').textContent = `派 ${count} 个子 Agent`;
+  draw('solo', alone, tallest);
+  draw('delegated', team, tallest);
+  weigh(alone, team);
 
   const flip = crossover(size);
   $('#note').textContent = guessed ?? (how === 'batch'
@@ -47,9 +85,11 @@ $('#guess').addEventListener('submit', (event) => {
   const alone = solo(12, 600, 'batch');
   const team = delegated(12, 600);
   const right = event.submitter?.value === 'more';
-  guessed = `${right ? '猜对了，' : '其实更多，'}是全包的 ${(team.total / alone.total).toFixed(1)} 倍。变短的是主对话，只剩 ${number(team.last)}；原文一份没少读，只是挪到了子 Agent 那边。现在换成“一份一份读”，再拖资料份数，看总账什么时候反过来。`;
+  guessed = `${right ? '猜对了，右边沉，' : '其实是右边沉，'}派人是全包的 ${(team.total / alone.total).toFixed(1)} 倍。变短的是主对话，只剩 ${number(team.last)}；原文一份没少读，只是挪到了子 Agent 那边。现在换成“一份一份读”，再拖资料份数，看总账什么时候反过来。`;
   $('#guess').hidden = true;
   $('#lab').hidden = false;
+  $('#stage').dataset.dropped = 'true';
+  balance.landAt = performance.now() + 430; // 纸落到盘上（style.css 的 drop）天平才动
   $('#basis').hidden = false;
   render();
   $('#how input:checked').focus({ preventScroll: true });

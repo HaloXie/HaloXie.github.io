@@ -1,0 +1,27 @@
+/* 用 anatomy 画的实物图共用：纸面配色和图版排版。各实验的 style.css 只写自己那台机器独有的部分。
+   配色也给导出的 SVG 用；网页上的底色、文字、边框由 theme-bridge.css 换成博客 Base。 */
+.iso[data-theme="light"] {
+  --anatomy-page:#f6f0df;--anatomy-card:#f6f0df;--anatomy-paper:#f6f0df;
+  --anatomy-text:#4c493f;--anatomy-strong:#302f2b;--anatomy-muted:#777164;
+  --anatomy-face:#fbf6e9;--anatomy-top:#fbf6e9;
+  --anatomy-shade-0:#c9c3b4;--anatomy-shade-1:#d7d0bf;--anatomy-shade-2:#e3dccb;--anatomy-shade-3:#eee7d6;
+  --anatomy-hi:#393831;--anatomy-mid:#686456;--anatomy-lo:#9b9585;--anatomy-faint:#c0b8a6;
+  --anatomy-lit:#795031;--anatomy-lit-top:#edc397;--anatomy-lit-shade:#d5ae81;
+  --anatomy-halo:#a29a85;--anatomy-dot:#393831;--anatomy-border:#cfc6b3;
+}
+.iso[data-theme="dark"] {
+  --anatomy-face:#51483e;--anatomy-top:#51483e;
+  --anatomy-shade-0:#25221f;--anatomy-shade-1:#302b26;--anatomy-shade-2:#3b342d;--anatomy-shade-3:#463e35;
+  --anatomy-hi:#eee3d4;--anatomy-mid:#c5b7a3;--anatomy-lo:#9b8d7a;--anatomy-faint:#746856;
+  --anatomy-lit:#f4c594;--anatomy-lit-top:#a47245;--anatomy-lit-shade:#785236;
+  --anatomy-halo:#0e0c0a;--anatomy-dot:#eee3d4;
+}
+
+/* 图版从上到下排：编号与标题、说明与读数、机器、四段状态。都在正常流里，窄屏和长英文只会变高，不会互相压住。 */
+.iso .iso-plate{aspect-ratio:auto;overflow:hidden}
+.iso .iso-plate,.iso .iso-legend,.iso button{font-family:var(--anatomy-font-ui,inherit)}
+.iso .iso-plate-corners{position:static;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.iso .iso-plate-corner{position:static;max-width:100%;font-family:inherit;font-size:13px;line-height:1.5;letter-spacing:normal;text-transform:none;white-space:normal;text-align:left;color:var(--anatomy-text)}
+.iso .iso-plate-corner[data-corner="title"]{flex:1 0 calc(100% - 6rem);text-align:right;font-size:14px;font-weight:650;color:var(--anatomy-strong)}
+.iso .iso-stage{position:static;touch-action:pan-y}.iso-stage svg{width:100%;height:100%;display:block}
+.iso-legend{font-size:14px;line-height:1.7;margin-top:15px}.iso-caption{max-width:none}.iso .iso-key{min-width:0}

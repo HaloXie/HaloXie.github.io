@@ -17,6 +17,8 @@
     const mode = resolve();
     root.setAttribute('data-bs-theme', mode);
     root.dataset.explodedTheme = mode;
+    // anatomy 的实物图按 body[data-theme] 换零件配色
+    if (document.body?.classList.contains('iso')) document.body.dataset.theme = mode;
   };
   apply();
   media.addEventListener('change', apply);
@@ -27,6 +29,7 @@
   if (params.get('embed') === '1') root.dataset.embed = 'true';
   const english = params.get('lang') === 'en' || location.pathname.startsWith('/en/');
   addEventListener('DOMContentLoaded', () => {
+    apply();
     // 英文页的顶栏要回英文列表、去英文文章
     if (english) for (const link of document.querySelectorAll('.lab-nav a')) {
       const path = link.pathname;
